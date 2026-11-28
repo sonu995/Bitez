@@ -1,6 +1,6 @@
 // Central API service — auto-attaches JWT token to all requests
 
-const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const BASE_URL = import.meta.env.VITE_API_URL || '/api';
 
 const getToken = () => localStorage.getItem('token');
 const getAdminToken = () => localStorage.getItem('admin_token') || localStorage.getItem('adminToken') || localStorage.getItem('token');
