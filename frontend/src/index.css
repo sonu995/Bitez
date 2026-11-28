@@ -1,0 +1,506 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand-primary: #FF5200;
+    --brand-primary-hover: #E04B00;
+    --brand-accent: #F59E0B;
+    --brand-surface: #FFFFFF;
+    --brand-bg: #FAFBFC;
+    --brand-border: #E5E7EB;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --text-muted: #64748B;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  body {
+    @apply bg-[#FAFBFC] text-slate-900 antialiased;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: hidden;
+    max-width: 100vw;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Professional warm food scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-slate-100/80;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gradient-to-b from-orange-500 to-amber-500 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply from-orange-600 to-amber-600;
+  }
+}
+
+@layer components {
+  /* Infinite Marquee Animation (Messoka Style) */
+  @keyframes marqueeScroll {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* Marquee alias for college trust strip */
+  @keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .animate-marquee {
+    display: flex;
+    width: max-content;
+    animation: marqueeScroll 28s linear infinite;
+  }
+
+  .animate-marquee:hover {
+    animation-play-state: paused;
+  }
+
+  /* Premium Hero Gradient */
+  .hero-gradient {
+    background: linear-gradient(135deg, #FF5200 0%, #FA5A1E 40%, #F59E0B 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 8s ease infinite;
+  }
+
+  /* Primary CTA Button - Clean & Premium */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 
+           text-white font-semibold py-3 px-6 rounded-xl shadow-lg shadow-orange-500/20 hover:shadow-xl hover:shadow-orange-500/30 
+           transition-all duration-200 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-neon {
+    @apply inline-flex items-center justify-center gap-2 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 
+           text-white font-semibold py-3.5 px-8 rounded-xl shadow-lg shadow-orange-500/20 hover:shadow-xl hover:shadow-orange-500/30 
+           transition-all duration-200 transform hover:-translate-y-0.5 active:scale-[0.98];
+  }
+
+  /* Secondary Button */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-slate-900 font-semibold py-3 px-6 
+           rounded-xl border border-slate-200 hover:border-slate-300 shadow-sm hover:shadow-md 
+           transition-all duration-200 active:scale-[0.98];
+  }
+
+  /* Ghost Button */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 text-slate-700 hover:text-orange-600 hover:bg-orange-50 
+           font-semibold py-2.5 px-4 rounded-lg transition-all duration-200;
+  }
+
+  /* Outline Button - Brand */
+  .btn-fun-outline {
+    @apply inline-flex items-center justify-center gap-2 border-2 border-orange-500 text-orange-600 font-semibold py-3.5 px-8 rounded-xl
+           hover:bg-gradient-to-r hover:from-orange-500 hover:to-amber-500 hover:text-white hover:border-transparent 
+           transition-all duration-200 shadow-sm hover:shadow-md active:scale-[0.98];
+  }
+
+  /* Premium Card */
+  .card-premium {
+    @apply bg-white rounded-2xl shadow-sm border border-slate-200/80 hover:shadow-lg hover:border-orange-200/80 
+           transition-all duration-300 overflow-hidden;
+  }
+
+  /* Clean Surface Card */
+  .pastel-card {
+    @apply bg-white rounded-2xl shadow-sm border border-slate-200/60 hover:shadow-md hover:border-orange-200/70 
+           transition-all duration-300;
+  }
+
+  /* Glassmorphism Card */
+  .glass-warm {
+    @apply bg-white/95 backdrop-blur-xl rounded-2xl border border-white/60 shadow-lg shadow-slate-900/5;
+  }
+
+  /* Category Chip - Modern */
+  .category-chip {
+    @apply flex items-center gap-2 px-4 py-2.5 rounded-full cursor-pointer bg-white border border-slate-200 shadow-sm
+           hover:bg-orange-50 hover:border-orange-300 hover:text-orange-700 hover:shadow-md
+           transition-all duration-200 text-slate-700 font-medium whitespace-nowrap active:scale-95;
+  }
+
+  .category-chip.active {
+    @apply bg-gradient-to-r from-orange-500 to-amber-500 text-white border-transparent shadow-md shadow-orange-500/25 font-semibold;
+  }
+
+  /* Section Headings */
+  .section-heading {
+    @apply text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight mb-3;
+  }
+
+  .section-subheading {
+    @apply text-slate-600 text-base md:text-lg mb-8 md:mb-12 max-w-2xl;
+  }
+
+  /* Input Styles */
+  .input-premium {
+    @apply w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder:text-slate-400
+           focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all duration-200;
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbar */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Brand Text Gradients */
+  .text-gradient-orange {
+    @apply bg-gradient-to-r from-orange-600 via-orange-500 to-amber-500 bg-clip-text text-transparent;
+  }
+
+  .text-gradient-fun {
+    @apply bg-gradient-to-r from-orange-600 via-amber-500 to-orange-500 bg-clip-text text-transparent;
+  }
+
+  .font-handwritten {
+    font-family: 'Caveat', 'Patrick Hand', cursive;
+  }
+
+  /* Smooth transitions */
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Card hover lift */
+  .hover-lift {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-xl;
+  }
+
+  /* Dribbble Freshora Hero Micro-Animations */
+  @keyframes floatGentle {
+    0%, 100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-10px) rotate(1deg);
+    }
+  }
+
+  @keyframes floatReverseGentle {
+    0%, 100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(10px) rotate(-1deg);
+    }
+  }
+
+  @keyframes floatSway {
+    0%, 100% {
+      transform: translateY(0px) translateX(0px);
+    }
+    33% {
+      transform: translateY(-8px) translateX(4px);
+    }
+    66% {
+      transform: translateY(4px) translateX(-4px);
+    }
+  }
+
+  @keyframes pedestalBreathe {
+    0%, 100% {
+      transform: scale(0.97) rotate(-2deg);
+      opacity: 0.75;
+    }
+    50% {
+      transform: scale(1.02) rotate(-0.5deg);
+      opacity: 1;
+    }
+  }
+
+  @keyframes ambientGlow {
+    0%, 100% {
+      opacity: 0.45;
+      transform: scale(0.95);
+    }
+    50% {
+      opacity: 0.8;
+      transform: scale(1.06);
+    }
+  }
+
+  @keyframes spinSlow {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .animate-float-card {
+    animation: floatGentle 4.5s ease-in-out infinite;
+  }
+
+  .animate-float-card-reverse {
+    animation: floatReverseGentle 5.2s ease-in-out infinite;
+  }
+
+  .animate-float-card-delay {
+    animation: floatSway 6s ease-in-out 1s infinite;
+  }
+
+  .animate-pedestal-breathe {
+    animation: pedestalBreathe 7s ease-in-out infinite;
+  }
+
+  .animate-ambient-glow {
+    animation: ambientGlow 5s ease-in-out infinite;
+  }
+
+  .animate-spin-slow {
+    animation: spinSlow 22s linear infinite;
+  }
+
+  /* ========================================================
+     BITEZ 3D CGI & ANIMATED FOOD DELIVERY EXPERIENCE
+     ======================================================== */
+  
+  /* 3D Extruded CGI Text Effect for "Your Campus Door" */
+  .hero-3d-text-cgi {
+    background: linear-gradient(180deg, #FFB049 0%, #FF6600 45%, #E53900 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 3px 0 #BD3600) 
+            drop-shadow(0 6px 0 #8C2400) 
+            drop-shadow(0 14px 20px rgba(229, 57, 0, 0.45));
+    transform: perspective(600px) rotateX(4deg);
+    letter-spacing: -0.02em;
+  }
+
+  /* Realistic Rising Steam Animations from Stainless Steel Tiffin */
+  @keyframes steamWisp1 {
+    0% {
+      transform: translateY(0) scaleX(0.7) scaleY(0.7);
+      opacity: 0;
+    }
+    20% {
+      opacity: 0.75;
+    }
+    60% {
+      opacity: 0.4;
+      transform: translateY(-45px) scaleX(1.3) scaleY(1.2) translateX(8px);
+    }
+    100% {
+      transform: translateY(-85px) scaleX(1.8) scaleY(1.7) translateX(18px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes steamWisp2 {
+    0% {
+      transform: translateY(0) scaleX(0.8) scaleY(0.8);
+      opacity: 0;
+    }
+    25% {
+      opacity: 0.8;
+    }
+    65% {
+      opacity: 0.35;
+      transform: translateY(-55px) scaleX(1.4) scaleY(1.3) translateX(-10px);
+    }
+    100% {
+      transform: translateY(-95px) scaleX(1.9) scaleY(1.8) translateX(-20px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes steamWisp3 {
+    0% {
+      transform: translateY(0) scaleX(0.6) scaleY(0.6);
+      opacity: 0;
+    }
+    30% {
+      opacity: 0.65;
+    }
+    70% {
+      opacity: 0.25;
+      transform: translateY(-60px) scaleX(1.5) scaleY(1.4) translateX(4px);
+    }
+    100% {
+      transform: translateY(-110px) scaleX(2.1) scaleY(2) translateX(12px);
+      opacity: 0;
+    }
+  }
+
+  .animate-steam-1 {
+    animation: steamWisp1 3.4s ease-out infinite;
+  }
+
+  .animate-steam-2 {
+    animation: steamWisp2 4.1s ease-out 1.2s infinite;
+  }
+
+  .animate-steam-3 {
+    animation: steamWisp3 3.8s ease-out 2.1s infinite;
+  }
+
+  /* Background Moving Clouds Drift */
+  @keyframes cloudDriftSlow {
+    0% {
+      transform: translateX(-4%);
+    }
+    50% {
+      transform: translateX(4%);
+    }
+    100% {
+      transform: translateX(-4%);
+    }
+  }
+
+  .animate-clouds-drift {
+    animation: cloudDriftSlow 24s ease-in-out infinite;
+  }
+
+  /* Flying Leaves and Ingredients Flutter */
+  @keyframes leafFlutter1 {
+    0%, 100% {
+      transform: translate(0px, 0px) rotate(0deg);
+    }
+    33% {
+      transform: translate(8px, -14px) rotate(18deg) scale(1.05);
+    }
+    66% {
+      transform: translate(-6px, -8px) rotate(-14deg) scale(0.96);
+    }
+  }
+
+  @keyframes leafFlutter2 {
+    0%, 100% {
+      transform: translate(0px, 0px) rotate(0deg);
+    }
+    40% {
+      transform: translate(-10px, -16px) rotate(-22deg) scale(1.08);
+    }
+    75% {
+      transform: translate(6px, -6px) rotate(12deg) scale(0.94);
+    }
+  }
+
+  @keyframes tomatoSpinFloat {
+    0%, 100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-12px) rotate(14deg);
+    }
+  }
+
+  .animate-leaf-1 {
+    animation: leafFlutter1 5.5s ease-in-out infinite;
+  }
+
+  .animate-leaf-2 {
+    animation: leafFlutter2 6.2s ease-in-out 0.8s infinite;
+  }
+
+  .animate-tomato-float {
+    animation: tomatoSpinFloat 4.8s ease-in-out infinite;
+  }
+
+  /* Paper Airplane Doodle Glide */
+  @keyframes planeGlideSway {
+    0%, 100% {
+      transform: translate(0px, 0px) rotate(0deg);
+    }
+    50% {
+      transform: translate(12px, -8px) rotate(6deg);
+    }
+  }
+
+  .animate-plane-glide {
+    animation: planeGlideSway 4.5s ease-in-out infinite;
+  }
+
+  /* Smartphone Floating 3D Effect */
+  @keyframes phoneFloat3D {
+    0%, 100% {
+      transform: translateY(0px) rotate(-1.5deg) scale(1);
+      filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.15));
+    }
+    50% {
+      transform: translateY(-10px) rotate(1deg) scale(1.02);
+      filter: drop-shadow(0 25px 35px rgba(0, 0, 0, 0.22));
+    }
+  }
+
+  .animate-phone-3d {
+    animation: phoneFloat3D 5s ease-in-out infinite;
+  }
+
+  /* Subtle 3D Food Plate Rotation / Float */
+  @keyframes plate3DTilt {
+    0%, 100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-6px) rotate(0.8deg);
+    }
+  }
+
+  .animate-plate-tilt {
+    animation: plate3DTilt 5.8s ease-in-out infinite;
+  }
+
+  /* Scooter Rider Smooth Idle Vibration & Floating */
+  @keyframes scooterIdleMotion {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    25% {
+      transform: translateY(-2px);
+    }
+    50% {
+      transform: translateY(0.5px);
+    }
+    75% {
+      transform: translateY(-1.5px);
+    }
+  }
+
+  .animate-scooter-idle {
+    animation: scooterIdleMotion 1.8s ease-in-out infinite;
+  }
+
+  /* Heading 3D Text Reveal */
+  @keyframes textReveal3D {
+    0% {
+      opacity: 0;
+      transform: translateY(24px) perspective(400px) rotateX(-20deg);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) perspective(400px) rotateX(0deg);
+    }
+  }
+
+  .animate-text-reveal {
+    animation: textReveal3D 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
