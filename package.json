@@ -4,9 +4,10 @@
   "private": true,
   "description": "BITEZ Mess & Tiffin Services - Fullstack Monorepo",
   "scripts": {
+    "build": "cd frontend && npm install && npm run build",
     "dev:frontend": "cd frontend && npm run dev",
     "dev:backend": "cd backend && npm run dev",
-    "start:backend": "cd backend && npm start",
+    "start:backend": "cd backend && node server.js",
     "build:frontend": "cd frontend && npm run build"
   }
 }
