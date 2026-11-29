@@ -557,7 +557,7 @@ const Home: React.FC = () => {
       .finally(() => setLoadingDishes(false));
   }, []);
 
-  const reviews = [
+  const reviewsRow1 = [
     {
       name: 'Rahul Sharma',
       role: 'Student, Tagore Hostel (Block A)',
@@ -611,7 +611,10 @@ const Home: React.FC = () => {
       avatar: 'SS',
       tag: 'Family 4-Box Plan',
       campus: 'Green Park'
-    },
+    }
+  ];
+
+  const reviewsRow2 = [
     {
       name: 'Ananya Sen',
       role: 'Medical Student, Ramanujan Block',
@@ -629,8 +632,46 @@ const Home: React.FC = () => {
       avatar: 'DR',
       tag: 'Daily Mess Subscriber',
       campus: 'Coaching Hub'
+    },
+    {
+      name: 'Tanvi Joshi',
+      role: 'BIT Mesra Extension, Block C',
+      rating: 5,
+      text: 'Sunday royal feasts and hot gulab jamuns feel just like home. Insulated stainless packaging keeps the food steaming hot.',
+      avatar: 'TJ',
+      tag: 'Semester Pass Holder',
+      campus: 'BIT Mesra'
+    },
+    {
+      name: 'Dr. Alok Kumar',
+      role: 'Faculty Quarters, Medical College',
+      rating: 5,
+      text: 'Light, zero soda khana. As a physician I appreciate how low oil and hygienic the dal, vegetables and phulkas are.',
+      avatar: 'AK',
+      tag: 'Faculty Lunch Pass',
+      campus: 'Medical Campus'
+    },
+    {
+      name: 'Vikrant Rao',
+      role: 'Civil Service Aspirant, Chas Hub',
+      rating: 5,
+      text: 'Cooking used to take 2 hours daily. Now I get piping hot lunch and dinner right on time, giving me complete focus for prep.',
+      avatar: 'VR',
+      tag: 'Full Day 2-Meal Pass',
+      campus: 'Aspirants Hub'
+    },
+    {
+      name: 'Megha Trivedi',
+      role: 'Hostel 7, Engineering Campus',
+      rating: 5,
+      text: 'Customer support on WhatsApp is super quick. Paused my meals during semester break with 1 tap and got 100% wallet refund.',
+      avatar: 'MT',
+      tag: 'Verified Student Pass',
+      campus: 'Engineering Hostel'
     }
   ];
+
+  const reviews = [...reviewsRow1, ...reviewsRow2];
 
   const faqs = [
     {
@@ -1969,96 +2010,138 @@ const Home: React.FC = () => {
       <VideoFeedbackSection id="video-feedback" />
 
       {/* =========================================================================
-          CUSTOMER REVIEWS (SCROLLABLE CAROUSEL)
+          TRUSTED BY SUBSCRIBERS EVERYWHERE — CONTINUOUS INFINITE SCROLLER
           ========================================================================= */}
-      <section className="py-12 sm:py-16 lg:py-20 bg-[#FAF7F2] border-b border-stone-200/60 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-8 sm:mb-12">
-            <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-amber-900 text-xs font-semibold mb-3 shadow-2xs">
-                <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                <span className="tracking-wider uppercase text-[11px] font-bold">Student Feedback</span>
-              </div>
-              <h2 className="font-display text-3xl sm:text-5xl font-bold text-stone-900 mb-2">
-                Student &amp; Resident Reviews
-              </h2>
-              <p className="text-stone-600 text-sm sm:text-base leading-relaxed">
-                Feedback from students and hostellers having daily meals with Bitez
-              </p>
-            </div>
+      <section className="py-14 sm:py-20 lg:py-24 bg-[#FAF7F2] border-b border-stone-200/60 overflow-hidden relative select-none">
+        
+        {/* Left & Right Gradient Fade Masks */}
+        <div className="absolute inset-y-0 left-0 w-16 sm:w-36 bg-gradient-to-r from-[#FAF7F2] via-[#FAF7F2]/90 to-transparent z-10 pointer-events-none" />
+        <div className="absolute inset-y-0 right-0 w-16 sm:w-36 bg-gradient-to-l from-[#FAF7F2] via-[#FAF7F2]/90 to-transparent z-10 pointer-events-none" />
 
-            {/* Scroll Navigation Controls */}
-            <div className="flex items-center gap-3 shrink-0">
-              <span className="text-xs text-stone-400 hidden sm:inline-block font-medium">
-                Scroll to view all {reviews.length} reviews →
-              </span>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => scrollReviews('left')}
-                  className="w-10 h-10 rounded-full border border-stone-300 bg-white hover:bg-amber-50 text-stone-700 hover:text-amber-800 shadow-xs flex items-center justify-center transition active:scale-95 cursor-pointer"
-                  aria-label="Previous review"
-                  title="Previous review"
-                >
-                  <ChevronLeft size={18} />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollReviews('right')}
-                  className="w-10 h-10 rounded-full border border-stone-300 bg-white hover:bg-amber-50 text-stone-700 hover:text-amber-800 shadow-xs flex items-center justify-center transition active:scale-95 cursor-pointer"
-                  aria-label="Next review"
-                  title="Next review"
-                >
-                  <ChevronRight size={18} />
-                </button>
-              </div>
-            </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 sm:mb-14 text-center">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-50 border border-amber-200/90 text-amber-900 text-xs font-bold mb-3.5 shadow-2xs">
+            <span className="w-2 h-2 rounded-full bg-[#B91C1C] animate-pulse" />
+            <span className="tracking-wider uppercase text-[11px] font-black">⭐ 4.9/5 RATED • 5,000+ DAILY MEALS SERVED</span>
           </div>
 
-          {/* Horizontally Scrollable Reviews Strip (Scrollbar Hidden) */}
-          <div
-            ref={reviewsScrollRef}
-            className="flex gap-5 sm:gap-6 overflow-x-auto pb-4 pt-2 px-1 scroll-smooth snap-x snap-mandatory scrollbar-hide [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
-          >
-            {reviews.map((review: any, i: number) => (
+          <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl font-black text-stone-900 tracking-tight mb-4">
+            Trusted by Subscribers <span className="text-[#B91C1C]">Everywhere.</span>
+          </h2>
+
+          <p className="text-stone-600 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl mx-auto font-medium mb-6">
+            Hear from college hostellers, medical scholars, working professionals, and families having hot homestyle meals delivered daily.
+          </p>
+
+          {/* Trust Highlights Badges Bar */}
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs font-bold">
+            <span className="px-3.5 py-1.5 rounded-full bg-white border border-stone-200 text-stone-800 shadow-2xs flex items-center gap-1.5">
+              <span>🍱</span> 5,000+ Active Mess Passes
+            </span>
+            <span className="px-3.5 py-1.5 rounded-full bg-white border border-stone-200 text-stone-800 shadow-2xs flex items-center gap-1.5">
+              <span>⏱️</span> 98.4% On-Time Delivery
+            </span>
+            <span className="px-3.5 py-1.5 rounded-full bg-white border border-stone-200 text-stone-800 shadow-2xs flex items-center gap-1.5">
+              <span>💸</span> 100% Skip Wallet Refund
+            </span>
+            <span className="px-3.5 py-1.5 rounded-full bg-white border border-stone-200 text-stone-800 shadow-2xs flex items-center gap-1.5">
+              <span>✨</span> Zero Soda &amp; Light Oil
+            </span>
+          </div>
+        </div>
+
+        {/* TRACK 1: Moving Smoothly to the Left */}
+        <div className="relative w-full overflow-hidden mb-5 sm:mb-6">
+          <div className="flex gap-5 sm:gap-6 animate-marquee py-2 hover:[animation-play-state:paused]">
+            {[...reviewsRow1, ...reviewsRow1].map((review, i) => (
               <div
-                key={i}
-                className="w-[290px] sm:w-[340px] md:w-[370px] shrink-0 snap-start bg-white rounded-3xl p-6 sm:p-7 border border-stone-200/80 hover:border-amber-300 shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
+                key={`r1-${i}`}
+                className="w-[300px] sm:w-[350px] md:w-[380px] shrink-0 bg-white rounded-3xl p-5 sm:p-6 border-2 border-stone-200 border-b-[5px] border-b-stone-300 hover:border-amber-400 hover:border-b-amber-500 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between cursor-pointer group"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
+                  <div className="flex items-center justify-between gap-2 mb-3.5">
                     <div className="flex items-center space-x-1">
-                      {[...Array(5)].map((_, j) => (
-                        <Star key={j} className={`w-4 h-4 ${j < review.rating ? 'text-amber-400 fill-amber-400' : 'text-stone-200'}`} />
+                      {[...Array(5)].map((_, starIdx) => (
+                        <Star key={starIdx} className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
                       ))}
+                      <span className="text-xs font-black text-stone-900 ml-1">5.0</span>
                     </div>
-                    {review.tag && (
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200">
-                        {review.tag}
-                      </span>
-                    )}
+                    <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 flex items-center gap-1 shadow-2xs">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                      {review.tag || 'Verified Subscriber'}
+                    </span>
                   </div>
-                  <p className="text-stone-700 text-xs sm:text-sm mb-6 leading-relaxed italic">&ldquo;{review.text}&rdquo;</p>
+
+                  <p className="text-stone-700 text-xs sm:text-sm mb-4 leading-relaxed line-clamp-3 italic">
+                    &ldquo;{review.text}&rdquo;
+                  </p>
                 </div>
 
-                <div className="flex items-center space-x-3 pt-4 border-t border-stone-200/60">
-                  <div className="w-9 h-9 bg-gradient-to-tr from-amber-500 to-orange-500 text-white rounded-full flex items-center justify-center text-xs font-black shadow-xs shrink-0">
+                <div className="flex items-center space-x-3 pt-3.5 border-t border-stone-100">
+                  <div className="w-9 h-9 bg-gradient-to-tr from-amber-500 to-[#B91C1C] text-white rounded-full flex items-center justify-center text-xs font-black shadow-xs shrink-0">
                     {review.avatar}
                   </div>
                   <div className="min-w-0">
-                    <span className="block font-bold text-stone-900 text-sm truncate">{review.name}</span>
+                    <div className="flex items-center gap-1.5">
+                      <span className="font-bold text-stone-900 text-sm truncate">{review.name}</span>
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    </div>
                     <span className="block text-[11px] text-stone-500 font-medium truncate">{review.role}</span>
                   </div>
                 </div>
               </div>
             ))}
           </div>
+        </div>
 
-          {/* Mobile Swipe Hint */}
-          <div className="flex sm:hidden items-center justify-center gap-1.5 text-[11px] text-stone-400 font-medium mt-3">
-            <span>← Swipe horizontally to explore more reviews →</span>
+        {/* TRACK 2: Moving Smoothly in Reverse to the Right */}
+        <div className="relative w-full overflow-hidden">
+          <div className="flex gap-5 sm:gap-6 animate-marquee-reverse py-2 hover:[animation-play-state:paused]">
+            {[...reviewsRow2, ...reviewsRow2].map((review, i) => (
+              <div
+                key={`r2-${i}`}
+                className="w-[300px] sm:w-[350px] md:w-[380px] shrink-0 bg-white rounded-3xl p-5 sm:p-6 border-2 border-stone-200 border-b-[5px] border-b-stone-300 hover:border-amber-400 hover:border-b-amber-500 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between cursor-pointer group"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-3.5">
+                    <div className="flex items-center space-x-1">
+                      {[...Array(5)].map((_, starIdx) => (
+                        <Star key={starIdx} className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+                      ))}
+                      <span className="text-xs font-black text-stone-900 ml-1">5.0</span>
+                    </div>
+                    <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 flex items-center gap-1 shadow-2xs">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                      {review.tag || 'Verified Subscriber'}
+                    </span>
+                  </div>
+
+                  <p className="text-stone-700 text-xs sm:text-sm mb-4 leading-relaxed line-clamp-3 italic">
+                    &ldquo;{review.text}&rdquo;
+                  </p>
+                </div>
+
+                <div className="flex items-center space-x-3 pt-3.5 border-t border-stone-100">
+                  <div className="w-9 h-9 bg-gradient-to-tr from-orange-500 to-amber-500 text-white rounded-full flex items-center justify-center text-xs font-black shadow-xs shrink-0">
+                    {review.avatar}
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1.5">
+                      <span className="font-bold text-stone-900 text-sm truncate">{review.name}</span>
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    </div>
+                    <span className="block text-[11px] text-stone-500 font-medium truncate">{review.role}</span>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
+
+        {/* Interactive Pause Hint */}
+        <p className="text-center text-xs text-stone-400 font-semibold mt-8 flex items-center justify-center gap-2">
+          <span>👈 Hover over any subscriber review to pause scroller 👉</span>
+        </p>
+
       </section>
 
       {/* =========================================================================
