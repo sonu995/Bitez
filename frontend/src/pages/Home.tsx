@@ -426,152 +426,9 @@ const Home: React.FC = () => {
     }
   };
 
-  const thaliShowcaseItems = [
-    {
-      id: 'thali-royal-paneer',
-      name: 'Royal Shahi Paneer Thali',
-      tag: 'Bestseller',
-      tagBg: 'bg-[#B91C1C] text-white',
-      rating: 4.9,
-      reviewsCount: '450+',
-      price: 109,
-      originalPrice: 149,
-      messOffer: 'From ₹40 in Mess Plan',
-      prepTime: '20-25m',
-      slot: 'Lunch & Dinner',
-      isVeg: true,
-      video: '/food-prep-loop.mp4',
-      image: 'https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?auto=compress&cs=tinysrgb&w=700',
-      fallback: '/categories/thali.png',
-      restaurant: 'Bitez Central Kitchen',
-      items: ['4 Butter Phulkas', 'Shahi Paneer', 'Dal Makhani', 'Jeera Basmati Rice', 'Gulab Jamun'],
-      calories: '650 kcal'
-    },
-    {
-      id: 'thali-ghar-daily',
-      name: 'Ghar Ki Homestyle Thali',
-      tag: 'Zero Soda',
-      tagBg: 'bg-emerald-600 text-white',
-      rating: 4.8,
-      reviewsCount: '890+',
-      price: 79,
-      originalPrice: 99,
-      messOffer: 'From ₹40 in Mess Plan',
-      prepTime: '20m',
-      slot: 'Daily Lunch',
-      isVeg: true,
-      video: '/messoka-video.mp4',
-      image: 'https://images.pexels.com/photos/1624487/pexels-photo-1624487.jpeg?auto=compress&cs=tinysrgb&w=700',
-      fallback: '/categories/thali.png',
-      restaurant: 'Bitez Homestyle Kitchen',
-      items: ['4 Whole Wheat Rotis', 'Yellow Dal Tadka', 'Seasonal Sukhi Sabzi', 'Steamed Rice', 'Crispy Papad'],
-      calories: '520 kcal'
-    },
-    {
-      id: 'thali-maharaja-deluxe',
-      name: 'Maharaja Deluxe Feast Thali',
-      tag: 'Chef Special',
-      tagBg: 'bg-amber-500 text-white font-extrabold',
-      rating: 4.9,
-      reviewsCount: '320+',
-      price: 129,
-      originalPrice: 179,
-      messOffer: 'Special Pass Add-on',
-      prepTime: '25m',
-      slot: 'Royal Dinner',
-      isVeg: true,
-      video: '/food-prep-loop.mp4',
-      image: 'https://images.pexels.com/photos/2474661/pexels-photo-2474661.jpeg?auto=compress&cs=tinysrgb&w=700',
-      fallback: '/categories/thali.png',
-      restaurant: 'Bitez Royal Rasoi',
-      items: ['Kadhai Paneer', 'Mix Veg Curry', 'Dal Fry', '4 Ghee Phulkas', 'Matar Pulao', 'Sweet Dish'],
-      calories: '740 kcal'
-    },
-    {
-      id: 'thali-student-mini',
-      name: 'Student Pocket Mini Thali',
-      tag: 'Pocket Friendly',
-      tagBg: 'bg-emerald-700 text-white',
-      rating: 4.7,
-      reviewsCount: '620+',
-      price: 59,
-      originalPrice: 79,
-      messOffer: 'From ₹35 in Mess Plan',
-      prepTime: '15m',
-      slot: 'Quick Meal',
-      isVeg: true,
-      video: '/bitez-food-delivery-animation.mp4',
-      image: 'https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?auto=compress&cs=tinysrgb&w=700',
-      fallback: '/categories/thali.png',
-      restaurant: 'Bitez Campus Express',
-      items: ['3 Warm Phulkas', 'Homestyle Dal Fry', 'Aloo Matar Rasedar', 'Jeera Rice'],
-      calories: '450 kcal'
-    },
-    {
-      id: 'thali-fitness-protein',
-      name: 'High-Protein Fitness Thali',
-      tag: '32g Protein',
-      tagBg: 'bg-stone-900 text-amber-300',
-      rating: 4.9,
-      reviewsCount: '210+',
-      price: 139,
-      originalPrice: 169,
-      messOffer: 'Fitness Pass Eligible',
-      prepTime: '25m',
-      slot: 'Gym & Healthy',
-      isVeg: true,
-      video: '/food-prep-loop.mp4',
-      image: 'https://images.pexels.com/photos/1437267/pexels-photo-1437267.jpeg?auto=compress&cs=tinysrgb&w=700',
-      fallback: '/categories/thali.png',
-      restaurant: 'Bitez Health Kitchen',
-      items: ['150g Paneer Bhurji', 'Sprouted Moong Salad', '3 Multigrain Rotis', 'Brown Rice', 'Curd Bowl'],
-      calories: '580 kcal'
-    },
-    {
-      id: 'thali-south-indian',
-      name: 'South Indian Meals Thali',
-      tag: 'Traditional',
-      tagBg: 'bg-amber-600 text-white',
-      rating: 4.8,
-      reviewsCount: '340+',
-      price: 99,
-      originalPrice: 129,
-      messOffer: 'Rotating Weekly Menu',
-      prepTime: '20m',
-      slot: 'Lunch Slot',
-      isVeg: true,
-      video: '/hero-animated-delivery.mp4',
-      image: 'https://images.pexels.com/photos/5560763/pexels-photo-5560763.jpeg?auto=compress&cs=tinysrgb&w=700',
-      fallback: '/categories/thali.png',
-      restaurant: 'Bitez Dakshin Kitchen',
-      items: ['Steamed Ponni Rice', 'Madras Sambhar', 'Tomato Pepper Rasam', 'Beans Poriyal', 'Appalam & Payasam'],
-      calories: '510 kcal'
-    },
-    {
-      id: 'thali-dal-makhani',
-      name: 'Amritsari Dal Makhani Thali',
-      tag: 'Butter Special',
-      tagBg: 'bg-red-700 text-white',
-      rating: 4.9,
-      reviewsCount: '510+',
-      price: 99,
-      originalPrice: 139,
-      messOffer: 'From ₹40 in Mess Plan',
-      prepTime: '20m',
-      slot: 'Lunch & Dinner',
-      isVeg: true,
-      video: '/messoka-video.mp4',
-      image: 'https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?auto=compress&cs=tinysrgb&w=700',
-      fallback: '/categories/thali.png',
-      restaurant: 'Bitez Central Kitchen',
-      items: ['Slow-Cooked Dal Makhani', '4 Butter Phulkas', 'Jeera Pulao', 'Sirka Onion & Chutney'],
-      calories: '610 kcal'
-    },
-  ];
-
-  // Dynamic Daily Homestyle Thalis from Backend
-  const [thaliItems, setThaliItems] = useState<any[]>(thaliShowcaseItems);
-  const [loadingThalis, setLoadingThalis] = useState<boolean>(false);
+  // Dynamic Daily Homestyle Thalis purely from Backend API
+  const [thaliItems, setThaliItems] = useState<any[]>([]);
+  const [loadingThalis, setLoadingThalis] = useState<boolean>(true);
 
   useEffect(() => {
     let isMounted = true;
@@ -583,7 +440,7 @@ const Home: React.FC = () => {
           setThaliItems(res.thalis);
         }
       } catch (err) {
-        console.warn('Backend thalis fetch notice, using fallback list:', err);
+        console.warn('Backend thalis fetch notice:', err);
       } finally {
         if (isMounted) setLoadingThalis(false);
       }
@@ -1270,133 +1127,153 @@ const Home: React.FC = () => {
           </div>
 
           {/* Horizontal Scroll Track */}
-          <div
-            ref={thaliSliderRef}
-            onScroll={handleThaliScroll}
-            className="flex gap-5 sm:gap-6 overflow-x-auto pb-6 pt-3 px-1 snap-x snap-mandatory scroll-smooth [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            {thaliItems.map((thali) => {
-              const qty = getCartQuantity(thali.id);
-              return (
-                <motion.div
-                  key={thali.id}
-                  whileHover={{ y: -8, scale: 1.02 }}
-                  transition={{ type: "spring", stiffness: 350, damping: 22 }}
-                  className="w-[260px] sm:w-[280px] lg:w-[295px] shrink-0 snap-start relative rounded-[1.75rem] p-2.5 sm:p-3 flex flex-col justify-between transition-all duration-300 bg-white border-2 border-stone-200 border-b-[5px] border-b-stone-300 shadow-lg hover:border-amber-400 hover:border-b-amber-500 hover:shadow-2xl group"
-                  style={{ transformStyle: 'preserve-3d' }}
+          {loadingThalis && thaliItems.length === 0 ? (
+            <div className="flex gap-5 sm:gap-6 overflow-x-auto pb-6 pt-3 px-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {[1, 2, 3, 4].map((sk) => (
+                <div
+                  key={sk}
+                  className="w-[260px] sm:w-[280px] lg:w-[295px] shrink-0 rounded-[1.75rem] p-3 bg-white border-2 border-stone-200 border-b-[5px] border-b-stone-300 shadow-md animate-pulse space-y-3"
                 >
-                  {/* Top: Big Running Video Banner */}
-                  <div>
-                    {/* Big Video Showcase */}
-                    <div className="relative h-56 sm:h-64 w-full rounded-2xl overflow-hidden bg-stone-900 mb-2.5 shadow-inner">
-                      <video
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
-                        poster={thali.image}
-                        className="w-full h-full object-cover select-none pointer-events-none group-hover:scale-106 transition-transform duration-500"
-                      >
-                        <source src={thali.video} type="video/mp4" />
-                      </video>
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25 pointer-events-none" />
+                  <div className="h-56 sm:h-64 bg-stone-200/80 rounded-2xl w-full"></div>
+                  <div className="h-5 bg-stone-200 rounded w-3/4"></div>
+                  <div className="h-10 bg-amber-50 rounded-xl"></div>
+                  <div className="h-8 bg-stone-100 rounded-xl"></div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div
+              ref={thaliSliderRef}
+              onScroll={handleThaliScroll}
+              className="flex gap-5 sm:gap-6 overflow-x-auto pb-6 pt-3 px-1 snap-x snap-mandatory scroll-smooth [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {thaliItems.map((thali) => {
+                const qty = getCartQuantity(thali.id || thali._id);
+                const itemsList = Array.isArray(thali.items)
+                  ? thali.items.join(' • ')
+                  : (thali.items || thali.description || 'Homestyle student thali cooked fresh');
 
-                      {/* Veg Indicator & Live Pulse */}
-                      <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5 pointer-events-none">
-                        <div className="w-4 h-4 rounded border bg-white/95 flex items-center justify-center shadow-xs border-emerald-600">
-                          <div className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
-                        </div>
-                        <span className="bg-red-600/95 text-white text-[9px] font-black px-1.5 py-0.5 rounded-full flex items-center gap-1 shadow-sm uppercase tracking-wider backdrop-blur-xs">
-                          <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />
-                          Live
-                        </span>
-                      </div>
-
-                      {/* Tag Ribbon */}
-                      <span className={`absolute top-2.5 right-2.5 text-[9px] font-extrabold px-2 py-0.5 rounded-full shadow-md uppercase tracking-wider ${thali.tagBg}`}>
-                        {thali.tag}
-                      </span>
-
-                      {/* Prep Time & Calories Overlay */}
-                      <div className="absolute bottom-2.5 inset-x-2.5 flex items-center justify-between text-[10px] font-medium text-white pointer-events-none">
-                        <span className="bg-black/60 backdrop-blur-md px-2 py-0.5 rounded-full flex items-center gap-1 border border-white/10 font-mono text-[9px]">
-                          <Clock className="w-2.5 h-2.5 text-amber-300" />
-                          <span>{thali.prepTime}</span>
-                        </span>
-                        <span className="bg-black/60 backdrop-blur-md px-2 py-0.5 rounded-full border border-white/10 text-[9px]">
-                          {thali.calories}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Compact Title & Rating (Chota & Clean) */}
-                    <div className="flex items-start justify-between gap-1.5 mb-0.5 px-1">
-                      <h3 className="font-display text-sm sm:text-base font-bold text-stone-900 tracking-tight leading-snug truncate">
-                        {thali.name}
-                      </h3>
-                      <div className="flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-stone-100 text-stone-800 text-[10px] font-bold shrink-0">
-                        <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
-                        <span>{thali.rating}</span>
-                      </div>
-                    </div>
-
-                    {/* Single Line Items List (Chota) */}
-                    <p className="text-[11px] text-stone-500 font-medium truncate mb-2 px-1">
-                      {thali.items.join(' • ')}
-                    </p>
-                  </div>
-
-                  {/* Pricing & Add to Cart (Compact Strip) */}
-                  <div className="pt-2 border-t border-stone-100 px-1">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <div className="flex items-baseline gap-1">
-                          <span className="font-display text-lg sm:text-xl font-black text-stone-900 tabular-nums">
-                            ₹{thali.price}
-                          </span>
-                          {thali.originalPrice && (
-                            <span className="text-[10px] text-stone-400 line-through tabular-nums">
-                              ₹{thali.originalPrice}
-                            </span>
-                          )}
-                        </div>
-                        <span className="inline-block text-[9px] font-extrabold text-amber-800 bg-amber-50 border border-amber-200/80 px-1.5 py-0.5 rounded-full leading-none">
-                          {thali.messOffer}
-                        </span>
-                      </div>
-
-                      {/* Add Button / Counter */}
-                      {qty === 0 ? (
-                        <button
-                          onClick={() => handleAddToCart(thali)}
-                          className="px-3.5 py-1.5 rounded-full bg-[#B91C1C] hover:bg-[#991B1B] text-white font-bold text-xs transition-all flex items-center gap-1 cursor-pointer shadow-[0_2.5px_0_0_#7f1d1d] active:translate-y-0.5 active:shadow-none"
+                return (
+                  <motion.div
+                    key={thali.id || thali._id}
+                    whileHover={{ y: -8, scale: 1.02 }}
+                    transition={{ type: "spring", stiffness: 350, damping: 22 }}
+                    className="w-[260px] sm:w-[280px] lg:w-[295px] shrink-0 snap-start relative rounded-[1.75rem] p-2.5 sm:p-3 flex flex-col justify-between transition-all duration-300 bg-white border-2 border-stone-200 border-b-[5px] border-b-stone-300 shadow-lg hover:border-amber-400 hover:border-b-amber-500 hover:shadow-2xl group"
+                    style={{ transformStyle: 'preserve-3d' }}
+                  >
+                    {/* Top: Big Running Video Banner */}
+                    <div>
+                      {/* Big Video Showcase */}
+                      <div className="relative h-56 sm:h-64 w-full rounded-2xl overflow-hidden bg-stone-900 mb-2.5 shadow-inner">
+                        <video
+                          autoPlay
+                          muted
+                          loop
+                          playsInline
+                          poster={thali.image || '/categories/thali.png'}
+                          className="w-full h-full object-cover select-none pointer-events-none group-hover:scale-106 transition-transform duration-500"
                         >
-                          <span>Add</span>
-                          <Plus className="w-3 h-3" />
-                        </button>
-                      ) : (
-                        <div className="flex items-center bg-[#B91C1C] text-white rounded-full px-2 py-1 gap-1.5 shadow-sm">
-                          <button
-                            onClick={() => updateQuantity(thali.id, qty - 1)}
-                            className="w-4 h-4 rounded-full hover:bg-white/20 flex items-center justify-center font-bold text-xs transition-colors cursor-pointer"
-                          >
-                            <Minus className="w-2.5 h-2.5" />
-                          </button>
-                          <span className="font-bold text-xs w-3 text-center tabular-nums">{qty}</span>
-                          <button
-                            onClick={() => updateQuantity(thali.id, qty + 1)}
-                            className="w-4 h-4 rounded-full hover:bg-white/20 flex items-center justify-center font-bold text-xs transition-colors cursor-pointer"
-                          >
-                            <Plus className="w-2.5 h-2.5" />
-                          </button>
+                          <source src={thali.video || '/food-prep-loop.mp4'} type="video/mp4" />
+                        </video>
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25 pointer-events-none" />
+
+                        {/* Veg Indicator & Live Pulse */}
+                        <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5 pointer-events-none">
+                          <div className={`w-4 h-4 rounded border bg-white/95 flex items-center justify-center shadow-xs ${thali.isVeg !== false ? 'border-emerald-600' : 'border-red-600'}`}>
+                            <div className={`w-1.5 h-1.5 rounded-full ${thali.isVeg !== false ? 'bg-emerald-600' : 'bg-red-600'}`} />
+                          </div>
+                          <span className="bg-red-600/95 text-white text-[9px] font-black px-1.5 py-0.5 rounded-full flex items-center gap-1 shadow-sm uppercase tracking-wider backdrop-blur-xs">
+                            <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />
+                            Live
+                          </span>
                         </div>
-                      )}
+
+                        {/* Tag Ribbon */}
+                        <span className={`absolute top-2.5 right-2.5 text-[9px] font-extrabold px-2 py-0.5 rounded-full shadow-md uppercase tracking-wider ${thali.tagBg || 'bg-[#B91C1C] text-white'}`}>
+                          {thali.tag || 'Homestyle'}
+                        </span>
+
+                        {/* Prep Time & Calories Overlay */}
+                        <div className="absolute bottom-2.5 inset-x-2.5 flex items-center justify-between text-[10px] font-medium text-white pointer-events-none">
+                          <span className="bg-black/60 backdrop-blur-md px-2 py-0.5 rounded-full flex items-center gap-1 border border-white/10 font-mono text-[9px]">
+                            <Clock className="w-2.5 h-2.5 text-amber-300" />
+                            <span>{thali.prepTime || '20m'}</span>
+                          </span>
+                          <span className="bg-black/60 backdrop-blur-md px-2 py-0.5 rounded-full border border-white/10 text-[9px]">
+                            {thali.calories || '550 kcal'}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Compact Title & Rating (Chota & Clean) */}
+                      <div className="flex items-start justify-between gap-1.5 mb-0.5 px-1">
+                        <h3 className="font-display text-sm sm:text-base font-bold text-stone-900 tracking-tight leading-snug truncate">
+                          {thali.name}
+                        </h3>
+                        <div className="flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-stone-100 text-stone-800 text-[10px] font-bold shrink-0">
+                          <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+                          <span>{thali.rating || 4.8}</span>
+                        </div>
+                      </div>
+
+                      {/* Single Line Items List (Chota) */}
+                      <p className="text-[11px] text-stone-500 font-medium truncate mb-2 px-1">
+                        {itemsList}
+                      </p>
                     </div>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
+
+                    {/* Pricing & Add to Cart (Compact Strip) */}
+                    <div className="pt-2 border-t border-stone-100 px-1">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <div className="flex items-baseline gap-1">
+                            <span className="font-display text-lg sm:text-xl font-black text-stone-900 tabular-nums">
+                              ₹{thali.price}
+                            </span>
+                            {thali.originalPrice && (
+                              <span className="text-[10px] text-stone-400 line-through tabular-nums">
+                                ₹{thali.originalPrice}
+                              </span>
+                            )}
+                          </div>
+                          <span className="inline-block text-[9px] font-extrabold text-amber-800 bg-amber-50 border border-amber-200/80 px-1.5 py-0.5 rounded-full leading-none">
+                            {thali.messOffer || 'From ₹40 in Mess Plan'}
+                          </span>
+                        </div>
+
+                        {/* Add Button / Counter */}
+                        {qty === 0 ? (
+                          <button
+                            onClick={() => handleAddToCart(thali)}
+                            className="px-3.5 py-1.5 rounded-full bg-[#B91C1C] hover:bg-[#991B1B] text-white font-bold text-xs transition-all flex items-center gap-1 cursor-pointer shadow-[0_2.5px_0_0_#7f1d1d] active:translate-y-0.5 active:shadow-none"
+                          >
+                            <span>Add</span>
+                            <Plus className="w-3 h-3" />
+                          </button>
+                        ) : (
+                          <div className="flex items-center bg-[#B91C1C] text-white rounded-full px-2 py-1 gap-1.5 shadow-sm">
+                            <button
+                              onClick={() => updateQuantity(thali.id || thali._id, qty - 1)}
+                              className="w-4 h-4 rounded-full hover:bg-white/20 flex items-center justify-center font-bold text-xs transition-colors cursor-pointer"
+                            >
+                              <Minus className="w-2.5 h-2.5" />
+                            </button>
+                            <span className="font-bold text-xs w-3 text-center tabular-nums">{qty}</span>
+                            <button
+                              onClick={() => updateQuantity(thali.id || thali._id, qty + 1)}
+                              className="w-4 h-4 rounded-full hover:bg-white/20 flex items-center justify-center font-bold text-xs transition-colors cursor-pointer"
+                            >
+                              <Plus className="w-2.5 h-2.5" />
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          )}
 
           {/* Bottom Trust & Timetable Bar */}
           <div className="flex flex-wrap items-center justify-between gap-4 mt-6 p-4 sm:p-5 rounded-2xl bg-white border border-stone-200 shadow-xs">
