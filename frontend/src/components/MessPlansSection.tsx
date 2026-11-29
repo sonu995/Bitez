@@ -16,6 +16,8 @@ export interface MessPlanItem {
   id?: string;
   _id?: string;
   name: string;
+  dietType?: 'veg' | 'non-veg' | string;
+  isVeg?: boolean;
   monthlyPrice?: number | string;
   price?: number;
   semesterDiscount?: number | string;
@@ -49,6 +51,7 @@ const MessPlansSection: React.FC<MessPlansSectionProps> = ({
   const [internalPlans, setInternalPlans] = useState<MessPlanItem[]>([]);
   const [internalLoading, setInternalLoading] = useState<boolean>(true);
   const [billingCycle, setBillingCycle] = useState<'monthly' | 'semester'>('monthly');
+  const [dietFilter, setDietFilter] = useState<'all' | 'veg' | 'non-veg'>('all');
 
   // Carousel scroll state
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -80,6 +83,32 @@ const MessPlansSection: React.FC<MessPlansSectionProps> = ({
   const activePlans = propPlans && propPlans.length > 0 ? propPlans : internalPlans;
   const isLoading = propLoading !== undefined ? propLoading : internalLoading;
 
+  // Helper to determine if a plan is Pure Veg
+  const isPlanVeg = (plan: MessPlanItem) => {
+    if (plan.dietType === 'non-veg' || plan.isVeg === false) return false;
+    if (plan.dietType === 'veg' || plan.isVeg === true) return true;
+    return !/non-veg|egg|chicken|meat|fish|biryani/i.test(plan.name || '');
+  };
+
+  // Filtered plans based on diet selection
+  const filteredPlans = activePlans.filter((plan) => {
+    const veg = isPlanVeg(plan);
+    if (dietFilter === 'veg') return veg;
+    if (dietFilter === 'non-veg') return !veg;
+    return true;
+  });
+
+  const vegCount = activePlans.filter((p) => isPlanVeg(p)).length;
+  const nonVegCount = activePlans.filter((p) => !isPlanVeg(p)).length;
+
+  // Reset scroll and index when diet filter changes
+  useEffect(() => {
+    setActivePlanIndex(0);
+    if (scrollRef.current) {
+      scrollRef.current.scrollTo({ left: 0, behavior: 'smooth' });
+    }
+  }, [dietFilter]);
+
   const handleScroll = () => {
     if (scrollRef.current) {
       const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current;
@@ -88,7 +117,7 @@ const MessPlansSection: React.FC<MessPlansSectionProps> = ({
 
       const cardWidth = 340;
       const index = Math.round(scrollLeft / cardWidth);
-      setActivePlanIndex(Math.min(Math.max(index, 0), activePlans.length - 1));
+      setActivePlanIndex(Math.min(Math.max(index, 0), Math.max(0, filteredPlans.length - 1)));
     }
   };
 
@@ -142,7 +171,7 @@ const MessPlansSection: React.FC<MessPlansSectionProps> = ({
           </p>
 
           {/* Monthly vs Semester Switcher & Carousel Arrows */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-2">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-3">
             <div className="inline-flex items-center bg-stone-100 p-1.5 rounded-full border border-stone-200/90 shadow-inner">
               <button
                 type="button"
@@ -202,9 +231,71 @@ const MessPlansSection: React.FC<MessPlansSectionProps> = ({
             </div>
           </div>
 
+          {/* Diet Filter Bar (Veg / Non-Veg Toggle) */}
+          <div className="flex items-center justify-center gap-2.5 mt-3 flex-wrap">
+            <button
+              type="button"
+              onClick={() => setDietFilter('all')}
+              className={`px-4 py-2 rounded-full font-bold text-xs sm:text-sm transition-all duration-200 cursor-pointer flex items-center gap-2 border ${
+                dietFilter === 'all'
+                  ? 'bg-stone-900 text-white border-stone-900 shadow-md'
+                  : 'bg-white text-stone-600 border-stone-200 hover:border-stone-300 hover:text-stone-900 shadow-2xs'
+              }`}
+            >
+              <span>🍽️ All Plans</span>
+              <span
+                className={`text-[10px] px-2 py-0.5 rounded-full font-extrabold ${
+                  dietFilter === 'all' ? 'bg-stone-700 text-white' : 'bg-stone-100 text-stone-600'
+                }`}
+              >
+                {activePlans.length}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setDietFilter('veg')}
+              className={`px-4 py-2 rounded-full font-bold text-xs sm:text-sm transition-all duration-200 cursor-pointer flex items-center gap-2 border ${
+                dietFilter === 'veg'
+                  ? 'bg-emerald-600 text-white border-emerald-600 shadow-md shadow-emerald-600/20'
+                  : 'bg-white text-emerald-800 border-emerald-200 hover:border-emerald-300 hover:bg-emerald-50/50 shadow-2xs'
+              }`}
+            >
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block border border-white" />
+              <span>Pure Veg Only</span>
+              <span
+                className={`text-[10px] px-2 py-0.5 rounded-full font-extrabold ${
+                  dietFilter === 'veg' ? 'bg-emerald-800 text-white' : 'bg-emerald-100 text-emerald-800'
+                }`}
+              >
+                {vegCount}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setDietFilter('non-veg')}
+              className={`px-4 py-2 rounded-full font-bold text-xs sm:text-sm transition-all duration-200 cursor-pointer flex items-center gap-2 border ${
+                dietFilter === 'non-veg'
+                  ? 'bg-[#B91C1C] text-white border-[#B91C1C] shadow-md shadow-red-700/20'
+                  : 'bg-white text-red-800 border-red-200 hover:border-red-300 hover:bg-red-50/50 shadow-2xs'
+              }`}
+            >
+              <span className="w-2.5 h-2.5 rounded-full bg-red-600 inline-block border border-white" />
+              <span>Non-Veg & Egg</span>
+              <span
+                className={`text-[10px] px-2 py-0.5 rounded-full font-extrabold ${
+                  dietFilter === 'non-veg' ? 'bg-red-900 text-white' : 'bg-red-100 text-red-800'
+                }`}
+              >
+                {nonVegCount}
+              </span>
+            </button>
+          </div>
+
           {/* Mobile Swipe Hint */}
           <p className="text-xs text-stone-400 font-semibold sm:hidden mt-3">
-            👈 Swipe left/right to view all meal passes 👉
+            👈 Swipe left/right to view meal passes 👉
           </p>
         </div>
 
@@ -221,6 +312,23 @@ const MessPlansSection: React.FC<MessPlansSectionProps> = ({
               </div>
             ))}
           </div>
+        ) : filteredPlans.length === 0 ? (
+          <div className="max-w-md mx-auto text-center py-12 px-6 bg-white rounded-3xl border-2 border-stone-200 shadow-sm mb-6">
+            <div className="text-4xl mb-3">🥗</div>
+            <h4 className="text-lg font-bold text-stone-900 mb-1">
+              No {dietFilter === 'veg' ? 'Pure Veg' : 'Non-Veg'} plans found
+            </h4>
+            <p className="text-xs text-stone-500 mb-4">
+              Try switching your diet filter to view all available mess subscription options.
+            </p>
+            <button
+              type="button"
+              onClick={() => setDietFilter('all')}
+              className="px-5 py-2 rounded-full bg-stone-900 hover:bg-stone-800 text-white text-xs font-bold transition-all shadow-sm cursor-pointer"
+            >
+              Show All Plans
+            </button>
+          </div>
         ) : (
           <div
             ref={scrollRef}
@@ -228,7 +336,7 @@ const MessPlansSection: React.FC<MessPlansSectionProps> = ({
             className="flex gap-6 items-stretch overflow-x-auto pb-8 pt-5 px-2 max-w-7xl mx-auto mb-4 scrollbar-hide snap-x snap-mandatory scroll-smooth"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
-            {activePlans.map((plan, i) => {
+            {filteredPlans.map((plan, i) => {
               const basePrice = Number(plan.monthlyPrice || plan.price) || 2499;
               const discountPct = Number(plan.semesterDiscount) || 15;
               const semesterMonthly = Math.round(basePrice * (1 - discountPct / 100));
@@ -237,6 +345,7 @@ const MessPlansSection: React.FC<MessPlansSectionProps> = ({
               const isPopular = Boolean(plan.isPopular || plan.popular);
               const mealsPerDay = plan.mealsPerDay || (parseInt(plan.meals || '2') || 2);
               const perMeal = Math.max(5, Math.round(currentPrice / (mealsPerDay * 30)));
+              const planVeg = isPlanVeg(plan);
 
               const features = Array.isArray(plan.features)
                 ? plan.features
@@ -281,16 +390,30 @@ const MessPlansSection: React.FC<MessPlansSectionProps> = ({
 
                   <div>
                     <div className="flex items-start justify-between mt-2 mb-2">
-                      <div>
-                        <h3 className="font-display text-2xl font-black text-stone-900 tracking-tight">
+                      <div className="pr-2">
+                        <h3 className="font-display text-2xl font-black text-stone-900 tracking-tight leading-snug">
                           {plan.name}
                         </h3>
-                        <p className="text-[#B91C1C] font-bold text-xs mt-0.5">
-                          {plan.mealsPerDay ? `${plan.mealsPerDay} Meal${plan.mealsPerDay > 1 ? 's' : ''} / Day` : 'Wholesome Student Meal'}
-                        </p>
+                        <div className="flex items-center gap-1.5 mt-1.5 flex-wrap">
+                          <span className="text-[#B91C1C] font-bold text-xs">
+                            {plan.mealsPerDay ? `${plan.mealsPerDay} Meal${plan.mealsPerDay > 1 ? 's' : ''} / Day` : 'Wholesome Student Meal'}
+                          </span>
+                          <span className="text-stone-300">•</span>
+                          {planVeg ? (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-extrabold uppercase tracking-wide">
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                              Pure Veg
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-red-50 text-red-700 border border-red-200 text-[10px] font-extrabold uppercase tracking-wide">
+                              <span className="w-1.5 h-1.5 rounded-full bg-red-600" />
+                              Non-Veg / Egg
+                            </span>
+                          )}
+                        </div>
                       </div>
-                      <div className="w-10 h-10 rounded-2xl bg-amber-50 border border-amber-200/70 flex items-center justify-center text-lg shadow-2xs">
-                        {isPopular ? '🍱' : isTrial ? '✨' : isPremium ? '👑' : '🥗'}
+                      <div className="w-10 h-10 shrink-0 rounded-2xl bg-amber-50 border border-amber-200/70 flex items-center justify-center text-lg shadow-2xs">
+                        {isPopular ? (planVeg ? '🍱' : '🍗') : isTrial ? '✨' : isPremium ? '👑' : planVeg ? '🥗' : '🍳'}
                       </div>
                     </div>
 
@@ -352,9 +475,9 @@ const MessPlansSection: React.FC<MessPlansSectionProps> = ({
         )}
 
         {/* Dots Indicator for Plans */}
-        {activePlans.length > 1 && (
+        {filteredPlans.length > 1 && (
           <div className="flex justify-center items-center gap-2 mb-10">
-            {activePlans.map((_, dotIdx) => (
+            {filteredPlans.map((_, dotIdx) => (
               <button
                 key={dotIdx}
                 type="button"
