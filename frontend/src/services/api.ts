@@ -981,3 +981,40 @@ export const paymentAPI = {
     }).then(handleResponse)
 };
 
+// ── FEEDBACK & REVIEWS API ─────────────────────────────────────
+export const feedbackAPI = {
+  getAll: (params?: { type?: string; limit?: number }) => {
+    const query = new URLSearchParams();
+    if (params?.type) query.append('type', params.type);
+    if (params?.limit) query.append('limit', String(params.limit));
+    const qs = query.toString() ? `?${query.toString()}` : '';
+    return fetch(`${BASE_URL}/feedback${qs}`).then(handleResponse);
+  },
+
+  getVideos: () =>
+    fetch(`${BASE_URL}/feedback/videos`).then(handleResponse),
+
+  getReviews: () =>
+    fetch(`${BASE_URL}/feedback/reviews`).then(handleResponse),
+
+  submit: (data: {
+    name: string;
+    role?: string;
+    campus?: string;
+    rating?: number;
+    comment: string;
+    type?: 'video' | 'text';
+    mealType?: string;
+    tag?: string;
+    videoUrl?: string;
+    poster?: string;
+    highlight?: string;
+  }) =>
+    fetch(`${BASE_URL}/feedback`, {
+      method: 'POST',
+      headers: headers(),
+      body: JSON.stringify(data)
+    }).then(handleResponse)
+};
+
+

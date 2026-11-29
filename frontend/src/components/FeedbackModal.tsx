@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { X, Star, Send, Camera, Smile, Frown, Meh, CheckCircle } from 'lucide-react';
+import { feedbackAPI } from '../services/api';
 
 interface FeedbackModalProps {
   isOpen: boolean;
@@ -61,6 +62,17 @@ const FeedbackModal: React.FC<FeedbackModalProps> = ({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setShowThankYou(true);
+    
+    // Send feedback to backend database
+    const avgRating = Math.round(Object.values(ratings).reduce((sum, r) => sum + r, 0) / 4) || 5;
+    feedbackAPI.submit({
+      name: 'Subscribed Student',
+      rating: avgRating,
+      comment: feedback || (selectedTags.length > 0 ? selectedTags.join(', ') : 'Great food and timely service!'),
+      tag: selectedTags[0] || 'Verified Subscriber',
+      type: 'text'
+    }).catch(err => console.warn('Could not post feedback to backend:', err));
+
     setTimeout(() => {
       setShowThankYou(false);
       onClose();

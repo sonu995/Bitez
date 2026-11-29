@@ -1,5 +1,6 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { feedbackAPI } from '../services/api';
 import {
   Play,
   Pause,
@@ -126,23 +127,27 @@ const VideoFeedbackSection: React.FC<VideoFeedbackSectionProps> = ({
   id = 'video-feedback',
   className = ''
 }) => {
+  const [videoReviews, setVideoReviews] = useState<VideoReview[]>(VIDEO_REVIEWS);
   const [activeVideoModal, setActiveVideoModal] = useState<VideoReview | null>(null);
-  const [mutedStates, setMutedStates] = useState<Record<string, boolean>>({
-    'vid-1': true,
-    'vid-2': true,
-    'vid-3': true,
-    'vid-4': true,
-    'vid-5': true,
-    'vid-6': true
-  });
-  const [playingStates, setPlayingStates] = useState<Record<string, boolean>>({
-    'vid-1': true,
-    'vid-2': true,
-    'vid-3': true,
-    'vid-4': true,
-    'vid-5': true,
-    'vid-6': true
-  });
+  const [mutedStates, setMutedStates] = useState<Record<string, boolean>>({});
+  const [playingStates, setPlayingStates] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    let mounted = true;
+    feedbackAPI.getVideos()
+      .then((data: any) => {
+        if (mounted && data?.videos && Array.isArray(data.videos) && data.videos.length > 0) {
+          setVideoReviews(data.videos);
+        }
+      })
+      .catch((err: any) => {
+        console.warn('Fallback to bundled video reviews:', err);
+      });
+
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
@@ -249,7 +254,7 @@ const VideoFeedbackSection: React.FC<VideoFeedbackSectionProps> = ({
           onScroll={handleScroll}
           className="flex gap-5 sm:gap-6 overflow-x-auto pb-6 pt-2 px-1 snap-x snap-mandatory scroll-smooth [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {VIDEO_REVIEWS.map((review) => {
+          {videoReviews.map((review) => {
             const isPlaying = playingStates[review.id] ?? true;
             const isMuted = mutedStates[review.id] ?? true;
 

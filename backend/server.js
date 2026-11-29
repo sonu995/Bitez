@@ -65,6 +65,7 @@ app.use('/api/admin', require('./routes/admin'));
 app.use('/api/rider', require('./routes/rider'));
 app.use('/api/kitchen', require('./routes/kitchen'));
 app.use('/api/payments', require('./routes/payments'));
+app.use('/api/feedback', require('./routes/feedback'));
 
 // Health check
 app.get('/api/health', (req, res) => {

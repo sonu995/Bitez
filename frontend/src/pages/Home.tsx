@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { useCart } from '../contexts/CartContext';
 import { useAuth } from '../contexts/AuthContext';
 import { useLocationContext, POPULAR_LOCATIONS } from '../contexts/LocationContext';
-import { plansAPI, menuAPI, dishesAPI } from '../services/api';
+import { plansAPI, menuAPI, dishesAPI, feedbackAPI } from '../services/api';
 import HowBitezWorks from '../components/HowBitezWorks';
 import MessPlansSection from '../components/MessPlansSection';
 import TodaysMessMenu from '../components/TodaysMessMenu';
@@ -555,9 +555,16 @@ const Home: React.FC = () => {
       }
     }).catch((e: any) => console.error('Error fetching food items:', e))
       .finally(() => setLoadingDishes(false));
+
+    // 4. Fetch live subscriber feedback / reviews from backend
+    feedbackAPI.getReviews().then((data: any) => {
+      if (data?.reviews && Array.isArray(data.reviews) && data.reviews.length > 0) {
+        setLiveReviews(data.reviews);
+      }
+    }).catch((e: any) => console.error('Error fetching reviews:', e));
   }, []);
 
-  const reviewsRow1 = [
+  const [liveReviews, setLiveReviews] = useState<any[]>([
     {
       name: 'Rahul Sharma',
       role: 'Student, Tagore Hostel (Block A)',
@@ -611,10 +618,7 @@ const Home: React.FC = () => {
       avatar: 'SS',
       tag: 'Family 4-Box Plan',
       campus: 'Green Park'
-    }
-  ];
-
-  const reviewsRow2 = [
+    },
     {
       name: 'Ananya Sen',
       role: 'Medical Student, Ramanujan Block',
@@ -669,9 +673,12 @@ const Home: React.FC = () => {
       tag: 'Verified Student Pass',
       campus: 'Engineering Hostel'
     }
-  ];
+  ]);
 
-  const reviews = [...reviewsRow1, ...reviewsRow2];
+  const halfReviews = Math.ceil(liveReviews.length / 2);
+  const reviewsRow1 = liveReviews.slice(0, halfReviews);
+  const reviewsRow2 = liveReviews.slice(halfReviews);
+  const reviews = liveReviews;
 
   const faqs = [
     {
