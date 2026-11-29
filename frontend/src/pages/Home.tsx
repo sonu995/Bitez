@@ -682,11 +682,11 @@ const Home: React.FC = () => {
 
     // 2. Fetch live today's rotating menu & meal timings
     menuAPI.getToday().then((data: any) => {
-      if (data?.breakfast && data?.lunch && data?.dinner) {
-        setTodaysMenu({
-          breakfast: data.breakfast,
-          lunch: data.lunch,
-          dinner: data.dinner
+      if (data) {
+        setTodaysMenu(data.menu || {
+          breakfast: data.breakfast?.items || data.breakfast,
+          lunch: data.lunch?.items || data.lunch,
+          dinner: data.dinner?.items || data.dinner
         });
       }
     }).catch((e: any) => console.error('Error fetching today menu:', e));

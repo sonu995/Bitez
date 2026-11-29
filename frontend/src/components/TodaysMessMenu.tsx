@@ -20,49 +20,64 @@ const TodaysMessMenu: React.FC<TodaysMessMenuProps> = ({
   showSubscribeButton = true
 }) => {
   const navigate = useNavigate();
-  const [internalMenu, setInternalMenu] = useState<any>(null);
-  const [internalTimings, setInternalTimings] = useState<any>(null);
+  const [internalMenu, setInternalMenu] = useState<any>(propMenuData || null);
+  const [internalTimings, setInternalTimings] = useState<any>(propMealTimings || null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (propMenuData) {
-      setInternalMenu(propMenuData);
-    } else {
-      menuAPI
-        .getToday()
-        .then((res: any) => {
-          if (res?.menu || res?.lunch) {
-            setInternalMenu(res.menu || res);
-          }
-        })
-        .catch(() => {});
-    }
+    let isMounted = true;
 
-    if (propMealTimings) {
-      setInternalTimings(propMealTimings);
-    } else {
-      menuAPI
-        .getMealTimings?.()
-        .then((res: any) => {
-          if (res?.timings) {
-            setInternalTimings(res.timings);
-          }
-        })
-        .catch(() => {});
-    }
-  }, [propMenuData, propMealTimings]);
+    // Fetch live today's mess menu directly from backend
+    menuAPI
+      .getToday()
+      .then((res: any) => {
+        if (!isMounted) return;
+        if (res) {
+          const menuPayload = res.menu || {
+            breakfast: res.breakfast?.items || res.breakfast,
+            lunch: res.lunch?.items || res.lunch,
+            dinner: res.dinner?.items || res.dinner
+          };
+          setInternalMenu(menuPayload);
+        }
+      })
+      .catch((err) => {
+        console.warn('Notice: Backend today menu fetch:', err);
+      })
+      .finally(() => {
+        if (isMounted) setLoading(false);
+      });
 
-  const menu = propMenuData || internalMenu || {};
-  const timings = propMealTimings || internalTimings || {};
+    menuAPI
+      .getMealTimings?.()
+      .then((res: any) => {
+        if (!isMounted) return;
+        if (res?.timings) {
+          setInternalTimings(res.timings);
+        }
+      })
+      .catch(() => {});
+
+    return () => { isMounted = false; };
+  }, []);
+
+  // Priority: live backend internalMenu > propMenuData
+  const isPlaceholder = (val: any) => typeof val === 'string' && val.toLowerCase().includes('loading');
+  const getMealString = (val: any, fallbackStr: string) => {
+    if (!val) return fallbackStr;
+    const str = typeof val === 'string' ? val : val.items || '';
+    return str && !isPlaceholder(str) ? str : fallbackStr;
+  };
+
+  const menu = internalMenu || propMenuData || {};
+  const timings = internalTimings || propMealTimings || {};
 
   const mealsData = [
     {
       title: timings?.breakfast?.label || 'Breakfast',
       icon: <Sunrise className="w-4 h-4 text-[#B91C1C]" />,
       time: timings?.breakfast?.deliveryTimeStr || '08:00 AM – 09:30 AM',
-      items:
-        typeof menu.breakfast === 'string'
-          ? menu.breakfast
-          : menu.breakfast?.items || 'Aloo Paratha + Fresh Curd + Masala Chai',
+      items: getMealString(menu.breakfast, 'Aloo Paratha + Fresh Curd + Masala Chai'),
       tag: 'Morning Slot',
       video: '/hero-animated-delivery.mp4',
       img: 'https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?auto=compress&cs=tinysrgb&w=600',
@@ -72,10 +87,7 @@ const TodaysMessMenu: React.FC<TodaysMessMenuProps> = ({
       title: timings?.lunch?.label || 'Lunch Thali',
       icon: <Sun className="w-4 h-4 text-[#B91C1C]" />,
       time: timings?.lunch?.deliveryTimeStr || '12:30 PM – 02:00 PM',
-      items:
-        typeof menu.lunch === 'string'
-          ? menu.lunch
-          : menu.lunch?.items || 'Dal Makhani + Jeera Rice + 3 Roti + Salad',
+      items: getMealString(menu.lunch, 'Dal Makhani + Jeera Rice + 3 Roti + Salad'),
       tag: 'Lunch Slot',
       video: '/food-prep-loop.mp4',
       img: 'https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?auto=compress&cs=tinysrgb&w=600',
@@ -85,10 +97,7 @@ const TodaysMessMenu: React.FC<TodaysMessMenuProps> = ({
       title: timings?.dinner?.label || 'Dinner',
       icon: <Moon className="w-4 h-4 text-[#B91C1C]" />,
       time: timings?.dinner?.deliveryTimeStr || '07:30 PM – 09:00 PM',
-      items:
-        typeof menu.dinner === 'string'
-          ? menu.dinner
-          : menu.dinner?.items || 'Paneer Butter Masala + Rice + 3 Roti + Dal',
+      items: getMealString(menu.dinner, 'Paneer Butter Masala + Rice + 3 Roti + Dal'),
       tag: 'Dinner Slot',
       video: '/bitez-food-delivery-animation.mp4',
       img: 'https://images.pexels.com/photos/1437267/pexels-photo-1437267.jpeg?auto=compress&cs=tinysrgb&w=600',
