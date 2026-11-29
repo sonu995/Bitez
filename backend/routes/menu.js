@@ -35,6 +35,51 @@ router.get('/', async (req, res) => {
   }
 });
 
+const DEFAULT_WEEKLY_MENU = [
+  {
+    day: 'Mon',
+    breakfast: 'Stuffed Aloo Paratha + Curd + Masala Chai',
+    lunch: 'Dal Makhani + Jeera Basmati Rice + 3 Butter Roti + Salad',
+    dinner: 'Shahi Paneer + Steamed Rice + 3 Phulka Roti'
+  },
+  {
+    day: 'Tue',
+    breakfast: 'Indori Poha + Boiled Eggs / Sprouts + Fresh Juice',
+    lunch: 'Chole Masala + 3 Bhature / Roti + Boondi Raita',
+    dinner: 'Kadhai Paneer + Dal Fry + 3 Phulka Roti'
+  },
+  {
+    day: 'Wed',
+    breakfast: 'Poha + Boiled Sprouts Salad + Ginger Tea',
+    lunch: 'Shahi Paneer + Dal Makhani + 3 Butter Phulka + Jeera Rice + Boondi Raita',
+    dinner: 'Malai Kofta Curry + Yellow Tadka Dal + 3 Tawa Roti + Steamed Rice + Hot Gulab Jamun (1 pc)'
+  },
+  {
+    day: 'Thu',
+    breakfast: 'Bread Butter + Masala Omelette / Veg Sandwich + Chai',
+    lunch: 'Yellow Dal Tadka + Aloo Gobi + Steamed Rice + 3 Roti',
+    dinner: 'Mix Veg Curry + Dal Makhani + Jeera Rice + 3 Roti'
+  },
+  {
+    day: 'Fri',
+    breakfast: 'South Indian Upma + Fresh Fruit Bowl + Mint Tea',
+    lunch: 'Palak Paneer + Dal Tadka + Jeera Rice + 3 Roti',
+    dinner: 'Hyderabadi Veg Biryani + Mirchi Ka Salan + Raita'
+  },
+  {
+    day: 'Sat',
+    breakfast: 'Chole Bhature + Malai Lassi',
+    lunch: 'Pav Bhaji with Butter Pav + Roasted Papad',
+    dinner: 'Egg Curry / Shahi Paneer + Rice + 3 Butter Roti'
+  },
+  {
+    day: 'Sun',
+    breakfast: 'Puri Sabji + Sooji Halwa + Masala Chai',
+    lunch: 'Royal Sunday Thali (Paneer Lababdar, Dal Bukhara, Pulao, Gulab Jamun)',
+    dinner: 'Butter Paneer / Chicken + Garlic Naan + Kheer Feast 🎉'
+  }
+];
+
 // @route  GET /api/menu/today
 // @access Public
 router.get('/today', async (req, res) => {
@@ -42,10 +87,22 @@ router.get('/today', async (req, res) => {
     const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     const currentDay = dayNames[new Date().getDay()];
 
-    const [todayMenu, allMenu] = await Promise.all([
+    let [todayMenu, allMenu] = await Promise.all([
       WeeklyMenu.findOne({ day: currentDay }),
       WeeklyMenu.find().sort({ _id: 1 })
     ]);
+
+    // Auto-seed missing menu days if empty or incomplete
+    if (!todayMenu || !allMenu || allMenu.length < 7) {
+      for (const item of DEFAULT_WEEKLY_MENU) {
+        const exists = await WeeklyMenu.findOne({ day: item.day });
+        if (!exists) {
+          try { await WeeklyMenu.create(item); } catch (e) {}
+        }
+      }
+      todayMenu = await WeeklyMenu.findOne({ day: currentDay });
+      allMenu = await WeeklyMenu.find().sort({ _id: 1 });
+    }
 
     const weeklyObj = {};
     if (Array.isArray(allMenu)) {
@@ -58,33 +115,21 @@ router.get('/today', async (req, res) => {
       });
     }
 
-    if (todayMenu) {
-      return res.json({
-        success: true,
-        day: currentDay,
-        breakfast: { emoji: '🥪', items: todayMenu.breakfast },
-        lunch: { emoji: '🍚', items: todayMenu.lunch },
-        dinner: { emoji: '🍲', items: todayMenu.dinner },
-        menu: {
-          breakfast: todayMenu.breakfast,
-          lunch: todayMenu.lunch,
-          dinner: todayMenu.dinner
-        },
-        weekly: weeklyObj
-      });
-    }
+    const defaultDayFallback = DEFAULT_WEEKLY_MENU.find(m => m.day === currentDay) || DEFAULT_WEEKLY_MENU[0];
+    const finalBreakfast = todayMenu?.breakfast || defaultDayFallback.breakfast;
+    const finalLunch = todayMenu?.lunch || defaultDayFallback.lunch;
+    const finalDinner = todayMenu?.dinner || defaultDayFallback.dinner;
 
-    // Default fallback
     res.json({
       success: true,
       day: currentDay,
-      breakfast: { emoji: '🥪', items: 'Aloo Paratha + Curd + Chai' },
-      lunch: { emoji: '🍚', items: 'Dal Makhani + Jeera Rice + 3 Roti + Salad' },
-      dinner: { emoji: '🍲', items: 'Paneer Butter Masala + Rice + 3 Roti' },
+      breakfast: { emoji: '🥪', items: finalBreakfast },
+      lunch: { emoji: '🍚', items: finalLunch },
+      dinner: { emoji: '🍲', items: finalDinner },
       menu: {
-        breakfast: 'Aloo Paratha + Curd + Chai',
-        lunch: 'Dal Makhani + Jeera Rice + 3 Roti + Salad',
-        dinner: 'Paneer Butter Masala + Rice + 3 Roti'
+        breakfast: finalBreakfast,
+        lunch: finalLunch,
+        dinner: finalDinner
       },
       weekly: weeklyObj
     });

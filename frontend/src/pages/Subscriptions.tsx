@@ -446,7 +446,11 @@ const Subscriptions = () => {
     menuAPI.getToday()
       .then(res => {
         if (res?.menu || res?.lunch) {
-          setTodayMenuData(res.menu || res);
+          setTodayMenuData(res.menu || {
+            breakfast: res.breakfast?.items || res.breakfast,
+            lunch: res.lunch?.items || res.lunch,
+            dinner: res.dinner?.items || res.dinner
+          });
         }
       })
       .catch(() => { });

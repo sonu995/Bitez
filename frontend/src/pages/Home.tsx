@@ -371,11 +371,7 @@ const Home: React.FC = () => {
   // ── DYNAMIC LIVE STATE FROM BACKEND API ──────────────────
   const [messPlans, setMessPlans] = useState<any[]>([]);
   const [loadingPlans, setLoadingPlans] = useState(true);
-  const [todaysMenu, setTodaysMenu] = useState<any>({
-    breakfast: { emoji: '🥪', items: 'Loading today\'s breakfast...' },
-    lunch: { emoji: '🍚', items: 'Loading today\'s lunch...' },
-    dinner: { emoji: '🍲', items: 'Loading today\'s dinner...' }
-  });
+  const [todaysMenu, setTodaysMenu] = useState<any>(null);
   const [foodItems, setFoodItems] = useState<any[]>([]);
   const [loadingDishes, setLoadingDishes] = useState(true);
   const [mealTimings, setMealTimings] = useState<any>(null);
