@@ -326,6 +326,9 @@ export const dishesAPI = {
     return fetch(`${BASE_URL}/dishes${qs ? `?${qs}` : ''}`).then(handleResponse);
   },
 
+  getThalis: () =>
+    fetch(`${BASE_URL}/dishes/thalis`).then(handleResponse),
+
   getById: (id: string) =>
     fetch(`${BASE_URL}/dishes/${id}`).then(handleResponse),
 

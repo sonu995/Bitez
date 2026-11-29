@@ -573,6 +573,29 @@ const Home: React.FC = () => {
     },
   ];
 
+  // Dynamic Daily Homestyle Thalis from Backend
+  const [thaliItems, setThaliItems] = useState<any[]>(thaliShowcaseItems);
+  const [loadingThalis, setLoadingThalis] = useState<boolean>(false);
+
+  useEffect(() => {
+    let isMounted = true;
+    const loadBackendThalis = async () => {
+      try {
+        setLoadingThalis(true);
+        const res = await dishesAPI.getThalis();
+        if (isMounted && res?.success && Array.isArray(res.thalis) && res.thalis.length > 0) {
+          setThaliItems(res.thalis);
+        }
+      } catch (err) {
+        console.warn('Backend thalis fetch notice, using fallback list:', err);
+      } finally {
+        if (isMounted) setLoadingThalis(false);
+      }
+    };
+    loadBackendThalis();
+    return () => { isMounted = false; };
+  }, []);
+
   const getPlanVisuals = (name: string, isPopular: boolean) => {
     const lower = (name || '').toLowerCase();
     if (isPopular) {
@@ -1256,7 +1279,7 @@ const Home: React.FC = () => {
             onScroll={handleThaliScroll}
             className="flex gap-5 sm:gap-6 overflow-x-auto pb-6 pt-3 px-1 snap-x snap-mandatory scroll-smooth [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-            {thaliShowcaseItems.map((thali) => {
+            {thaliItems.map((thali) => {
               const qty = getCartQuantity(thali.id);
               return (
                 <motion.div
