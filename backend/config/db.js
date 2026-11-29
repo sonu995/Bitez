@@ -6,7 +6,7 @@ mongoose.connection.on('error', () => {
 });
 
 const connectDB = async () => {
-  const uri = process.env.MONGO_URI;
+  const uri = process.env.MONGO_URI || process.env.MONGODB_URI;
 
   // If URI points to local and mongod is not running, skip timeout crash and use JSON store immediately
   if (!uri || uri.includes('localhost') || uri.includes('127.0.0.1')) {
