@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { feedbackAPI } from '../services/api';
 import {
   Play,
   Pause,
@@ -15,21 +14,9 @@ import {
   ChevronLeft,
   ChevronRight
 } from 'lucide-react';
-
-export interface VideoReview {
-  id: string;
-  name: string;
-  role: string;
-  campus: string;
-  avatar: string;
-  rating: number;
-  videoUrl: string;
-  poster: string;
-  mealType: string;
-  highlight: string;
-  fullQuote: string;
-  duration: string;
-}
+import { feedbackAPI } from '../services/api';
+import type { VideoReview } from '../types';
+export type { VideoReview } from '../types';
 
 const VIDEO_REVIEWS: VideoReview[] = [
   {

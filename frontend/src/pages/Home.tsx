@@ -10,36 +10,7 @@ import HowBitezWorks from '../components/HowBitezWorks';
 import MessPlansSection from '../components/MessPlansSection';
 import TodaysMessMenu from '../components/TodaysMessMenu';
 import VideoFeedbackSection from '../components/VideoFeedbackSection';
-
-// Animated counter hook
-const useCountUp = (end: number, duration: number = 2000) => {
-  const [count, setCount] = useState(0);
-  const [hasStarted, setHasStarted] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting && !hasStarted) setHasStarted(true); },
-      { threshold: 0.5 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [hasStarted]);
-
-  useEffect(() => {
-    if (!hasStarted) return;
-    let start = 0;
-    const inc = end / (duration / 16);
-    const timer = setInterval(() => {
-      start += inc;
-      if (start >= end) { setCount(end); clearInterval(timer); }
-      else setCount(Math.floor(start));
-    }, 16);
-    return () => clearInterval(timer);
-  }, [hasStarted, end, duration]);
-
-  return { count, ref };
-};
+import { useCountUp } from '../hooks';
 
 const Home: React.FC = () => {
   const navigate = useNavigate();
