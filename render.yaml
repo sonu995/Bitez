@@ -1,11 +1,10 @@
 services:
   - type: web
-    name: bitez-backend-api
+    name: bitez-platform
     runtime: node
     plan: free
-    rootDir: backend
-    buildCommand: npm install
-    startCommand: node server.js
+    buildCommand: npm run build
+    startCommand: npm start
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
