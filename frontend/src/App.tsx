@@ -7,6 +7,7 @@ import LocationModal from './components/LocationModal';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import MobileBottomNav from './components/MobileBottomNav';
+import ErrorBoundary from './components/ErrorBoundary';
 
 // Core critical pages
 import Home from './pages/Home';
@@ -50,8 +51,9 @@ function AppLayout() {
       {!isDedicatedApp && <Header />}
       <LocationModal />
       <main className={`flex-1 ${!isDedicatedApp ? 'pb-20 sm:pb-0' : ''}`}>
-        <Suspense fallback={<PageLoader />}>
-          <Routes>
+        <ErrorBoundary>
+          <Suspense fallback={<PageLoader />}>
+            <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/menu/:restaurantId" element={<Menu />} />
             <Route path="/menu" element={<Menu />} />
@@ -95,7 +97,8 @@ function AppLayout() {
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
-      </main>
+      </ErrorBoundary>
+    </main>
       {!isDedicatedApp && <Footer />}
       {/* Native Mobile App-Style Bottom Navigation for customers */}
       {!isDedicatedApp && <MobileBottomNav />}

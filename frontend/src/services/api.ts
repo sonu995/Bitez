@@ -19,9 +19,31 @@ const adminHeaders = (extra: Record<string, string> = {}) => ({
 
 const authHeaders = headers;
 
+export class ApiError extends Error {
+  status: number;
+  data: any;
+  constructor(message: string, status: number, data?: any) {
+    super(message);
+    this.name = 'ApiError';
+    this.status = status;
+    this.data = data;
+  }
+}
+
 const handleResponse = async (res: Response) => {
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.message || 'API Error');
+  let data: any;
+  try {
+    data = await res.json();
+  } catch {
+    data = { message: res.statusText || 'Invalid server response' };
+  }
+
+  if (!res.ok) {
+    if (res.status === 401 && typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('bitez:unauthorized'));
+    }
+    throw new ApiError(data?.message || `API Error (${res.status})`, res.status, data);
+  }
   return data;
 };
 

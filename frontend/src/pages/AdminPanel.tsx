@@ -116,21 +116,21 @@ const DEFAULT_EXTRAS: ExtraItem[] = [
 
 interface Subscription {
   _id: string;
-  userId?: { 
+  userId?: {
     _id?: string;
     id?: string;
-    name: string; 
-    email: string; 
-    phone: string; 
+    name: string;
+    email: string;
+    phone: string;
     walletBalance?: number;
     deliveryAddress?: string;
-    hostel?: string; 
+    hostel?: string;
     roomNumber?: string;
   };
-  planId?: { 
-    _id?: string; 
-    name: string; 
-    monthlyPrice: number; 
+  planId?: {
+    _id?: string;
+    name: string;
+    monthlyPrice: number;
     mealsPerDay?: number;
     description?: string;
     features?: string[];
@@ -199,8 +199,8 @@ export default function AdminPanel() {
   const location = useLocation();
   const [searchParams] = useSearchParams();
   const tabParam = searchParams.get('tab') || location.state?.tab;
-  const initialTab = (location.pathname.includes('/customers') || location.pathname.includes('/users')) 
-    ? 'users' 
+  const initialTab = (location.pathname.includes('/customers') || location.pathname.includes('/users'))
+    ? 'users'
     : (tabParam === 'customers' || tabParam === 'customer' ? 'users' : (tabParam || 'overview'));
   const [activeTab, setActiveTab] = useState(initialTab);
 
@@ -597,7 +597,7 @@ export default function AdminPanel() {
       if (!prev) return prev;
       return {
         ...prev,
-        orders: prev.orders.map((o: any) => 
+        orders: prev.orders.map((o: any) =>
           (o.orderId === orderId || o._id === orderId)
             ? { ...o, status, ...(paymentStatus ? { paymentStatus } : (status === 'delivered' && o.paymentMethod === 'Cash on Delivery' ? { paymentStatus: 'paid' } : {})) }
             : o
@@ -1017,7 +1017,7 @@ export default function AdminPanel() {
         try {
           const pub = await plansAPI.getAll();
           if (pub?.plans) setPlans(pub.plans);
-        } catch {}
+        } catch { }
       }
 
       if (menuRes.status === 'fulfilled' && menuRes.value?.menu) {
@@ -1354,7 +1354,7 @@ export default function AdminPanel() {
       try {
         const res = await extrasAPI.getAllAdmin();
         if (res?.items && res.items.length > 0) setExtras(res.items);
-      } catch {}
+      } catch { }
     } catch (err: any) {
       showToast(err.message || 'Failed to save extra item', 'error');
     }
@@ -1588,12 +1588,12 @@ export default function AdminPanel() {
         prev.map(item =>
           (item.id === id || item._id === id)
             ? {
-                ...item,
-                status: newStatus,
-                deliveryStatus: newStatus === 'delivered' ? 'Delivered' : newStatus === 'dispatched' ? 'Out for delivery' : newStatus === 'packed' ? 'Packed' : 'Preparing',
-                statusStep: newStatus,
-                deliveredAt: newStatus === 'delivered' ? timeStr : item.deliveredAt
-              }
+              ...item,
+              status: newStatus,
+              deliveryStatus: newStatus === 'delivered' ? 'Delivered' : newStatus === 'dispatched' ? 'Out for delivery' : newStatus === 'packed' ? 'Packed' : 'Preparing',
+              statusStep: newStatus,
+              deliveredAt: newStatus === 'delivered' ? timeStr : item.deliveredAt
+            }
             : item
         )
       );
@@ -1615,12 +1615,12 @@ export default function AdminPanel() {
         prev.map(item =>
           (item.id === id || item._id === id)
             ? {
-                ...item,
-                rider: riderName,
-                assignedRider: riderName,
-                status: (item.status === 'preparing' || item.status === 'pending') ? 'dispatched' : item.status,
-                deliveryStatus: (item.status === 'preparing' || item.status === 'pending') ? 'Out for delivery' : item.deliveryStatus
-              }
+              ...item,
+              rider: riderName,
+              assignedRider: riderName,
+              status: (item.status === 'preparing' || item.status === 'pending') ? 'dispatched' : item.status,
+              deliveryStatus: (item.status === 'preparing' || item.status === 'pending') ? 'Out for delivery' : item.deliveryStatus
+            }
             : item
         )
       );
@@ -2108,17 +2108,17 @@ export default function AdminPanel() {
             prev.map(z =>
               z.id === editingZone.id
                 ? {
-                    ...z,
-                    name: zoneForm.name,
-                    code: zoneForm.code,
-                    pincode: zoneForm.pincode,
-                    areas: areasList,
-                    deliveryCharge: Number(zoneForm.deliveryCharge),
-                    timingSlots: { lunch: zoneForm.lunchSlot, dinner: zoneForm.dinnerSlot },
-                    assignedRider: zoneForm.assignedRider,
-                    dailyTiffinCapacity: Number(zoneForm.dailyTiffinCapacity),
-                    status: zoneForm.status
-                  }
+                  ...z,
+                  name: zoneForm.name,
+                  code: zoneForm.code,
+                  pincode: zoneForm.pincode,
+                  areas: areasList,
+                  deliveryCharge: Number(zoneForm.deliveryCharge),
+                  timingSlots: { lunch: zoneForm.lunchSlot, dinner: zoneForm.dinnerSlot },
+                  assignedRider: zoneForm.assignedRider,
+                  dailyTiffinCapacity: Number(zoneForm.dailyTiffinCapacity),
+                  status: zoneForm.status
+                }
                 : z
             )
           );
@@ -2185,8 +2185,8 @@ export default function AdminPanel() {
       await adminAPI.approveSkip(skipId);
       setSkipRequests(prev => prev.map(s => (s.id === skipId || s._id === skipId) ? { ...s, status: 'approved', refundStatus: '+1 Meal Added to Balance' } : s));
       // Refresh subscribers to reflect incremented remainingMeals
-      subscriptionsAPI.getAll().then(r => r.subscriptions && setSubscribers(r.subscriptions)).catch(() => {});
-      adminAPI.getSkipStats().then(r => r.stats && setSkipStats(r.stats)).catch(() => {});
+      subscriptionsAPI.getAll().then(r => r.subscriptions && setSubscribers(r.subscriptions)).catch(() => { });
+      adminAPI.getSkipStats().then(r => r.stats && setSkipStats(r.stats)).catch(() => { });
       showToast(`Approved skip for ${student}. +1 meal added to student's Remaining Meals balance!`);
     } catch (err: any) {
       showToast(err.message || 'Failed to approve skip', 'error');
@@ -2197,7 +2197,7 @@ export default function AdminPanel() {
     try {
       await adminAPI.rejectSkip(skipId);
       setSkipRequests(prev => prev.map(s => (s.id === skipId || s._id === skipId) ? { ...s, status: 'rejected', refundStatus: 'Declined' } : s));
-      adminAPI.getSkipStats().then(r => r.stats && setSkipStats(r.stats)).catch(() => {});
+      adminAPI.getSkipStats().then(r => r.stats && setSkipStats(r.stats)).catch(() => { });
       showToast(`Skip request declined for ${student}`);
     } catch (err: any) {
       showToast(err.message || 'Failed to reject skip', 'error');
@@ -2209,7 +2209,7 @@ export default function AdminPanel() {
     try {
       await adminAPI.deleteSkip(skipId);
       setSkipRequests(prev => prev.filter(s => s.id !== skipId && s._id !== skipId));
-      adminAPI.getSkipStats().then(r => r.stats && setSkipStats(r.stats)).catch(() => {});
+      adminAPI.getSkipStats().then(r => r.stats && setSkipStats(r.stats)).catch(() => { });
       showToast('Skip request permanently removed');
     } catch (err: any) {
       showToast(err.message || 'Failed to delete skip', 'error');
@@ -2267,9 +2267,9 @@ export default function AdminPanel() {
     try {
       await adminAPI.updateOrderStatus(orderId, status, paymentStatus);
       setLiveOrders(prev =>
-        prev.map(o => (o.orderId === orderId || o._id === orderId ? { 
-          ...o, 
-          status, 
+        prev.map(o => (o.orderId === orderId || o._id === orderId ? {
+          ...o,
+          status,
           ...(paymentStatus ? { paymentStatus } : (status === 'delivered' && o.paymentMethod === 'Cash on Delivery' ? { paymentStatus: 'paid' } : {}))
         } : o))
       );
@@ -2293,10 +2293,10 @@ export default function AdminPanel() {
         prev.map(o =>
           (o.orderId === orderId || o._id === orderId)
             ? {
-                ...o,
-                status: 'preparing',
-                deliveryPartner: { name: riderName, phone: riderPhone, vehicle: riderVehicle }
-              }
+              ...o,
+              status: 'preparing',
+              deliveryPartner: { name: riderName, phone: riderPhone, vehicle: riderVehicle }
+            }
             : o
         )
       );
@@ -2330,11 +2330,11 @@ export default function AdminPanel() {
         prev.map(o =>
           (o.orderId === orderId || o._id === orderId)
             ? {
-                ...o,
-                status: 'on-the-way',
-                packingStatus: 'packed_in_tiffin',
-                deliveryPartner: { name: decidedRider, phone: riderPhone, vehicle: riderVehicle }
-              }
+              ...o,
+              status: 'on-the-way',
+              packingStatus: 'packed_in_tiffin',
+              deliveryPartner: { name: decidedRider, phone: riderPhone, vehicle: riderVehicle }
+            }
             : o
         )
       );
@@ -2772,16 +2772,14 @@ export default function AdminPanel() {
               <button
                 type="button"
                 onClick={() => setRateSectionTab('mess')}
-                className={`px-4 py-2 rounded-xl text-xs font-black transition cursor-pointer flex items-center gap-2 ${
-                  rateSectionTab === 'mess'
+                className={`px-4 py-2 rounded-xl text-xs font-black transition cursor-pointer flex items-center gap-2 ${rateSectionTab === 'mess'
                     ? 'bg-amber-500 text-white shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
-                }`}
+                  }`}
               >
                 <span>🍱 Mess Delivery Rates (Tiffins)</span>
-                <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
-                  rateSectionTab === 'mess' ? 'bg-amber-600 text-white' : 'bg-slate-200 text-slate-700'
-                }`}>
+                <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${rateSectionTab === 'mess' ? 'bg-amber-600 text-white' : 'bg-slate-200 text-slate-700'
+                  }`}>
                   ₹{deliveryRates.messPerBoxRate || 25}/box
                 </span>
               </button>
@@ -2789,17 +2787,15 @@ export default function AdminPanel() {
               <button
                 type="button"
                 onClick={() => setRateSectionTab('instant')}
-                className={`px-4 py-2 rounded-xl text-xs font-black transition cursor-pointer flex items-center gap-2 ${
-                  rateSectionTab === 'instant'
+                className={`px-4 py-2 rounded-xl text-xs font-black transition cursor-pointer flex items-center gap-2 ${rateSectionTab === 'instant'
                     ? 'bg-blue-600 text-white shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
-                }`}
+                  }`}
               >
                 <Zap size={13} />
                 <span>⚡ Instant Delivery Rates (Quick Food)</span>
-                <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
-                  rateSectionTab === 'instant' ? 'bg-slate-900 text-white' : 'bg-slate-200 text-slate-700'
-                }`}>
+                <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${rateSectionTab === 'instant' ? 'bg-slate-900 text-white' : 'bg-slate-200 text-slate-700'
+                  }`}>
                   ₹{deliveryRates.instantPerOrderRate || 40}/order
                 </span>
               </button>
@@ -2807,11 +2803,10 @@ export default function AdminPanel() {
               <button
                 type="button"
                 onClick={() => setRateSectionTab('all')}
-                className={`px-4 py-2 rounded-xl text-xs font-black transition cursor-pointer flex items-center gap-2 ${
-                  rateSectionTab === 'all'
+                className={`px-4 py-2 rounded-xl text-xs font-black transition cursor-pointer flex items-center gap-2 ${rateSectionTab === 'all'
                     ? 'bg-slate-900 text-white shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
-                }`}
+                  }`}
               >
                 <span>⚖️ Dual View (Both Side-by-Side)</span>
               </button>
@@ -3256,9 +3251,8 @@ export default function AdminPanel() {
                         4 Distance Slabs
                       </td>
                       <td className="py-2.5 px-4 text-center">
-                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
-                          deliveryRates.instantPricingMode === 'slabs' ? 'bg-blue-100 text-blue-800 border border-blue-200' : 'bg-slate-100 text-slate-600'
-                        }`}>
+                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-black ${deliveryRates.instantPricingMode === 'slabs' ? 'bg-blue-100 text-blue-800 border border-blue-200' : 'bg-slate-100 text-slate-600'
+                          }`}>
                           {deliveryRates.instantPricingMode === 'slabs' ? 'Mode: Slabs' : 'Mode: Per KM'}
                         </span>
                       </td>
@@ -3306,9 +3300,8 @@ export default function AdminPanel() {
                         <button
                           type="button"
                           onClick={() => setDeliveryRates(prev => ({ ...prev, instantPeakHourEnabled: !prev.instantPeakHourEnabled }))}
-                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-black cursor-pointer transition ${
-                            deliveryRates.instantPeakHourEnabled ? 'bg-violet-100 text-violet-800 border border-violet-300' : 'bg-slate-100 text-slate-500 border border-slate-200'
-                          }`}
+                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-black cursor-pointer transition ${deliveryRates.instantPeakHourEnabled ? 'bg-violet-100 text-violet-800 border border-violet-300' : 'bg-slate-100 text-slate-500 border border-slate-200'
+                            }`}
                         >
                           {deliveryRates.instantPeakHourEnabled ? 'ON (Active)' : 'OFF'}
                         </button>
@@ -3327,9 +3320,8 @@ export default function AdminPanel() {
                         <button
                           type="button"
                           onClick={() => setDeliveryRates(prev => ({ ...prev, instantNightDeliveryEnabled: !prev.instantNightDeliveryEnabled }))}
-                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-black cursor-pointer transition ${
-                            deliveryRates.instantNightDeliveryEnabled ? 'bg-indigo-100 text-indigo-800 border border-indigo-300' : 'bg-slate-100 text-slate-500 border border-slate-200'
-                          }`}
+                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-black cursor-pointer transition ${deliveryRates.instantNightDeliveryEnabled ? 'bg-indigo-100 text-indigo-800 border border-indigo-300' : 'bg-slate-100 text-slate-500 border border-slate-200'
+                            }`}
                         >
                           {deliveryRates.instantNightDeliveryEnabled ? 'ON (Active)' : 'OFF'}
                         </button>
@@ -3348,9 +3340,8 @@ export default function AdminPanel() {
                         <button
                           type="button"
                           onClick={() => setDeliveryRates(prev => ({ ...prev, instantRainFeeEnabled: !prev.instantRainFeeEnabled }))}
-                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-black cursor-pointer transition flex items-center justify-center gap-1 mx-auto ${
-                            deliveryRates.instantRainFeeEnabled ? 'bg-cyan-600 text-white shadow-xs' : 'bg-slate-100 text-slate-500 border border-slate-200'
-                          }`}
+                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-black cursor-pointer transition flex items-center justify-center gap-1 mx-auto ${deliveryRates.instantRainFeeEnabled ? 'bg-cyan-600 text-white shadow-xs' : 'bg-slate-100 text-slate-500 border border-slate-200'
+                            }`}
                         >
                           <CloudRain size={10} />
                           <span>{deliveryRates.instantRainFeeEnabled ? 'Rain ON' : 'Rain OFF'}</span>
@@ -3372,9 +3363,8 @@ export default function AdminPanel() {
                         <button
                           type="button"
                           onClick={() => setDeliveryRates(prev => ({ ...prev, instantSurgeEnabled: !prev.instantSurgeEnabled }))}
-                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-black cursor-pointer transition ${
-                            deliveryRates.instantSurgeEnabled ? 'bg-amber-500 text-white shadow-xs' : 'bg-slate-100 text-slate-500 border border-slate-200'
-                          }`}
+                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-black cursor-pointer transition ${deliveryRates.instantSurgeEnabled ? 'bg-amber-500 text-white shadow-xs' : 'bg-slate-100 text-slate-500 border border-slate-200'
+                            }`}
                         >
                           {deliveryRates.instantSurgeEnabled ? 'Surge ON' : 'Surge OFF'}
                         </button>
@@ -3419,18 +3409,16 @@ export default function AdminPanel() {
                     <button
                       type="button"
                       onClick={() => setDeliveryRates(prev => ({ ...prev, instantPricingMode: 'slabs' }))}
-                      className={`px-2.5 py-1 rounded-lg text-[10px] font-black transition cursor-pointer ${
-                        deliveryRates.instantPricingMode === 'slabs' ? 'bg-[#B91C1C] text-white shadow-xs' : 'text-slate-600'
-                      }`}
+                      className={`px-2.5 py-1 rounded-lg text-[10px] font-black transition cursor-pointer ${deliveryRates.instantPricingMode === 'slabs' ? 'bg-[#B91C1C] text-white shadow-xs' : 'text-slate-600'
+                        }`}
                     >
                       Distance Slabs
                     </button>
                     <button
                       type="button"
                       onClick={() => setDeliveryRates(prev => ({ ...prev, instantPricingMode: 'per_km' }))}
-                      className={`px-2.5 py-1 rounded-lg text-[10px] font-black transition cursor-pointer ${
-                        deliveryRates.instantPricingMode === 'per_km' ? 'bg-[#B91C1C] text-white shadow-xs' : 'text-slate-600'
-                      }`}
+                      className={`px-2.5 py-1 rounded-lg text-[10px] font-black transition cursor-pointer ${deliveryRates.instantPricingMode === 'per_km' ? 'bg-[#B91C1C] text-white shadow-xs' : 'text-slate-600'
+                        }`}
                     >
                       Base + Per KM
                     </button>
@@ -3617,9 +3605,8 @@ export default function AdminPanel() {
                       <button
                         type="button"
                         onClick={() => setDeliveryRates(prev => ({ ...prev, instantPeakHourEnabled: !prev.instantPeakHourEnabled }))}
-                        className={`px-2 py-0.5 rounded-full text-[9px] font-black cursor-pointer transition ${
-                          deliveryRates.instantPeakHourEnabled ? 'bg-violet-600 text-white' : 'bg-slate-200 text-slate-600'
-                        }`}
+                        className={`px-2 py-0.5 rounded-full text-[9px] font-black cursor-pointer transition ${deliveryRates.instantPeakHourEnabled ? 'bg-violet-600 text-white' : 'bg-slate-200 text-slate-600'
+                          }`}
                       >
                         {deliveryRates.instantPeakHourEnabled ? 'ENABLED' : 'DISABLED'}
                       </button>
@@ -3652,9 +3639,8 @@ export default function AdminPanel() {
                       <button
                         type="button"
                         onClick={() => setDeliveryRates(prev => ({ ...prev, instantNightDeliveryEnabled: !prev.instantNightDeliveryEnabled }))}
-                        className={`px-2 py-0.5 rounded-full text-[9px] font-black cursor-pointer transition ${
-                          deliveryRates.instantNightDeliveryEnabled ? 'bg-[#B91C1C] text-white' : 'bg-slate-200 text-slate-600'
-                        }`}
+                        className={`px-2 py-0.5 rounded-full text-[9px] font-black cursor-pointer transition ${deliveryRates.instantNightDeliveryEnabled ? 'bg-[#B91C1C] text-white' : 'bg-slate-200 text-slate-600'
+                          }`}
                       >
                         {deliveryRates.instantNightDeliveryEnabled ? 'ENABLED' : 'DISABLED'}
                       </button>
@@ -3679,9 +3665,8 @@ export default function AdminPanel() {
                   </div>
 
                   {/* Rain Fee (Bad Weather Surge) */}
-                  <div className={`p-3 rounded-xl border transition space-y-1.5 ${
-                    deliveryRates.instantRainFeeEnabled ? 'bg-cyan-50/90 border-cyan-300' : 'bg-white border-indigo-200'
-                  }`}>
+                  <div className={`p-3 rounded-xl border transition space-y-1.5 ${deliveryRates.instantRainFeeEnabled ? 'bg-cyan-50/90 border-cyan-300' : 'bg-white border-indigo-200'
+                    }`}>
                     <div className="flex items-center justify-between">
                       <label className="text-[11px] font-black text-slate-800 flex items-center gap-1">
                         <CloudRain size={13} className="text-cyan-600" />
@@ -3690,9 +3675,8 @@ export default function AdminPanel() {
                       <button
                         type="button"
                         onClick={() => setDeliveryRates(prev => ({ ...prev, instantRainFeeEnabled: !prev.instantRainFeeEnabled }))}
-                        className={`px-2.5 py-0.5 rounded-full text-[9px] font-black cursor-pointer transition flex items-center gap-1 ${
-                          deliveryRates.instantRainFeeEnabled ? 'bg-cyan-600 text-white shadow-xs' : 'bg-slate-200 text-slate-700'
-                        }`}
+                        className={`px-2.5 py-0.5 rounded-full text-[9px] font-black cursor-pointer transition flex items-center gap-1 ${deliveryRates.instantRainFeeEnabled ? 'bg-cyan-600 text-white shadow-xs' : 'bg-slate-200 text-slate-700'
+                          }`}
                       >
                         <CloudRain size={10} />
                         <span>{deliveryRates.instantRainFeeEnabled ? 'RAIN MODE ON' : 'OFF'}</span>
@@ -3712,9 +3696,8 @@ export default function AdminPanel() {
                   </div>
 
                   {/* High Demand Surge Pricing */}
-                  <div className={`p-3 rounded-xl border transition space-y-1.5 ${
-                    deliveryRates.instantSurgeEnabled ? 'bg-amber-50/90 border-amber-300' : 'bg-white border-indigo-200'
-                  }`}>
+                  <div className={`p-3 rounded-xl border transition space-y-1.5 ${deliveryRates.instantSurgeEnabled ? 'bg-amber-50/90 border-amber-300' : 'bg-white border-indigo-200'
+                    }`}>
                     <div className="flex items-center justify-between">
                       <label className="text-[11px] font-black text-slate-800 flex items-center gap-1">
                         <Zap size={13} className="text-amber-500" />
@@ -3723,9 +3706,8 @@ export default function AdminPanel() {
                       <button
                         type="button"
                         onClick={() => setDeliveryRates(prev => ({ ...prev, instantSurgeEnabled: !prev.instantSurgeEnabled }))}
-                        className={`px-2.5 py-0.5 rounded-full text-[9px] font-black cursor-pointer transition ${
-                          deliveryRates.instantSurgeEnabled ? 'bg-amber-500 text-white shadow-xs' : 'bg-slate-200 text-slate-700'
-                        }`}
+                        className={`px-2.5 py-0.5 rounded-full text-[9px] font-black cursor-pointer transition ${deliveryRates.instantSurgeEnabled ? 'bg-amber-500 text-white shadow-xs' : 'bg-slate-200 text-slate-700'
+                          }`}
                       >
                         {deliveryRates.instantSurgeEnabled ? 'SURGE ON' : 'OFF'}
                       </button>
@@ -3920,9 +3902,8 @@ export default function AdminPanel() {
                             <button
                               type="button"
                               onClick={() => handleToggleZoneActive(zone.id)}
-                              className={`px-2.5 py-0.5 rounded-full text-[10px] font-black cursor-pointer transition ${
-                                zone.isActive ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-slate-100 text-slate-500 border border-slate-200'
-                              }`}
+                              className={`px-2.5 py-0.5 rounded-full text-[10px] font-black cursor-pointer transition ${zone.isActive ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-slate-100 text-slate-500 border border-slate-200'
+                                }`}
                             >
                               {zone.isActive ? 'ACTIVE' : 'PAUSED'}
                             </button>
@@ -4260,13 +4241,12 @@ export default function AdminPanel() {
                       </td>
 
                       <td className="py-3 px-3">
-                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase ${
-                          r.status === 'available'
+                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase ${r.status === 'available'
                             ? 'bg-emerald-100 text-emerald-800'
                             : r.status === 'on-route'
-                            ? 'bg-blue-100 text-blue-800'
-                            : 'bg-slate-100 text-slate-700'
-                        }`}>
+                              ? 'bg-blue-100 text-blue-800'
+                              : 'bg-slate-100 text-slate-700'
+                          }`}>
                           {r.status || 'offline'}
                         </span>
                       </td>
@@ -4529,9 +4509,8 @@ export default function AdminPanel() {
                 <button
                   type="button"
                   onClick={() => handleSlotChange('breakfast', 'enabled', !mealTimings.breakfast?.enabled)}
-                  className={`px-3 py-1 rounded-full text-xs font-black cursor-pointer transition ${
-                    mealTimings.breakfast?.enabled ? 'bg-rose-500 text-white shadow-xs' : 'bg-slate-200 text-slate-600'
-                  }`}
+                  className={`px-3 py-1 rounded-full text-xs font-black cursor-pointer transition ${mealTimings.breakfast?.enabled ? 'bg-rose-500 text-white shadow-xs' : 'bg-slate-200 text-slate-600'
+                    }`}
                 >
                   {mealTimings.breakfast?.enabled ? 'ENABLED' : 'PAUSED'}
                 </button>
@@ -4640,9 +4619,8 @@ export default function AdminPanel() {
                 <button
                   type="button"
                   onClick={() => handleSlotChange('lunch', 'enabled', !mealTimings.lunch?.enabled)}
-                  className={`px-3 py-1 rounded-full text-xs font-black cursor-pointer transition ${
-                    mealTimings.lunch?.enabled ? 'bg-amber-500 text-white shadow-xs' : 'bg-slate-200 text-slate-600'
-                  }`}
+                  className={`px-3 py-1 rounded-full text-xs font-black cursor-pointer transition ${mealTimings.lunch?.enabled ? 'bg-amber-500 text-white shadow-xs' : 'bg-slate-200 text-slate-600'
+                    }`}
                 >
                   {mealTimings.lunch?.enabled ? 'ENABLED' : 'PAUSED'}
                 </button>
@@ -4751,9 +4729,8 @@ export default function AdminPanel() {
                 <button
                   type="button"
                   onClick={() => handleSlotChange('dinner', 'enabled', !mealTimings.dinner?.enabled)}
-                  className={`px-3 py-1 rounded-full text-xs font-black cursor-pointer transition ${
-                    mealTimings.dinner?.enabled ? 'bg-[#B91C1C] text-white shadow-xs' : 'bg-slate-200 text-slate-600'
-                  }`}
+                  className={`px-3 py-1 rounded-full text-xs font-black cursor-pointer transition ${mealTimings.dinner?.enabled ? 'bg-[#B91C1C] text-white shadow-xs' : 'bg-slate-200 text-slate-600'
+                    }`}
                 >
                   {mealTimings.dinner?.enabled ? 'ENABLED' : 'PAUSED'}
                 </button>
@@ -4978,9 +4955,8 @@ export default function AdminPanel() {
       {/* Toast Notification */}
       {toast && (
         <div
-          className={`fixed top-5 right-5 z-50 px-5 py-3 rounded-2xl shadow-xl font-bold text-sm text-white flex items-center gap-2.5 transition-all animate-bounce-gentle ${
-            toast.type === 'error' ? 'bg-rose-600' : 'bg-emerald-600'
-          }`}
+          className={`fixed top-5 right-5 z-50 px-5 py-3 rounded-2xl shadow-xl font-bold text-sm text-white flex items-center gap-2.5 transition-all animate-bounce-gentle ${toast.type === 'error' ? 'bg-rose-600' : 'bg-emerald-600'
+            }`}
         >
           {toast.type === 'error' ? <AlertCircle size={18} /> : <CheckCircle2 size={18} />}
           {toast.msg}
@@ -5121,9 +5097,8 @@ export default function AdminPanel() {
                   <span className="group-hover:text-slate-800 transition-colors">{group.title}</span>
                   <ChevronRight
                     size={12}
-                    className={`text-slate-400 group-hover:text-slate-700 transition-transform duration-150 ${
-                      !isCollapsed ? 'rotate-90' : ''
-                    }`}
+                    className={`text-slate-400 group-hover:text-slate-700 transition-transform duration-150 ${!isCollapsed ? 'rotate-90' : ''
+                      }`}
                   />
                 </button>
 
@@ -5160,13 +5135,12 @@ export default function AdminPanel() {
                             }
                             setMobileMenuOpen(false);
                           }}
-                          className={`w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer group ${
-                            isActive
+                          className={`w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer group ${isActive
                               ? 'bg-[#B91C1C] text-white shadow-sm font-black'
                               : isAlert
-                              ? 'bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 shadow-2xs'
-                              : 'text-slate-600 hover:text-[#B91C1C] hover:bg-red-50/70'
-                          }`}
+                                ? 'bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 shadow-2xs'
+                                : 'text-slate-600 hover:text-[#B91C1C] hover:bg-red-50/70'
+                            }`}
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
                             <Icon
@@ -5175,21 +5149,20 @@ export default function AdminPanel() {
                                 isActive
                                   ? 'text-white shrink-0'
                                   : isAlert
-                                  ? 'text-amber-600 shrink-0'
-                                  : 'text-slate-400 group-hover:text-[#B91C1C] shrink-0 transition-colors'
+                                    ? 'text-amber-600 shrink-0'
+                                    : 'text-slate-400 group-hover:text-[#B91C1C] shrink-0 transition-colors'
                               }
                             />
                             <span className="truncate">{label}</span>
                           </div>
                           {badge !== null && (
                             <span
-                              className={`text-[10px] font-black px-1.5 py-0.2 rounded-full shrink-0 ${
-                                isActive
+                              className={`text-[10px] font-black px-1.5 py-0.2 rounded-full shrink-0 ${isActive
                                   ? 'bg-white/20 text-white'
                                   : isAlert
-                                  ? 'bg-amber-500 text-white shadow-xs animate-pulse font-black'
-                                  : 'bg-slate-100 text-slate-700 border border-slate-200'
-                              }`}
+                                    ? 'bg-amber-500 text-white shadow-xs animate-pulse font-black'
+                                    : 'bg-slate-100 text-slate-700 border border-slate-200'
+                                }`}
                             >
                               {badge}
                             </span>
@@ -5504,7 +5477,7 @@ export default function AdminPanel() {
               {/* Today's Live Kitchen Board */}
               <div className="bg-gradient-to-br from-[#991B1B] via-[#B91C1C] to-[#7F1D1D] rounded-3xl p-6 sm:p-7 text-white shadow-xl shadow-red-950/25 relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none" />
-                
+
                 <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
                   <div>
                     <span className="bg-white/15 text-amber-200 text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider inline-flex items-center gap-1.5 border border-white/20">
@@ -5607,11 +5580,10 @@ export default function AdminPanel() {
                               <div className="flex items-center gap-2">
                                 <span className="font-extrabold text-slate-900 text-sm">{route.name}</span>
                                 <span
-                                  className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-full ${
-                                    route.status === 'completed'
+                                  className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-full ${route.status === 'completed'
                                       ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                       : 'bg-blue-50 text-blue-700 border border-blue-200'
-                                  }`}
+                                    }`}
                                 >
                                   {route.status}
                                 </span>
@@ -5816,11 +5788,10 @@ export default function AdminPanel() {
                           return (
                             <div
                               key={skip.id || skip._id}
-                              className={`p-3 rounded-xl border text-xs transition ${
-                                isPending
+                              className={`p-3 rounded-xl border text-xs transition ${isPending
                                   ? 'bg-amber-50/70 border-amber-200 text-amber-950 shadow-2xs'
                                   : 'bg-white border-slate-200 text-slate-800'
-                              }`}
+                                }`}
                             >
                               <div className="flex justify-between items-start gap-2">
                                 <div>
@@ -5837,13 +5808,12 @@ export default function AdminPanel() {
                                 </div>
                                 <div className="text-right shrink-0">
                                   <span
-                                    className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${
-                                      isPending
+                                    className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${isPending
                                         ? 'bg-amber-500 text-white animate-pulse'
                                         : skip.status === 'approved'
-                                        ? 'bg-emerald-100 text-emerald-800'
-                                        : 'bg-rose-100 text-rose-800'
-                                    }`}
+                                          ? 'bg-emerald-100 text-emerald-800'
+                                          : 'bg-rose-100 text-rose-800'
+                                      }`}
                                   >
                                     {skip.status || 'Pending'}
                                   </span>
@@ -6028,13 +5998,12 @@ export default function AdminPanel() {
                             </div>
 
                             <span
-                              className={`text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full ${
-                                zone.status === 'active'
+                              className={`text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full ${zone.status === 'active'
                                   ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                   : zone.status === 'busy'
-                                  ? 'bg-amber-50 text-amber-700 border border-amber-200'
-                                  : 'bg-slate-100 text-slate-600'
-                              }`}
+                                    ? 'bg-amber-50 text-amber-700 border border-amber-200'
+                                    : 'bg-slate-100 text-slate-600'
+                                }`}
                             >
                               {zone.status}
                             </span>
@@ -6423,17 +6392,15 @@ export default function AdminPanel() {
                     <button
                       type="button"
                       onClick={() => setDispatchViewMode('live')}
-                      className={`px-4 py-2 rounded-lg text-xs font-black transition flex items-center gap-2 cursor-pointer ${
-                        dispatchViewMode === 'live'
+                      className={`px-4 py-2 rounded-lg text-xs font-black transition flex items-center gap-2 cursor-pointer ${dispatchViewMode === 'live'
                           ? 'bg-[#B91C1C] text-white shadow-xs'
                           : 'text-slate-600 hover:text-slate-900'
-                      }`}
+                        }`}
                     >
                       <Truck size={14} />
                       <span>📦 Today's Live Dispatch Checklist</span>
-                      <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
-                        dispatchViewMode === 'live' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700'
-                      }`}>
+                      <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${dispatchViewMode === 'live' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700'
+                        }`}>
                         {normalizedList.length}
                       </span>
                     </button>
@@ -6444,17 +6411,15 @@ export default function AdminPanel() {
                         setDispatchViewMode('history');
                         fetchDispatchHistory();
                       }}
-                      className={`px-4 py-2 rounded-lg text-xs font-black transition flex items-center gap-2 cursor-pointer ${
-                        dispatchViewMode === 'history'
+                      className={`px-4 py-2 rounded-lg text-xs font-black transition flex items-center gap-2 cursor-pointer ${dispatchViewMode === 'history'
                           ? 'bg-slate-900 text-white shadow-xs'
                           : 'text-slate-600 hover:text-slate-900'
-                      }`}
+                        }`}
                     >
                       <History size={14} />
                       <span>📜 Tiffin Delivery &amp; Dispatch History</span>
-                      <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
-                        dispatchViewMode === 'history' ? 'bg-[#B91C1C] text-white' : 'bg-slate-200 text-slate-700'
-                      }`}>
+                      <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${dispatchViewMode === 'history' ? 'bg-[#B91C1C] text-white' : 'bg-slate-200 text-slate-700'
+                        }`}>
                         {historySummary?.totalDispatched ? `${historySummary.totalDispatched} Boxes` : 'Full Log'}
                       </span>
                     </button>
@@ -6493,24 +6458,24 @@ export default function AdminPanel() {
                             {historySpecificDate
                               ? `📅 Single Day: ${historySpecificDate}`
                               : historyMonthFilter !== 'all'
-                              ? `🗓️ Month: ${historyMonthFilter}`
-                              : historyTimeframe === 'today'
-                              ? '☀️ Today'
-                              : historyTimeframe === 'yesterday'
-                              ? '🌙 Yesterday'
-                              : historyTimeframe === 'this_week'
-                              ? '🗓️ This Week'
-                              : historyTimeframe === 'last_week'
-                              ? '📅 Last Week'
-                              : historyTimeframe === 'week'
-                              ? '🗓️ Last 7 Days'
-                              : historyTimeframe === 'month'
-                              ? '📆 This Month'
-                              : historyTimeframe === 'last_month'
-                              ? '🍂 Last Month'
-                              : historyTimeframe === 'custom'
-                              ? `⚙️ Custom: ${historyStartDate || 'Start'} to ${historyEndDate || 'End'}`
-                              : '📦 All Time Records'}
+                                ? `🗓️ Month: ${historyMonthFilter}`
+                                : historyTimeframe === 'today'
+                                  ? '☀️ Today'
+                                  : historyTimeframe === 'yesterday'
+                                    ? '🌙 Yesterday'
+                                    : historyTimeframe === 'this_week'
+                                      ? '🗓️ This Week'
+                                      : historyTimeframe === 'last_week'
+                                        ? '📅 Last Week'
+                                        : historyTimeframe === 'week'
+                                          ? '🗓️ Last 7 Days'
+                                          : historyTimeframe === 'month'
+                                            ? '📆 This Month'
+                                            : historyTimeframe === 'last_month'
+                                              ? '🍂 Last Month'
+                                              : historyTimeframe === 'custom'
+                                                ? `⚙️ Custom: ${historyStartDate || 'Start'} to ${historyEndDate || 'End'}`
+                                                : '📦 All Time Records'}
                           </span>
                         </div>
                         <h2 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
@@ -6528,9 +6493,8 @@ export default function AdminPanel() {
                           <button
                             type="button"
                             onClick={() => setHistoryViewStyle('table')}
-                            className={`px-3 py-1.5 rounded-lg text-xs font-black transition cursor-pointer flex items-center gap-1.5 ${
-                              historyViewStyle === 'table' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
-                            }`}
+                            className={`px-3 py-1.5 rounded-lg text-xs font-black transition cursor-pointer flex items-center gap-1.5 ${historyViewStyle === 'table' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                              }`}
                           >
                             <ClipboardList size={13} />
                             <span>📋 Box Table</span>
@@ -6538,9 +6502,8 @@ export default function AdminPanel() {
                           <button
                             type="button"
                             onClick={() => setHistoryViewStyle('daily')}
-                            className={`px-3 py-1.5 rounded-lg text-xs font-black transition cursor-pointer flex items-center gap-1.5 ${
-                              historyViewStyle === 'daily' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
-                            }`}
+                            className={`px-3 py-1.5 rounded-lg text-xs font-black transition cursor-pointer flex items-center gap-1.5 ${historyViewStyle === 'daily' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                              }`}
                           >
                             <CalendarDays size={13} />
                             <span>📊 Day Breakdown ({historyDailyBreakdown.length})</span>
@@ -6602,11 +6565,10 @@ export default function AdminPanel() {
                                 setHistoryMonthFilter('all');
                                 setHistoryTimeframe(tf.key as any);
                               }}
-                              className={`px-3 py-1.5 rounded-lg text-xs font-black transition cursor-pointer ${
-                                isActive
+                              className={`px-3 py-1.5 rounded-lg text-xs font-black transition cursor-pointer ${isActive
                                   ? 'bg-[#B91C1C] text-white shadow-xs'
                                   : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
-                              }`}
+                                }`}
                             >
                               {tf.label}
                             </button>
@@ -6825,11 +6787,10 @@ export default function AdminPanel() {
                               <div
                                 key={r.name}
                                 onClick={() => setHistoryRiderFilter(isSelected ? 'All' : r.name)}
-                                className={`p-3.5 rounded-2xl border-2 transition cursor-pointer flex flex-col justify-between gap-2 shadow-2xs hover:shadow-xs ${
-                                  isSelected
+                                className={`p-3.5 rounded-2xl border-2 transition cursor-pointer flex flex-col justify-between gap-2 shadow-2xs hover:shadow-xs ${isSelected
                                     ? 'bg-red-50/80 border-[#B91C1C] ring-2 ring-red-200'
                                     : 'bg-slate-50 border-slate-200 hover:border-red-300'
-                                }`}
+                                  }`}
                               >
                                 <div className="flex items-start justify-between">
                                   <div>
@@ -6879,9 +6840,8 @@ export default function AdminPanel() {
                                   <button
                                     type="button"
                                     onClick={() => setHistoryRiderFilter(isSelected ? 'All' : r.name)}
-                                    className={`py-1.5 px-2 rounded-xl text-[10px] font-bold transition cursor-pointer ${
-                                      isSelected ? 'bg-slate-900 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'
-                                    }`}
+                                    className={`py-1.5 px-2 rounded-xl text-[10px] font-bold transition cursor-pointer ${isSelected ? 'bg-slate-900 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'
+                                      }`}
                                   >
                                     {isSelected ? 'Clear' : 'Filter'}
                                   </button>
@@ -6925,13 +6885,12 @@ export default function AdminPanel() {
                             {historyDailyBreakdown.map((dm: any) => (
                               <div
                                 key={dm.date}
-                                className={`p-4 rounded-2xl border-2 transition flex flex-col justify-between gap-3 shadow-2xs hover:shadow-xs ${
-                                  dm.isToday
+                                className={`p-4 rounded-2xl border-2 transition flex flex-col justify-between gap-3 shadow-2xs hover:shadow-xs ${dm.isToday
                                     ? 'bg-red-50/60 border-red-300 ring-2 ring-red-200'
                                     : dm.isYesterday
-                                    ? 'bg-blue-50/40 border-blue-300'
-                                    : 'bg-white border-slate-200 hover:border-slate-300'
-                                }`}
+                                      ? 'bg-blue-50/40 border-blue-300'
+                                      : 'bg-white border-slate-200 hover:border-slate-300'
+                                  }`}
                               >
                                 <div>
                                   <div className="flex items-start justify-between gap-2 mb-2">
@@ -7169,11 +7128,10 @@ export default function AdminPanel() {
                                             <CalendarDays size={12} className="text-slate-400" />
                                             <span>{item.date || (item.createdAt ? item.createdAt.slice(0, 10) : 'Today')}</span>
                                           </div>
-                                          <span className={`inline-flex items-center gap-1 text-[10px] font-black px-1.5 py-0.2 rounded mt-0.5 ${
-                                            (item.slot || '').toLowerCase().includes('lunch')
+                                          <span className={`inline-flex items-center gap-1 text-[10px] font-black px-1.5 py-0.2 rounded mt-0.5 ${(item.slot || '').toLowerCase().includes('lunch')
                                               ? 'bg-amber-100 text-amber-900'
                                               : 'bg-indigo-100 text-indigo-900'
-                                          }`}>
+                                            }`}>
                                             {(item.slot || '').toLowerCase().includes('lunch') ? '☀️ Lunch' : '🌙 Dinner'}
                                           </span>
                                         </td>
@@ -7293,1382 +7251,1356 @@ export default function AdminPanel() {
                      📦 TODAY'S LIVE DISPATCH CHECKLIST VIEW (EXISTING)
                   ══════════════════════════════════════════════════════════ */
                   <>
-                {/* ── TOP HEADER & ACTIONS ── */}
-                <div className="bg-white border border-slate-200/90 rounded-3xl p-5 sm:p-6 shadow-xs flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
-                  <div>
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-red-100 text-[#991B1B]">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#991B1B] animate-pulse" />
-                        👑 Mess Delivery &amp; Rider Assignment
-                      </span>
-                      <span className="text-xs font-semibold text-slate-400">•</span>
-                      <span className="text-xs font-bold text-slate-600">
-                        {dispatchFilter === 'Breakfast' ? '🌅 Breakfast Shift' : dispatchFilter === 'Lunch' ? '☀️ Lunch Shift' : dispatchFilter === 'Dinner' ? '🌙 Dinner Shift' : '📦 All Daily Shifts'}
-                      </span>
-                    </div>
-                    <h2 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-                      <Truck className="text-[#B91C1C]" size={24} />
-                      Mess Delivery (Assign Rider)
-                    </h2>
-                    <p className="text-xs text-slate-500 mt-0.5">
-                      Rider assign karein aur student hostel tiffins ki live delivery 1-click me manage karein.
-                    </p>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto">
-                    <button
-                      type="button"
-                      onClick={handleSyncDispatchRoster}
-                      disabled={dispatchSyncing}
-                      className="px-3.5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition flex items-center gap-2 shadow-xs cursor-pointer disabled:opacity-60"
-                      title="Sync active student subscriptions"
-                    >
-                      <RefreshCw size={14} className={dispatchSyncing ? 'animate-spin text-amber-400' : 'text-slate-300'} />
-                      <span>{dispatchSyncing ? 'Syncing...' : 'Auto-Sync'}</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setActiveTab('timings')}
-                      className="px-3.5 py-2.5 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-xs cursor-pointer"
-                      title="Configure Breakfast, Lunch, and Dinner Timings & Cutoffs"
-                    >
-                      <Clock size={14} className="text-amber-100" />
-                      <span>Set Timings</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setIsPrintManifestModalOpen(true)}
-                      className="px-3.5 py-2.5 bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-bold transition flex items-center gap-2 shadow-2xs cursor-pointer"
-                    >
-                      <Printer size={14} className="text-slate-500" />
-                      <span>Print Manifest</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setIsAddDispatchModalOpen(true)}
-                      className="px-4 py-2.5 bg-[#B91C1C] hover:bg-[#991B1B] text-white font-black rounded-xl text-xs transition flex items-center gap-2 shadow-xs cursor-pointer"
-                    >
-                      <Plus size={15} />
-                      <span>Add Tiffin</span>
-                    </button>
-                  </div>
-                </div>
-
-                {/* ── UNIFIED SHIFT TABS & LIVE COUNTERS BAR ── */}
-                <div className="bg-white border border-slate-200/90 rounded-2xl p-3 sm:p-4 shadow-xs flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
-                  {/* Shift Selection Pills */}
-                  <div className="flex items-center gap-1.5 p-1 bg-slate-100 rounded-xl">
-                    <button
-                      type="button"
-                      onClick={() => setDispatchFilter('Breakfast')}
-                      className={`px-3.5 py-2 rounded-lg text-xs font-black transition cursor-pointer flex items-center gap-2 ${
-                        dispatchFilter === 'Breakfast'
-                          ? 'bg-rose-500 text-white shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900'
-                      }`}
-                    >
-                      <span>🌅 Breakfast Shift</span>
-                      <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
-                        dispatchFilter === 'Breakfast' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700'
-                      }`}>
-                        {breakfastTiffins.length}
-                      </span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setDispatchFilter('Lunch')}
-                      className={`px-3.5 py-2 rounded-lg text-xs font-black transition cursor-pointer flex items-center gap-2 ${
-                        dispatchFilter === 'Lunch'
-                          ? 'bg-amber-500 text-white shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900'
-                      }`}
-                    >
-                      <span>☀️ Lunch Shift</span>
-                      <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
-                        dispatchFilter === 'Lunch' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700'
-                      }`}>
-                        {lunchTiffins.length}
-                      </span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setDispatchFilter('Dinner')}
-                      className={`px-3.5 py-2 rounded-lg text-xs font-black transition cursor-pointer flex items-center gap-2 ${
-                        dispatchFilter === 'Dinner'
-                          ? 'bg-indigo-600 text-white shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900'
-                      }`}
-                    >
-                      <span>🌙 Dinner Shift</span>
-                      <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
-                        dispatchFilter === 'Dinner' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700'
-                      }`}>
-                        {dinnerTiffins.length}
-                      </span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setDispatchFilter('All')}
-                      className={`px-3.5 py-2 rounded-lg text-xs font-black transition cursor-pointer flex items-center gap-2 ${
-                        dispatchFilter === 'All'
-                          ? 'bg-slate-900 text-white shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900'
-                      }`}
-                    >
-                      <span>📦 All Shifts</span>
-                      <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
-                        dispatchFilter === 'All' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700'
-                      }`}>
-                        {normalizedList.length}
-                      </span>
-                    </button>
-                  </div>
-
-                  {/* 4 Clean Metric Badges */}
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-                    <span className="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 flex items-center gap-1.5">
-                      <Package size={14} className="text-slate-500" />
-                      <span>Total: <strong className="text-slate-900">{totalShiftCount}</strong></span>
-                    </span>
-                    <span className="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 flex items-center gap-1.5">
-                      <ChefHat size={14} className="text-amber-600" />
-                      <span>Prep: <strong className="text-amber-950">{prepCount}</strong></span>
-                    </span>
-                    <span className="px-3 py-1.5 rounded-xl bg-purple-50 border border-purple-200 text-purple-800 flex items-center gap-1.5">
-                      <CheckCircle2 size={14} className="text-purple-600" />
-                      <span>Packed: <strong className="text-purple-950">{packedCount}</strong></span>
-                    </span>
-                    <span className="px-3 py-1.5 rounded-xl bg-blue-50 border border-blue-200 text-blue-800 flex items-center gap-1.5">
-                      <Bike size={14} className="text-blue-600" />
-                      <span>On Route: <strong className="text-blue-950">{onRouteCount}</strong></span>
-                    </span>
-                    <span className="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-center gap-1.5">
-                      <CheckCheck size={14} className="text-emerald-600" />
-                      <span>Delivered: <strong className="text-emerald-950">{delivCount}</strong></span>
-                    </span>
-                  </div>
-                </div>
-
-                {/* ── ⚡ EASY RIDER ALLOCATION PANEL (1-CLICK & FAST) ── */}
-                <div className="bg-white border-2 border-red-200/90 rounded-3xl p-5 shadow-xs space-y-4">
-                  <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-red-100 pb-3">
-                    <div>
-                      <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
-                        <Bike className="text-[#B91C1C]" size={20} />
-                        <span>👑 Quick Rider Allocation</span>
-                      </h3>
-                      <p className="text-xs text-slate-500 mt-0.5">
-                        Rider select karke 1-click me saare tiffins assign karein.
-                      </p>
-                    </div>
-
-                    {/* Mode Toggle: Shift-Wise vs Zone-Wise */}
-                    <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-xl">
-                      <button
-                        type="button"
-                        onClick={() => setDispatchAssignMode('shift')}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-black transition flex items-center gap-1.5 cursor-pointer ${
-                          dispatchAssignMode === 'shift'
-                            ? 'bg-[#B91C1C] text-white shadow-xs'
-                            : 'text-slate-600 hover:text-slate-900'
-                        }`}
-                      >
-                        <Clock size={13} />
-                        <span>⚡ 1-Click Shift Assign</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setDispatchAssignMode('zone')}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-black transition flex items-center gap-1.5 cursor-pointer ${
-                          dispatchAssignMode === 'zone'
-                            ? 'bg-[#B91C1C] text-white shadow-xs'
-                            : 'text-slate-600 hover:text-slate-900'
-                        }`}
-                      >
-                        <MapPin size={13} />
-                        <span>📍 Zone-Wise Assign</span>
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* 1-CLICK SHIFT ASSIGN VIEW (EASIEST) */}
-                  {dispatchAssignMode === 'shift' && (() => {
-                    const breakfastExtraOrders = extraOrdersList.filter(o => {
-                      const isMealExtra = o.deliverWithMeal || o.deliveryMode === 'with_tiffin' || (o.isExtraOrder && o.mealSlot && o.mealSlot !== 'Instant');
-                      const oSlot = (o.mealSlot || o.attachedMealSlot || o.notes || '').toLowerCase();
-                      return isMealExtra && oSlot.includes('breakfast') && o.status !== 'delivered' && o.status !== 'cancelled';
-                    });
-                    const lunchExtraOrders = extraOrdersList.filter(o => {
-                      const isMealExtra = o.deliverWithMeal || o.deliveryMode === 'with_tiffin' || (o.isExtraOrder && o.mealSlot && o.mealSlot !== 'Instant');
-                      const oSlot = (o.mealSlot || o.attachedMealSlot || o.notes || '').toLowerCase();
-                      return isMealExtra && oSlot.includes('lunch') && o.status !== 'delivered' && o.status !== 'cancelled';
-                    });
-                    const dinnerExtraOrders = extraOrdersList.filter(o => {
-                      const isMealExtra = o.deliverWithMeal || o.deliveryMode === 'with_tiffin' || (o.isExtraOrder && o.mealSlot && o.mealSlot !== 'Instant');
-                      const oSlot = (o.mealSlot || o.attachedMealSlot || o.notes || '').toLowerCase();
-                      return isMealExtra && oSlot.includes('dinner') && o.status !== 'delivered' && o.status !== 'cancelled';
-                    });
-
-                    return (
-                      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                        {/* Breakfast Shift Box */}
-                        <div className="bg-rose-50/50 border border-rose-200 rounded-2xl p-4 space-y-3">
-                          <div className="flex items-center justify-between gap-2 flex-wrap sm:flex-nowrap">
-                            <div className="flex items-center gap-2">
-                              <span className="text-2xl">🌅</span>
-                              <div>
-                                <h4 className="text-sm font-black text-slate-900">Breakfast Deliveries (08:00 AM)</h4>
-                                <div className="text-xs text-rose-800 font-bold flex items-center gap-1.5 flex-wrap mt-0.5">
-                                  <span>{breakfastTiffins.length} Breakfast Boxes</span>
-                                  {breakfastExtraOrders.length > 0 && (
-                                    <span className="text-[10px] font-black bg-rose-200/90 text-rose-950 px-2 py-0.5 rounded-full border border-rose-300 flex items-center gap-1">
-                                      <span>📦</span>
-                                      <span>+{breakfastExtraOrders.length} Extra Order{breakfastExtraOrders.length > 1 ? 's' : ''} packed</span>
-                                    </span>
-                                  )}
-                                </div>
-                              </div>
-                            </div>
-                            {topBreakfastRider ? (
-                              <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-200 shrink-0">
-                                ✓ {topBreakfastRider.split('(')[0]}
-                              </span>
-                            ) : (
-                              <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-rose-100 text-rose-900 border border-rose-300 shrink-0">
-                                ⚠️ Not Assigned
-                              </span>
-                            )}
-                          </div>
-
-                          <div className="flex flex-col xl:flex-row gap-2 pt-1">
-                            <select
-                              value={dispatchBreakfastRider}
-                              onChange={e => setDispatchBreakfastRider(e.target.value)}
-                              className="w-full xl:flex-1 px-3 py-2.5 bg-white border border-rose-300 rounded-xl text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-rose-500 cursor-pointer shadow-2xs"
-                            >
-                              <option value="">-- Choose Breakfast Rider --</option>
-                              {riders.map(r => (
-                                <option key={r.id || r._id} value={r.name}>
-                                  {r.name} ({r.vehicle || 'Scooter'}) - {r.status || 'Active'}
-                                </option>
-                              ))}
-                            </select>
-                            <button
-                              type="button"
-                              disabled={!dispatchBreakfastRider || isAssigningShift === 'Breakfast'}
-                              onClick={() => handleAssignShiftRider('Breakfast', dispatchBreakfastRider)}
-                              className="w-full xl:w-auto px-4 py-2.5 bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 disabled:opacity-50 text-white font-black text-xs rounded-xl shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer shrink-0 active:scale-[0.98] whitespace-nowrap"
-                            >
-                              {isAssigningShift === 'Breakfast' ? <RefreshCw size={13} className="animate-spin" /> : <Check size={14} />}
-                              <span>Assign All Breakfast ({breakfastTiffins.length}{breakfastExtraOrders.length > 0 ? ` + ${breakfastExtraOrders.length} Extras` : ''})</span>
-                            </button>
-                          </div>
+                    {/* ── TOP HEADER & ACTIONS ── */}
+                    <div className="bg-white border border-slate-200/90 rounded-3xl p-5 sm:p-6 shadow-xs flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
+                      <div>
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-red-100 text-[#991B1B]">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#991B1B] animate-pulse" />
+                            👑 Mess Delivery &amp; Rider Assignment
+                          </span>
+                          <span className="text-xs font-semibold text-slate-400">•</span>
+                          <span className="text-xs font-bold text-slate-600">
+                            {dispatchFilter === 'Breakfast' ? '🌅 Breakfast Shift' : dispatchFilter === 'Lunch' ? '☀️ Lunch Shift' : dispatchFilter === 'Dinner' ? '🌙 Dinner Shift' : '📦 All Daily Shifts'}
+                          </span>
                         </div>
-                        {/* Lunch Shift Box */}
-                        <div className="bg-amber-50/50 border border-amber-200 rounded-2xl p-4 space-y-3">
-                          <div className="flex items-center justify-between gap-2 flex-wrap sm:flex-nowrap">
-                            <div className="flex items-center gap-2">
-                              <span className="text-2xl">☀️</span>
-                              <div>
-                                <h4 className="text-sm font-black text-slate-900">Lunch Deliveries (12:30 PM)</h4>
-                                <div className="text-xs text-amber-800 font-bold flex items-center gap-1.5 flex-wrap mt-0.5">
-                                  <span>{lunchTiffins.length} Lunch Boxes</span>
-                                  {lunchExtraOrders.length > 0 && (
-                                    <span className="text-[10px] font-black bg-amber-200/90 text-amber-950 px-2 py-0.5 rounded-full border border-amber-300 flex items-center gap-1">
-                                      <span>📦</span>
-                                      <span>+{lunchExtraOrders.length} Extra Order{lunchExtraOrders.length > 1 ? 's' : ''} packed</span>
-                                    </span>
-                                  )}
-                                </div>
-                              </div>
-                            </div>
-                            {topLunchRider ? (
-                              <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-200 shrink-0">
-                                ✓ {topLunchRider.split('(')[0]}
-                              </span>
-                            ) : (
-                              <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-amber-300 shrink-0">
-                                ⚠️ Not Assigned
-                              </span>
-                            )}
-                          </div>
+                        <h2 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
+                          <Truck className="text-[#B91C1C]" size={24} />
+                          Mess Delivery (Assign Rider)
+                        </h2>
+                        <p className="text-xs text-slate-500 mt-0.5">
+                          Rider assign karein aur student hostel tiffins ki live delivery 1-click me manage karein.
+                        </p>
+                      </div>
 
-                          <div className="flex flex-col xl:flex-row gap-2 pt-1">
-                            <select
-                              value={dispatchLunchRider}
-                              onChange={e => setDispatchLunchRider(e.target.value)}
-                              className="w-full xl:flex-1 px-3 py-2.5 bg-white border border-amber-300 rounded-xl text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer shadow-2xs"
-                            >
-                              <option value="">-- Choose Lunch Rider --</option>
-                              {riders.map(r => (
-                                <option key={r.id || r._id} value={r.name}>
-                                  {r.name} ({r.vehicle || 'Scooter'}) - {r.status || 'Active'}
-                                </option>
-                              ))}
-                            </select>
-                            <button
-                              type="button"
-                              disabled={!dispatchLunchRider || isAssigningShift === 'Lunch'}
-                              onClick={() => handleAssignShiftRider('Lunch', dispatchLunchRider)}
-                              className="w-full xl:w-auto px-4 py-2.5 bg-[#B91C1C] hover:bg-[#991B1B] disabled:opacity-50 text-white font-black text-xs rounded-xl shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer shrink-0 active:scale-[0.98] whitespace-nowrap"
-                            >
-                              {isAssigningShift === 'Lunch' ? <RefreshCw size={13} className="animate-spin" /> : <Check size={14} />}
-                              <span>Assign All Lunch ({lunchTiffins.length}{lunchExtraOrders.length > 0 ? ` + ${lunchExtraOrders.length} Extras` : ''})</span>
-                            </button>
-                          </div>
+                      <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto">
+                        <button
+                          type="button"
+                          onClick={handleSyncDispatchRoster}
+                          disabled={dispatchSyncing}
+                          className="px-3.5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition flex items-center gap-2 shadow-xs cursor-pointer disabled:opacity-60"
+                          title="Sync active student subscriptions"
+                        >
+                          <RefreshCw size={14} className={dispatchSyncing ? 'animate-spin text-amber-400' : 'text-slate-300'} />
+                          <span>{dispatchSyncing ? 'Syncing...' : 'Auto-Sync'}</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => setActiveTab('timings')}
+                          className="px-3.5 py-2.5 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-xs cursor-pointer"
+                          title="Configure Breakfast, Lunch, and Dinner Timings & Cutoffs"
+                        >
+                          <Clock size={14} className="text-amber-100" />
+                          <span>Set Timings</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => setIsPrintManifestModalOpen(true)}
+                          className="px-3.5 py-2.5 bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-bold transition flex items-center gap-2 shadow-2xs cursor-pointer"
+                        >
+                          <Printer size={14} className="text-slate-500" />
+                          <span>Print Manifest</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => setIsAddDispatchModalOpen(true)}
+                          className="px-4 py-2.5 bg-[#B91C1C] hover:bg-[#991B1B] text-white font-black rounded-xl text-xs transition flex items-center gap-2 shadow-xs cursor-pointer"
+                        >
+                          <Plus size={15} />
+                          <span>Add Tiffin</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* ── UNIFIED SHIFT TABS & LIVE COUNTERS BAR ── */}
+                    <div className="bg-white border border-slate-200/90 rounded-2xl p-3 sm:p-4 shadow-xs flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+                      {/* Shift Selection Pills */}
+                      <div className="flex items-center gap-1.5 p-1 bg-slate-100 rounded-xl">
+                        <button
+                          type="button"
+                          onClick={() => setDispatchFilter('Breakfast')}
+                          className={`px-3.5 py-2 rounded-lg text-xs font-black transition cursor-pointer flex items-center gap-2 ${dispatchFilter === 'Breakfast'
+                              ? 'bg-rose-500 text-white shadow-xs'
+                              : 'text-slate-600 hover:text-slate-900'
+                            }`}
+                        >
+                          <span>🌅 Breakfast Shift</span>
+                          <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${dispatchFilter === 'Breakfast' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700'
+                            }`}>
+                            {breakfastTiffins.length}
+                          </span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => setDispatchFilter('Lunch')}
+                          className={`px-3.5 py-2 rounded-lg text-xs font-black transition cursor-pointer flex items-center gap-2 ${dispatchFilter === 'Lunch'
+                              ? 'bg-amber-500 text-white shadow-xs'
+                              : 'text-slate-600 hover:text-slate-900'
+                            }`}
+                        >
+                          <span>☀️ Lunch Shift</span>
+                          <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${dispatchFilter === 'Lunch' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700'
+                            }`}>
+                            {lunchTiffins.length}
+                          </span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => setDispatchFilter('Dinner')}
+                          className={`px-3.5 py-2 rounded-lg text-xs font-black transition cursor-pointer flex items-center gap-2 ${dispatchFilter === 'Dinner'
+                              ? 'bg-indigo-600 text-white shadow-xs'
+                              : 'text-slate-600 hover:text-slate-900'
+                            }`}
+                        >
+                          <span>🌙 Dinner Shift</span>
+                          <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${dispatchFilter === 'Dinner' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700'
+                            }`}>
+                            {dinnerTiffins.length}
+                          </span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => setDispatchFilter('All')}
+                          className={`px-3.5 py-2 rounded-lg text-xs font-black transition cursor-pointer flex items-center gap-2 ${dispatchFilter === 'All'
+                              ? 'bg-slate-900 text-white shadow-xs'
+                              : 'text-slate-600 hover:text-slate-900'
+                            }`}
+                        >
+                          <span>📦 All Shifts</span>
+                          <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${dispatchFilter === 'All' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700'
+                            }`}>
+                            {normalizedList.length}
+                          </span>
+                        </button>
+                      </div>
+
+                      {/* 4 Clean Metric Badges */}
+                      <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
+                        <span className="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 flex items-center gap-1.5">
+                          <Package size={14} className="text-slate-500" />
+                          <span>Total: <strong className="text-slate-900">{totalShiftCount}</strong></span>
+                        </span>
+                        <span className="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 flex items-center gap-1.5">
+                          <ChefHat size={14} className="text-amber-600" />
+                          <span>Prep: <strong className="text-amber-950">{prepCount}</strong></span>
+                        </span>
+                        <span className="px-3 py-1.5 rounded-xl bg-purple-50 border border-purple-200 text-purple-800 flex items-center gap-1.5">
+                          <CheckCircle2 size={14} className="text-purple-600" />
+                          <span>Packed: <strong className="text-purple-950">{packedCount}</strong></span>
+                        </span>
+                        <span className="px-3 py-1.5 rounded-xl bg-blue-50 border border-blue-200 text-blue-800 flex items-center gap-1.5">
+                          <Bike size={14} className="text-blue-600" />
+                          <span>On Route: <strong className="text-blue-950">{onRouteCount}</strong></span>
+                        </span>
+                        <span className="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-center gap-1.5">
+                          <CheckCheck size={14} className="text-emerald-600" />
+                          <span>Delivered: <strong className="text-emerald-950">{delivCount}</strong></span>
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* ── ⚡ EASY RIDER ALLOCATION PANEL (1-CLICK & FAST) ── */}
+                    <div className="bg-white border-2 border-red-200/90 rounded-3xl p-5 shadow-xs space-y-4">
+                      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-red-100 pb-3">
+                        <div>
+                          <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
+                            <Bike className="text-[#B91C1C]" size={20} />
+                            <span>👑 Quick Rider Allocation</span>
+                          </h3>
+                          <p className="text-xs text-slate-500 mt-0.5">
+                            Rider select karke 1-click me saare tiffins assign karein.
+                          </p>
                         </div>
 
-                        {/* Dinner Shift Box */}
-                        <div className="bg-indigo-50/50 border border-indigo-200 rounded-2xl p-4 space-y-3">
-                          <div className="flex items-center justify-between gap-2 flex-wrap sm:flex-nowrap">
-                            <div className="flex items-center gap-2">
-                              <span className="text-2xl">🌙</span>
-                              <div>
-                                <h4 className="text-sm font-black text-slate-900">Dinner Deliveries (07:30 PM)</h4>
-                                <div className="text-xs text-indigo-800 font-bold flex items-center gap-1.5 flex-wrap mt-0.5">
-                                  <span>{dinnerTiffins.length} Dinner Boxes</span>
-                                  {dinnerExtraOrders.length > 0 && (
-                                    <span className="text-[10px] font-black bg-indigo-200/90 text-indigo-950 px-2 py-0.5 rounded-full border border-indigo-300 flex items-center gap-1">
-                                      <span>📦</span>
-                                      <span>+{dinnerExtraOrders.length} Extra Order{dinnerExtraOrders.length > 1 ? 's' : ''} packed</span>
-                                    </span>
-                                  )}
-                                </div>
-                              </div>
-                            </div>
-                            {topDinnerRider ? (
-                              <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-200 shrink-0">
-                                ✓ {topDinnerRider.split('(')[0]}
-                              </span>
-                            ) : (
-                              <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-900 border border-indigo-300 shrink-0">
-                                ⚠️ Not Assigned
-                              </span>
-                            )}
-                          </div>
-
-                          <div className="flex flex-col xl:flex-row gap-2 pt-1">
-                            <select
-                              value={dispatchDinnerRider}
-                              onChange={e => setDispatchDinnerRider(e.target.value)}
-                              className="w-full xl:flex-1 px-3 py-2.5 bg-white border border-indigo-300 rounded-xl text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer shadow-2xs"
-                            >
-                              <option value="">-- Choose Dinner Rider --</option>
-                              {riders.map(r => (
-                                <option key={r.id || r._id} value={r.name}>
-                                  {r.name} ({r.vehicle || 'Scooter'}) - {r.status || 'Active'}
-                                </option>
-                              ))}
-                            </select>
-                            <button
-                              type="button"
-                              disabled={!dispatchDinnerRider || isAssigningShift === 'Dinner'}
-                              onClick={() => handleAssignShiftRider('Dinner', dispatchDinnerRider)}
-                              className="w-full xl:w-auto px-4 py-2.5 bg-gradient-to-r from-[#991B1B] via-[#B91C1C] to-red-600 hover:from-red-800 hover:to-[#B91C1C] disabled:opacity-50 text-white font-black text-xs rounded-xl shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer shrink-0 active:scale-[0.98] whitespace-nowrap"
-                            >
-                              {isAssigningShift === 'Dinner' ? <RefreshCw size={13} className="animate-spin" /> : <Check size={14} />}
-                              <span>Assign All Dinner ({dinnerTiffins.length}{dinnerExtraOrders.length > 0 ? ` + ${dinnerExtraOrders.length} Extras` : ''})</span>
-                            </button>
-                          </div>
+                        {/* Mode Toggle: Shift-Wise vs Zone-Wise */}
+                        <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-xl">
+                          <button
+                            type="button"
+                            onClick={() => setDispatchAssignMode('shift')}
+                            className={`px-3 py-1.5 rounded-lg text-xs font-black transition flex items-center gap-1.5 cursor-pointer ${dispatchAssignMode === 'shift'
+                                ? 'bg-[#B91C1C] text-white shadow-xs'
+                                : 'text-slate-600 hover:text-slate-900'
+                              }`}
+                          >
+                            <Clock size={13} />
+                            <span>⚡ 1-Click Shift Assign</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setDispatchAssignMode('zone')}
+                            className={`px-3 py-1.5 rounded-lg text-xs font-black transition flex items-center gap-1.5 cursor-pointer ${dispatchAssignMode === 'zone'
+                                ? 'bg-[#B91C1C] text-white shadow-xs'
+                                : 'text-slate-600 hover:text-slate-900'
+                              }`}
+                          >
+                            <MapPin size={13} />
+                            <span>📍 Zone-Wise Assign</span>
+                          </button>
                         </div>
                       </div>
-                    );
-                  })()}
 
-                  {/* ZONE-WISE ASSIGN VIEW */}
-                  {dispatchAssignMode === 'zone' && (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                      {(deliveryZones.length > 0 ? deliveryZones : [
-                        { id: 'ZONE-01', code: 'NC-01', name: 'North Campus Hostels', areas: ['Tagore Hostel', 'Raman', 'Jubilee'] },
-                        { id: 'ZONE-02', code: 'SC-02', name: 'South Campus Hostels', areas: ['Geeta Bhavan', 'Sarojini', 'ISH'] },
-                        { id: 'ZONE-03', code: 'MN-03', name: 'Mukherjee Nagar PG Hub', areas: ['Batra Cinema', 'Nehru Vihar'] },
-                        { id: 'ZONE-04', code: 'VJ-04', name: 'Vijay Nagar & Hudson', areas: ['Double Storey', 'Kingsway'] }
-                      ]).map(zone => {
-                        const zCode = (zone.code || '').toUpperCase();
-                        const zoneTiffins = normalizedList.filter(item => {
-                          const itemZone = (item.zoneCode || item.zone || '').toUpperCase();
-                          return itemZone === zCode || itemZone.includes(zCode) || zCode.includes(itemZone);
-                        });
-                        const totalZone = zoneTiffins.length;
-                        const zoneExtraOrders = extraOrdersList.filter(o => {
+                      {/* 1-CLICK SHIFT ASSIGN VIEW (EASIEST) */}
+                      {dispatchAssignMode === 'shift' && (() => {
+                        const breakfastExtraOrders = extraOrdersList.filter(o => {
                           const isMealExtra = o.deliverWithMeal || o.deliveryMode === 'with_tiffin' || (o.isExtraOrder && o.mealSlot && o.mealSlot !== 'Instant');
-                          if (!isMealExtra || o.status === 'delivered' || o.status === 'cancelled') return false;
-                          const oAddr = (o.deliveryAddress || '').toUpperCase();
-                          return oAddr.includes(zCode) || zCode.includes(oAddr);
+                          const oSlot = (o.mealSlot || o.attachedMealSlot || o.notes || '').toLowerCase();
+                          return isMealExtra && oSlot.includes('breakfast') && o.status !== 'delivered' && o.status !== 'cancelled';
                         });
-                        const decidedRider = zoneTiffins.find(t => t.rider && t.rider !== 'Unassigned')?.rider || zone.assignedRider || '';
-                        const selectedRider = zoneRiderSelection[zone.code] || '';
-                        const selectedSlot = zoneSlotSelection[zone.code] || 'All';
-                        const isAssigningThis = isAssigningZone === zone.code;
+                        const lunchExtraOrders = extraOrdersList.filter(o => {
+                          const isMealExtra = o.deliverWithMeal || o.deliveryMode === 'with_tiffin' || (o.isExtraOrder && o.mealSlot && o.mealSlot !== 'Instant');
+                          const oSlot = (o.mealSlot || o.attachedMealSlot || o.notes || '').toLowerCase();
+                          return isMealExtra && oSlot.includes('lunch') && o.status !== 'delivered' && o.status !== 'cancelled';
+                        });
+                        const dinnerExtraOrders = extraOrdersList.filter(o => {
+                          const isMealExtra = o.deliverWithMeal || o.deliveryMode === 'with_tiffin' || (o.isExtraOrder && o.mealSlot && o.mealSlot !== 'Instant');
+                          const oSlot = (o.mealSlot || o.attachedMealSlot || o.notes || '').toLowerCase();
+                          return isMealExtra && oSlot.includes('dinner') && o.status !== 'delivered' && o.status !== 'cancelled';
+                        });
 
                         return (
-                          <div
-                            key={zone.id || zone.code}
-                            className="bg-slate-50/70 border border-slate-200 rounded-2xl p-3.5 space-y-2.5 flex flex-col justify-between"
-                          >
-                            <div className="space-y-1">
-                              <div className="flex items-center justify-between">
-                                <span className="font-mono text-xs font-black px-2 py-0.5 rounded-lg bg-red-100 text-orange-900 border border-red-200">
-                                  📍 {zone.code}
-                                </span>
-                                <div className="flex items-center gap-1">
-                                  <span className="text-[11px] font-black text-slate-600">
-                                    {totalZone} Tiffins
-                                  </span>
-                                  {zoneExtraOrders.length > 0 && (
-                                    <span className="text-[9px] font-black px-1.5 py-0.2 rounded-md bg-purple-100 text-purple-900 border border-purple-200">
-                                      +{zoneExtraOrders.length} Extras
-                                    </span>
-                                  )}
+                          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                            {/* Breakfast Shift Box */}
+                            <div className="bg-rose-50/50 border border-rose-200 rounded-2xl p-4 space-y-3">
+                              <div className="flex items-center justify-between gap-2 flex-wrap sm:flex-nowrap">
+                                <div className="flex items-center gap-2">
+                                  <span className="text-2xl">🌅</span>
+                                  <div>
+                                    <h4 className="text-sm font-black text-slate-900">Breakfast Deliveries (08:00 AM)</h4>
+                                    <div className="text-xs text-rose-800 font-bold flex items-center gap-1.5 flex-wrap mt-0.5">
+                                      <span>{breakfastTiffins.length} Breakfast Boxes</span>
+                                      {breakfastExtraOrders.length > 0 && (
+                                        <span className="text-[10px] font-black bg-rose-200/90 text-rose-950 px-2 py-0.5 rounded-full border border-rose-300 flex items-center gap-1">
+                                          <span>📦</span>
+                                          <span>+{breakfastExtraOrders.length} Extra Order{breakfastExtraOrders.length > 1 ? 's' : ''} packed</span>
+                                        </span>
+                                      )}
+                                    </div>
+                                  </div>
                                 </div>
+                                {topBreakfastRider ? (
+                                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-200 shrink-0">
+                                    ✓ {topBreakfastRider.split('(')[0]}
+                                  </span>
+                                ) : (
+                                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-rose-100 text-rose-900 border border-rose-300 shrink-0">
+                                    ⚠️ Not Assigned
+                                  </span>
+                                )}
                               </div>
-                              <h4 className="font-bold text-xs text-slate-900 truncate" title={zone.name}>
-                                {zone.name}
-                              </h4>
-                              <div className="text-[10px] text-slate-500 flex items-center justify-between">
-                                <span>Rider:</span>
-                                <strong className={decidedRider ? 'text-emerald-700' : 'text-amber-700'}>
-                                  {decidedRider ? decidedRider.split('(')[0] : 'Unassigned'}
-                                </strong>
-                              </div>
-                            </div>
 
-                            <div className="space-y-1.5 pt-1 border-t border-slate-200">
-                              <div className="flex gap-1">
+                              <div className="flex flex-col xl:flex-row gap-2 pt-1">
                                 <select
-                                  value={selectedSlot}
-                                  onChange={e => setZoneSlotSelection(prev => ({ ...prev, [zone.code]: e.target.value }))}
-                                  className="w-1/3 bg-white border border-slate-200 rounded-lg px-1.5 py-1 text-[10px] font-bold text-slate-700 outline-none"
+                                  value={dispatchBreakfastRider}
+                                  onChange={e => setDispatchBreakfastRider(e.target.value)}
+                                  className="w-full xl:flex-1 px-3 py-2.5 bg-white border border-rose-300 rounded-xl text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-rose-500 cursor-pointer shadow-2xs"
                                 >
-                                  <option value="All">All Slots</option>
-                                  <option value="Breakfast">Breakfast</option>
-                                  <option value="Lunch">Lunch</option>
-                                  <option value="Dinner">Dinner</option>
-                                </select>
-                                <select
-                                  value={selectedRider}
-                                  onChange={e => setZoneRiderSelection(prev => ({ ...prev, [zone.code]: e.target.value }))}
-                                  className="flex-1 bg-white border border-red-300 rounded-lg px-2 py-1 text-xs font-bold text-slate-800 outline-none"
-                                >
-                                  <option value="">-- Choose Rider --</option>
+                                  <option value="">-- Choose Breakfast Rider --</option>
                                   {riders.map(r => (
                                     <option key={r.id || r._id} value={r.name}>
-                                      {r.name}
+                                      {r.name} ({r.vehicle || 'Scooter'}) - {r.status || 'Active'}
                                     </option>
                                   ))}
                                 </select>
+                                <button
+                                  type="button"
+                                  disabled={!dispatchBreakfastRider || isAssigningShift === 'Breakfast'}
+                                  onClick={() => handleAssignShiftRider('Breakfast', dispatchBreakfastRider)}
+                                  className="w-full xl:w-auto px-4 py-2.5 bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 disabled:opacity-50 text-white font-black text-xs rounded-xl shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer shrink-0 active:scale-[0.98] whitespace-nowrap"
+                                >
+                                  {isAssigningShift === 'Breakfast' ? <RefreshCw size={13} className="animate-spin" /> : <Check size={14} />}
+                                  <span>Assign All Breakfast ({breakfastTiffins.length}{breakfastExtraOrders.length > 0 ? ` + ${breakfastExtraOrders.length} Extras` : ''})</span>
+                                </button>
                               </div>
-
-                              <button
-                                type="button"
-                                disabled={!selectedRider || isAssigningThis}
-                                onClick={() => handleAssignZoneRider(zone.code, selectedRider, selectedSlot)}
-                                className="w-full py-1.5 bg-[#B91C1C] hover:bg-[#991B1B] disabled:opacity-50 text-white font-black text-xs rounded-lg transition flex items-center justify-center gap-1 cursor-pointer"
-                              >
-                                {isAssigningThis ? <RefreshCw size={11} className="animate-spin" /> : <Check size={12} />}
-                                <span>Assign {zone.code}</span>
-                              </button>
                             </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-
-                {/* ── 🛵 RIDER ALLOCATION & LIVE STATUS DASHBOARD ── */}
-                <div className="bg-white border-2 border-slate-200 rounded-3xl p-5 shadow-xs space-y-4">
-                  <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-slate-100 pb-3">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#991B1B] to-red-600 text-white flex items-center justify-center shadow-xs">
-                        <Bike size={20} />
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <h3 className="text-base font-black text-slate-900 tracking-tight">
-                            🛵 Rider Tiffin Allocation &amp; Live Tracking
-                          </h3>
-                          <span className="text-[11px] font-black px-2 py-0.5 rounded-full bg-red-100 text-[#7f1d1d] border border-red-200">
-                            {riderStats.length} Riders Active
-                          </span>
-                        </div>
-                        <p className="text-xs text-slate-500 mt-0.5">
-                          Kis rider ko kitne tiffin mile hain, unki location (kahan hain) aur sabhi live delivery status:
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-2 self-end sm:self-auto flex-wrap">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setQuickRateInput(deliveryRates.defaultPerDeliveryRate || 35);
-                          setRateModalOpen(true);
-                        }}
-                        className="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 transition flex items-center gap-1.5 cursor-pointer shadow-2xs"
-                        title="Delivery rate configure karein (Rider payout per box)"
-                      >
-                        <DollarSign size={13} className="text-amber-700" />
-                        <span>Rate: <strong>₹{deliveryRates.defaultPerDeliveryRate || 35}</strong>/box</span>
-                        <span className="text-[10px] font-black bg-amber-200/80 text-amber-950 px-1.5 py-0.2 rounded-md">⚡ Set Rate</span>
-                      </button>
-
-                      {dispatchRiderFilter !== 'All' && (
-                        <button
-                          type="button"
-                          onClick={() => setDispatchRiderFilter('All')}
-                          className="px-3 py-1.5 rounded-xl text-xs font-bold bg-red-50 text-[#991B1B] hover:bg-red-100 border border-red-200 transition flex items-center gap-1 cursor-pointer"
-                        >
-                          <X size={12} />
-                          <span>Clear Rider Filter</span>
-                        </button>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => setIsRiderSummaryOpen(prev => !prev)}
-                        className="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition flex items-center gap-1.5 cursor-pointer"
-                        title={isRiderSummaryOpen ? "Collapse dashboard" : "Expand dashboard"}
-                      >
-                        <span>{isRiderSummaryOpen ? 'Hide' : 'Show All'}</span>
-                        {isRiderSummaryOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
-                      </button>
-                    </div>
-                  </div>
-
-                  {isRiderSummaryOpen && (
-                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 pt-1">
-                      {riderStats.map(r => {
-                        const isFilterActive = dispatchRiderFilter.toLowerCase() === r.name.toLowerCase();
-
-                        return (
-                          <div
-                            key={r.id}
-                            onClick={() => setDispatchRiderFilter(isFilterActive ? 'All' : r.name)}
-                            className={`border-2 rounded-2xl p-4 transition-all duration-200 cursor-pointer flex flex-col justify-between gap-3 shadow-xs hover:shadow-md ${
-                              isFilterActive
-                                ? 'bg-red-50/70 border-[#B91C1C] ring-2 ring-red-400/30'
-                                : 'bg-white border-slate-200/90 hover:border-red-300'
-                            }`}
-                          >
-                            {/* Rider Header: Name, Vehicle, Phone & Duty */}
-                            <div className="flex items-start justify-between gap-2">
-                              <div className="flex items-center gap-2.5">
-                                <div className="w-10 h-10 rounded-xl bg-slate-900 text-white font-black text-sm flex items-center justify-center shrink-0 shadow-xs">
-                                  {r.name.charAt(0)}
-                                </div>
-                                <div>
-                                  <div className="flex items-center gap-1.5">
-                                    <h4 className="font-black text-sm text-slate-900 group-hover:text-[#B91C1C] transition">
-                                      {r.name}
-                                    </h4>
-                                    <span className="text-[10px] text-amber-600 font-bold flex items-center">
-                                      ★ {r.rating}
-                                    </span>
-                                  </div>
-                                  <div className="flex flex-wrap items-center gap-x-2 text-[11px] text-slate-500">
-                                    <span>{r.vehicle}</span>
-                                    {r.phone && (
-                                      <a
-                                        href={`tel:${r.phone}`}
-                                        onClick={e => e.stopPropagation()}
-                                        className="text-[#B91C1C] font-bold hover:underline flex items-center gap-0.5"
-                                      >
-                                        <Phone size={10} />
-                                        <span>{r.phone}</span>
-                                      </a>
-                                    )}
+                            {/* Lunch Shift Box */}
+                            <div className="bg-amber-50/50 border border-amber-200 rounded-2xl p-4 space-y-3">
+                              <div className="flex items-center justify-between gap-2 flex-wrap sm:flex-nowrap">
+                                <div className="flex items-center gap-2">
+                                  <span className="text-2xl">☀️</span>
+                                  <div>
+                                    <h4 className="text-sm font-black text-slate-900">Lunch Deliveries (12:30 PM)</h4>
+                                    <div className="text-xs text-amber-800 font-bold flex items-center gap-1.5 flex-wrap mt-0.5">
+                                      <span>{lunchTiffins.length} Lunch Boxes</span>
+                                      {lunchExtraOrders.length > 0 && (
+                                        <span className="text-[10px] font-black bg-amber-200/90 text-amber-950 px-2 py-0.5 rounded-full border border-amber-300 flex items-center gap-1">
+                                          <span>📦</span>
+                                          <span>+{lunchExtraOrders.length} Extra Order{lunchExtraOrders.length > 1 ? 's' : ''} packed</span>
+                                        </span>
+                                      )}
+                                    </div>
                                   </div>
                                 </div>
-                              </div>
-
-                              {/* Duty Status Badge */}
-                              <span className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider flex items-center gap-1 shrink-0 ${
-                                r.dutyStatus === 'available'
-                                  ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
-                                  : r.dutyStatus === 'on-route'
-                                  ? 'bg-blue-100 text-blue-800 border border-blue-200'
-                                  : r.dutyStatus === 'busy'
-                                  ? 'bg-amber-100 text-amber-800 border border-amber-200'
-                                  : 'bg-slate-100 text-slate-700 border border-slate-200'
-                              }`}>
-                                <span className={`w-1.5 h-1.5 rounded-full ${
-                                  r.dutyStatus === 'available'
-                                    ? 'bg-emerald-500 animate-pulse'
-                                    : r.dutyStatus === 'on-route'
-                                    ? 'bg-blue-500 animate-pulse'
-                                    : r.dutyStatus === 'busy'
-                                    ? 'bg-amber-500'
-                                    : 'bg-slate-400'
-                                }`} />
-                                {r.dutyStatus === 'available' ? 'Online' : r.dutyStatus === 'on-route' ? 'On Route' : r.dutyStatus === 'busy' ? 'Busy' : 'Offline'}
-                              </span>
-                            </div>
-
-                            {/* Kitna Tiffin Mila Hai (Assigned Count) */}
-                            <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 space-y-1.5">
-                              <div className="flex items-center justify-between">
-                                <span className="text-[11px] font-bold text-slate-600 flex items-center gap-1">
-                                  <Package size={13} className="text-[#B91C1C]" />
-                                  <span>Total Tiffins Mila:</span>
-                                </span>
-                                <span className="text-sm font-black text-slate-900 bg-white border border-slate-200 px-2.5 py-0.5 rounded-lg shadow-2xs">
-                                  {r.total} Tiffins
-                                </span>
-                              </div>
-
-                              <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                                <span className="px-2 py-0.5 rounded-md text-[10px] font-black bg-rose-100 text-rose-900 border border-rose-200 flex items-center gap-1">
-                                  🌅 Breakfast: <strong>{r.breakfastCount}</strong>
-                                </span>
-                                <span className="px-2 py-0.5 rounded-md text-[10px] font-black bg-amber-100 text-amber-900 border border-amber-200 flex items-center gap-1">
-                                  ☀️ Lunch: <strong>{r.lunchCount}</strong>
-                                </span>
-                                <span className="px-2 py-0.5 rounded-md text-[10px] font-black bg-indigo-100 text-indigo-900 border border-indigo-200 flex items-center gap-1">
-                                  🌙 Dinner: <strong>{r.dinnerCount}</strong>
-                                </span>
-                                {r.extraCount > 0 && (
-                                  <span className="px-2 py-0.5 rounded-md text-[10px] font-black bg-purple-100 text-purple-900 border border-purple-200 flex items-center gap-1">
-                                    🥟 +{r.extraCount} Extras
+                                {topLunchRider ? (
+                                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-200 shrink-0">
+                                    ✓ {topLunchRider.split('(')[0]}
+                                  </span>
+                                ) : (
+                                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-amber-300 shrink-0">
+                                    ⚠️ Not Assigned
                                   </span>
                                 )}
                               </div>
-                            </div>
 
-                            {/* Kaha Pe Hai (Location / Route / Hostels) */}
-                            <div className="text-[11px] space-y-1 bg-slate-50/50 rounded-xl p-2 border border-slate-100">
-                              <div className="flex items-center gap-1.5 text-slate-700">
-                                <MapPin size={12} className="text-rose-500 shrink-0" />
-                                <span className="font-bold text-slate-900">Area / Route:</span>
-                                <span className="text-slate-600 truncate">{r.route}</span>
-                              </div>
-
-                              <div className="flex items-start gap-1.5 text-slate-600">
-                                <span className="font-bold text-slate-800 shrink-0">📍 Kaha Pe Hai:</span>
-                                <span className="text-slate-600 line-clamp-1" title={r.hostels.join(', ')}>
-                                  {r.hostels.length > 0 ? (
-                                    r.hostels.slice(0, 3).join(', ') + (r.hostels.length > 3 ? ` +${r.hostels.length - 3} more` : '')
-                                  ) : (
-                                    <span className="text-slate-400 italic">No delivery stops yet</span>
-                                  )}
-                                </span>
-                              </div>
-
-                              {r.zones.length > 0 && (
-                                <div className="flex items-center gap-1 pt-0.5">
-                                  <span className="text-[10px] font-bold text-slate-500">Zones:</span>
-                                  {r.zones.map((z: string) => (
-                                    <span key={z} className="px-1.5 py-0.2 rounded bg-slate-200/80 text-slate-700 font-black text-[9px]">
-                                      {z}
-                                    </span>
+                              <div className="flex flex-col xl:flex-row gap-2 pt-1">
+                                <select
+                                  value={dispatchLunchRider}
+                                  onChange={e => setDispatchLunchRider(e.target.value)}
+                                  className="w-full xl:flex-1 px-3 py-2.5 bg-white border border-amber-300 rounded-xl text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer shadow-2xs"
+                                >
+                                  <option value="">-- Choose Lunch Rider --</option>
+                                  {riders.map(r => (
+                                    <option key={r.id || r._id} value={r.name}>
+                                      {r.name} ({r.vehicle || 'Scooter'}) - {r.status || 'Active'}
+                                    </option>
                                   ))}
-                                </div>
-                              )}
-                            </div>
-
-                            {/* All Statuses (Sabhi Status: Preparing / Packed / Out for Delivery / Delivered) */}
-                            <div className="space-y-1.5 pt-1 border-t border-slate-100">
-                              <div className="flex items-center justify-between text-[10px] font-bold text-slate-600">
-                                <span>All Status ({r.progressPercent}% Completed):</span>
-                                <span className="text-emerald-700 font-black">{r.deliveredCount}/{r.total} Delivered</span>
-                              </div>
-
-                              {/* Multi-segment visual status bar */}
-                              {r.total > 0 ? (
-                                <div className="w-full bg-slate-200 rounded-full h-2 overflow-hidden flex shadow-inner">
-                                  <div style={{ width: `${(r.deliveredCount / r.total) * 100}%` }} className="bg-emerald-500 h-full transition-all" title={`Delivered: ${r.deliveredCount}`} />
-                                  <div style={{ width: `${(r.onRouteCount / r.total) * 100}%` }} className="bg-blue-500 h-full transition-all" title={`On Route: ${r.onRouteCount}`} />
-                                  <div style={{ width: `${(r.packedCount / r.total) * 100}%` }} className="bg-purple-500 h-full transition-all" title={`Packed: ${r.packedCount}`} />
-                                  <div style={{ width: `${(r.prepCount / r.total) * 100}%` }} className="bg-amber-400 h-full transition-all" title={`Preparing: ${r.prepCount}`} />
-                                </div>
-                              ) : (
-                                <div className="w-full bg-slate-100 rounded-full h-2" />
-                              )}
-
-                              {/* 4 Clean Status Count Badges */}
-                              <div className="grid grid-cols-4 gap-1 text-center pt-0.5">
-                                <div className="bg-amber-50 border border-amber-200/60 rounded-md py-1 px-0.5">
-                                  <div className="text-[9px] font-bold text-amber-700">Prep</div>
-                                  <div className="text-xs font-black text-amber-950">{r.prepCount}</div>
-                                </div>
-                                <div className="bg-purple-50 border border-purple-200/60 rounded-md py-1 px-0.5">
-                                  <div className="text-[9px] font-bold text-purple-700">Packed</div>
-                                  <div className="text-xs font-black text-purple-950">{r.packedCount}</div>
-                                </div>
-                                <div className="bg-blue-50 border border-blue-200/60 rounded-md py-1 px-0.5">
-                                  <div className="text-[9px] font-bold text-blue-700">On Way</div>
-                                  <div className="text-xs font-black text-blue-950">{r.onRouteCount}</div>
-                                </div>
-                                <div className="bg-emerald-50 border border-emerald-200/60 rounded-md py-1 px-0.5">
-                                  <div className="text-[9px] font-bold text-emerald-700">Done</div>
-                                  <div className="text-xs font-black text-emerald-950">{r.deliveredCount}</div>
-                                </div>
+                                </select>
+                                <button
+                                  type="button"
+                                  disabled={!dispatchLunchRider || isAssigningShift === 'Lunch'}
+                                  onClick={() => handleAssignShiftRider('Lunch', dispatchLunchRider)}
+                                  className="w-full xl:w-auto px-4 py-2.5 bg-[#B91C1C] hover:bg-[#991B1B] disabled:opacity-50 text-white font-black text-xs rounded-xl shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer shrink-0 active:scale-[0.98] whitespace-nowrap"
+                                >
+                                  {isAssigningShift === 'Lunch' ? <RefreshCw size={13} className="animate-spin" /> : <Check size={14} />}
+                                  <span>Assign All Lunch ({lunchTiffins.length}{lunchExtraOrders.length > 0 ? ` + ${lunchExtraOrders.length} Extras` : ''})</span>
+                                </button>
                               </div>
                             </div>
 
-                            {/* Actions: Full Details Modal & Table Filter */}
-                            <div className="space-y-1.5 pt-1">
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  setInspectRiderBoxes(r);
-                                }}
-                                className="w-full py-2 bg-gradient-to-r from-[#991B1B] via-[#B91C1C] to-red-600 hover:from-red-800 hover:to-[#B91C1C] text-white font-black text-xs rounded-xl transition flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
-                                title={`Open complete box-by-box assignment list for ${r.name}`}
-                              >
-                                <ClipboardList size={14} />
-                                <span>📋 Pura Details Dekhein ({r.total} Boxes)</span>
-                              </button>
-
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  setDispatchRiderFilter(isFilterActive ? 'All' : r.name);
-                                }}
-                                className={`w-full py-1.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${
-                                  isFilterActive
-                                    ? 'bg-slate-900 text-white shadow-xs'
-                                    : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
-                                }`}
-                              >
-                                {isFilterActive ? (
-                                  <>
-                                    <Check size={12} />
-                                    <span>✕ Clear Table Filter</span>
-                                  </>
+                            {/* Dinner Shift Box */}
+                            <div className="bg-indigo-50/50 border border-indigo-200 rounded-2xl p-4 space-y-3">
+                              <div className="flex items-center justify-between gap-2 flex-wrap sm:flex-nowrap">
+                                <div className="flex items-center gap-2">
+                                  <span className="text-2xl">🌙</span>
+                                  <div>
+                                    <h4 className="text-sm font-black text-slate-900">Dinner Deliveries (07:30 PM)</h4>
+                                    <div className="text-xs text-indigo-800 font-bold flex items-center gap-1.5 flex-wrap mt-0.5">
+                                      <span>{dinnerTiffins.length} Dinner Boxes</span>
+                                      {dinnerExtraOrders.length > 0 && (
+                                        <span className="text-[10px] font-black bg-indigo-200/90 text-indigo-950 px-2 py-0.5 rounded-full border border-indigo-300 flex items-center gap-1">
+                                          <span>📦</span>
+                                          <span>+{dinnerExtraOrders.length} Extra Order{dinnerExtraOrders.length > 1 ? 's' : ''} packed</span>
+                                        </span>
+                                      )}
+                                    </div>
+                                  </div>
+                                </div>
+                                {topDinnerRider ? (
+                                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-200 shrink-0">
+                                    ✓ {topDinnerRider.split('(')[0]}
+                                  </span>
                                 ) : (
-                                  <>
-                                    <Filter size={12} />
-                                    <span>🔍 Table Me Filter Karein</span>
-                                  </>
+                                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-900 border border-indigo-300 shrink-0">
+                                    ⚠️ Not Assigned
+                                  </span>
                                 )}
-                              </button>
+                              </div>
+
+                              <div className="flex flex-col xl:flex-row gap-2 pt-1">
+                                <select
+                                  value={dispatchDinnerRider}
+                                  onChange={e => setDispatchDinnerRider(e.target.value)}
+                                  className="w-full xl:flex-1 px-3 py-2.5 bg-white border border-indigo-300 rounded-xl text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer shadow-2xs"
+                                >
+                                  <option value="">-- Choose Dinner Rider --</option>
+                                  {riders.map(r => (
+                                    <option key={r.id || r._id} value={r.name}>
+                                      {r.name} ({r.vehicle || 'Scooter'}) - {r.status || 'Active'}
+                                    </option>
+                                  ))}
+                                </select>
+                                <button
+                                  type="button"
+                                  disabled={!dispatchDinnerRider || isAssigningShift === 'Dinner'}
+                                  onClick={() => handleAssignShiftRider('Dinner', dispatchDinnerRider)}
+                                  className="w-full xl:w-auto px-4 py-2.5 bg-gradient-to-r from-[#991B1B] via-[#B91C1C] to-red-600 hover:from-red-800 hover:to-[#B91C1C] disabled:opacity-50 text-white font-black text-xs rounded-xl shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer shrink-0 active:scale-[0.98] whitespace-nowrap"
+                                >
+                                  {isAssigningShift === 'Dinner' ? <RefreshCw size={13} className="animate-spin" /> : <Check size={14} />}
+                                  <span>Assign All Dinner ({dinnerTiffins.length}{dinnerExtraOrders.length > 0 ? ` + ${dinnerExtraOrders.length} Extras` : ''})</span>
+                                </button>
+                              </div>
                             </div>
                           </div>
                         );
-                      })}
+                      })()}
 
-                      {/* Unassigned Tiffins Card */}
-                      {unassignedCount > 0 ? (
-                        <div
-                          onClick={() => setDispatchRiderFilter(dispatchRiderFilter === 'Unassigned' ? 'All' : 'Unassigned')}
-                          className={`border-2 rounded-2xl p-4 transition-all duration-200 cursor-pointer flex flex-col justify-between gap-3 shadow-xs hover:shadow-md ${
-                            dispatchRiderFilter === 'Unassigned'
-                              ? 'bg-amber-100/70 border-amber-600 ring-2 ring-amber-400/30'
-                              : 'bg-amber-50/50 border-amber-300 hover:border-amber-400'
-                          }`}
-                        >
-                          <div className="flex items-start justify-between gap-2">
-                            <div className="flex items-center gap-2.5">
-                              <div className="w-10 h-10 rounded-xl bg-amber-500 text-white font-black text-lg flex items-center justify-center shrink-0 shadow-xs">
-                                ⚠️
-                              </div>
-                              <div>
-                                <h4 className="font-black text-sm text-amber-950">
-                                  Unassigned Tiffins
-                                </h4>
-                                <p className="text-[11px] text-amber-700 font-medium">
-                                  In tiffins ko abhi rider assign nahi hua
-                                </p>
-                              </div>
-                            </div>
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-200 text-amber-900 border border-amber-300">
-                              Action Needed
-                            </span>
-                          </div>
-
-                          <div className="bg-white/80 border border-amber-200 rounded-xl p-2.5 space-y-1.5">
-                            <div className="flex items-center justify-between">
-                              <span className="text-[11px] font-bold text-amber-900">Total Unassigned:</span>
-                              <span className="text-sm font-black text-amber-950 bg-amber-100 px-2.5 py-0.5 rounded-lg">
-                                {unassignedCount} Boxes
-                              </span>
-                            </div>
-                            <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                              <span className="px-2 py-0.5 rounded-md text-[10px] font-black bg-rose-100 text-rose-900">
-                                🌅 Breakfast: {unassignedBreakfast}
-                              </span>
-                              <span className="px-2 py-0.5 rounded-md text-[10px] font-black bg-amber-100 text-amber-900">
-                                ☀️ Lunch: {unassignedLunch}
-                              </span>
-                              <span className="px-2 py-0.5 rounded-md text-[10px] font-black bg-indigo-100 text-indigo-900">
-                                🌙 Dinner: {unassignedDinner}
-                              </span>
-                            </div>
-                          </div>
-
-                          <div className="grid grid-cols-2 gap-1.5 text-center text-xs">
-                            <div className="bg-white/80 border border-amber-200 rounded-lg py-1 px-2">
-                              <span className="text-[10px] font-bold text-amber-800">🍳 Prep: </span>
-                              <strong className="text-amber-950">{unassignedPrep}</strong>
-                            </div>
-                            <div className="bg-white/80 border border-amber-200 rounded-lg py-1 px-2">
-                              <span className="text-[10px] font-bold text-amber-800">📦 Packed: </span>
-                              <strong className="text-amber-950">{unassignedPacked}</strong>
-                            </div>
-                          </div>
-
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setDispatchRiderFilter(dispatchRiderFilter === 'Unassigned' ? 'All' : 'Unassigned');
-                            }}
-                            className={`w-full py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${
-                              dispatchRiderFilter === 'Unassigned'
-                                ? 'bg-amber-600 text-white shadow-xs'
-                                : 'bg-amber-200/80 hover:bg-amber-300 text-amber-900'
-                            }`}
-                          >
-                            <Eye size={13} />
-                            <span>{dispatchRiderFilter === 'Unassigned' ? 'Showing Unassigned' : `View ${unassignedCount} Unassigned Tiffins`}</span>
-                          </button>
-                        </div>
-                      ) : (
-                        <div className="border-2 border-emerald-200 bg-emerald-50/50 rounded-2xl p-4 flex flex-col justify-center items-center text-center gap-2">
-                          <div className="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-black">
-                            <CheckCheck size={20} />
-                          </div>
-                          <div>
-                            <h4 className="font-black text-sm text-emerald-950">100% Assigned!</h4>
-                            <p className="text-[11px] text-emerald-700">Sabhi tiffins riders ko assign ho chuke hain.</p>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </div>
-
-                {/* ── SEARCH & FILTER CONTROLS ── */}
-                <div className="bg-white border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 shadow-xs space-y-3">
-                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-                    {/* Search Input */}
-                    <div className="relative flex-1">
-                      <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-                      <input
-                        type="text"
-                        placeholder="Search student, room number (e.g. 204), hostel building, box ID (#TIF), rider..."
-                        value={dispatchSearchQuery}
-                        onChange={e => setDispatchSearchQuery(e.target.value)}
-                        className="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 outline-none focus:border-[#B91C1C] focus:bg-white transition font-medium"
-                      />
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-2">
-                      {/* Rider Select */}
-                      <select
-                        value={dispatchRiderFilter}
-                        onChange={e => setDispatchRiderFilter(e.target.value)}
-                        className="px-3 py-2 bg-slate-50 text-slate-800 border border-slate-200 rounded-xl text-xs font-bold outline-none focus:border-[#B91C1C] cursor-pointer"
-                      >
-                        <option value="All">All Riders ({normalizedList.length} Tiffins)</option>
-                        {unassignedCount > 0 && (
-                          <option value="Unassigned">⚠️ Unassigned ({unassignedCount})</option>
-                        )}
-                        {riderStats.map(r => (
-                          <option key={r.id} value={r.name}>
-                            🛵 {r.name} ({r.total} Tiffins)
-                          </option>
-                        ))}
-                      </select>
-
-                      {/* Zone Select */}
-                      <select
-                        value={dispatchZoneFilter}
-                        onChange={e => setDispatchZoneFilter(e.target.value)}
-                        className="px-3 py-2 bg-slate-50 text-slate-800 border border-slate-200 rounded-xl text-xs font-bold outline-none focus:border-[#B91C1C] cursor-pointer"
-                      >
-                        <option value="All">All Delivery Zones</option>
-                        {deliveryZones.map(z => (
-                          <option key={z.id} value={z.code}>
-                            {z.name} ({z.code})
-                          </option>
-                        ))}
-                      </select>
-
-                      {/* Status Select */}
-                      <select
-                        value={dispatchStatusFilter}
-                        onChange={e => setDispatchStatusFilter(e.target.value)}
-                        className="px-3 py-2 bg-slate-50 text-slate-800 border border-slate-200 rounded-xl text-xs font-bold outline-none focus:border-[#B91C1C] cursor-pointer"
-                      >
-                        <option value="All">All Statuses</option>
-                        <option value="preparing">Preparing</option>
-                        <option value="packed">Packed</option>
-                        <option value="dispatched">Dispatched</option>
-                        <option value="delivered">Delivered</option>
-                        <option value="skipped">Skipped / Paused</option>
-                      </select>
-
-                      {/* Extra Add-ons Toggle */}
-                      <button
-                        type="button"
-                        onClick={() => setDispatchExtrasOnly(prev => !prev)}
-                        className={`px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
-                          dispatchExtrasOnly
-                            ? 'bg-gradient-to-r from-[#991B1B] to-red-600 text-white font-black shadow-xs'
-                            : 'bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100'
-                        }`}
-                      >
-                        <Sparkles size={13} />
-                        <span>Extras Only</span>
-                        <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
-                          dispatchExtrasOnly ? 'bg-white/20 text-white' : 'bg-amber-200 text-amber-950'
-                        }`}>
-                          {shiftList.filter(r => r.hasAttachedExtras).length}
-                        </span>
-                      </button>
-
-                      {(dispatchSearchQuery || dispatchZoneFilter !== 'All' || dispatchStatusFilter !== 'All' || dispatchRiderFilter !== 'All' || dispatchExtrasOnly) && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setDispatchSearchQuery('');
-                            setDispatchZoneFilter('All');
-                            setDispatchStatusFilter('All');
-                            setDispatchRiderFilter('All');
-                            setDispatchExtrasOnly(false);
-                          }}
-                          className="text-xs font-bold text-[#B91C1C] hover:text-[#991B1B] px-3 py-2 bg-red-50 rounded-xl cursor-pointer transition"
-                        >
-                          Clear
-                        </button>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Filter Active Notification Banner */}
-                  {dispatchRiderFilter !== 'All' && (
-                    <div className="bg-red-50/80 border border-red-200 rounded-xl px-3.5 py-2 flex items-center justify-between text-xs text-orange-950 font-bold">
-                      <div className="flex items-center gap-2">
-                        <Bike size={15} className="text-[#B91C1C] shrink-0" />
-                        <span>
-                          {dispatchRiderFilter === 'Unassigned' ? (
-                            <>Showing only <strong>Unassigned Tiffins</strong> ({filteredList.length} boxes)</>
-                          ) : (
-                            <>Showing only tiffins assigned to: <strong className="underline text-orange-900">{dispatchRiderFilter}</strong> ({filteredList.length} boxes match)</>
-                          )}
-                        </span>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => setDispatchRiderFilter('All')}
-                        className="text-[11px] text-[#7f1d1d] hover:text-orange-950 bg-white border border-red-200 hover:border-red-300 px-2.5 py-1 rounded-lg cursor-pointer transition shadow-2xs"
-                      >
-                        Show All Riders ✕
-                      </button>
-                    </div>
-                  )}
-                </div>
-
-                {/* ── BULK ACTIONS BAR (When selected) ── */}
-                {selectedDispatchIds.length > 0 && (
-                  <div className="p-3 bg-red-50 border border-red-200 rounded-2xl flex flex-wrap items-center justify-between gap-3 shadow-xs">
-                    <div className="flex items-center gap-2">
-                      <span className="w-6 h-6 rounded-lg bg-[#B91C1C] text-white font-black text-xs flex items-center justify-center">
-                        {selectedDispatchIds.length}
-                      </span>
-                      <span className="text-xs font-bold text-orange-950">
-                        {selectedDispatchIds.length} tiffin box{selectedDispatchIds.length > 1 ? 'es' : ''} selected
-                      </span>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => handleBulkDispatchStatus('packed')}
-                        className="px-3 py-1.5 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-bold transition cursor-pointer"
-                      >
-                        Mark as Packed
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleBulkDispatchStatus('dispatched')}
-                        className="px-3 py-1.5 bg-[#B91C1C] hover:bg-[#991B1B] text-white rounded-xl text-xs font-bold transition cursor-pointer"
-                      >
-                        Mark as Dispatched
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleBulkDispatchStatus('delivered')}
-                        className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition cursor-pointer"
-                      >
-                        Mark as Delivered
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setSelectedDispatchIds([])}
-                        className="px-3 py-1.5 bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 rounded-xl text-xs font-bold transition cursor-pointer"
-                      >
-                        Deselect
-                      </button>
-                    </div>
-                  </div>
-                )}
-
-                {/* ── STREAMLINED EASY TIFFIN TABLE ── */}
-                <div className="bg-white border border-slate-200/90 rounded-3xl shadow-xs overflow-hidden">
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs">
-                      <thead className="bg-slate-50 text-slate-600 font-bold uppercase tracking-wider border-b border-slate-200">
-                        <tr>
-                          <th className="py-3 px-4 w-10 text-center">
-                            <input
-                              type="checkbox"
-                              checked={isAllSelected}
-                              onChange={handleToggleSelectAll}
-                              className="rounded border-slate-300 text-[#B91C1C] focus:ring-[#B91C1C] cursor-pointer"
-                              title="Select All"
-                            />
-                          </th>
-                          <th className="py-3 px-4">Delivery &amp; Box ID</th>
-                          <th className="py-3 px-4">Student &amp; Hostel Address</th>
-                          <th className="py-3 px-4">Meal, Plan &amp; Extras</th>
-                          <th className="py-3 px-4">Zone</th>
-                          <th className="py-3 px-4 font-black text-orange-950">👑 Assigned Rider</th>
-                          <th className="py-3 px-4">Status &amp; Actions</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-slate-100">
-                        {filteredList.length === 0 ? (
-                          <tr>
-                            <td colSpan={7} className="py-12 px-4 text-center">
-                              <div className="max-w-md mx-auto space-y-3">
-                                <div className="w-12 h-12 rounded-2xl bg-red-100 text-[#B91C1C] flex items-center justify-center mx-auto">
-                                  <Truck size={24} />
-                                </div>
-                                <h4 className="text-base font-black text-slate-900">No Tiffins Found</h4>
-                                <p className="text-xs text-slate-500">
-                                  No tiffin boxes match your current shift, zone or search filters.
-                                </p>
-                                <div className="flex items-center justify-center gap-2 pt-2">
-                                  <button
-                                    type="button"
-                                    onClick={() => {
-                                      setDispatchFilter('All');
-                                      setDispatchZoneFilter('All');
-                                      setDispatchStatusFilter('All');
-                                      setDispatchRiderFilter('All');
-                                      setDispatchExtrasOnly(false);
-                                      setDispatchSearchQuery('');
-                                    }}
-                                    className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs transition cursor-pointer"
-                                  >
-                                    Reset Filters
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={handleSyncDispatchRoster}
-                                    className="px-4 py-2 bg-[#B91C1C] hover:bg-[#991B1B] text-white font-bold rounded-xl text-xs transition cursor-pointer"
-                                  >
-                                    Auto-Sync Plans
-                                  </button>
-                                </div>
-                              </div>
-                            </td>
-                          </tr>
-                        ) : (
-                          filteredList.map((item, idx) => {
-                            const isSelected = selectedDispatchIds.includes(item.id);
+                      {/* ZONE-WISE ASSIGN VIEW */}
+                      {dispatchAssignMode === 'zone' && (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                          {(deliveryZones.length > 0 ? deliveryZones : [
+                            { id: 'ZONE-01', code: 'NC-01', name: 'North Campus Hostels', areas: ['Tagore Hostel', 'Raman', 'Jubilee'] },
+                            { id: 'ZONE-02', code: 'SC-02', name: 'South Campus Hostels', areas: ['Geeta Bhavan', 'Sarojini', 'ISH'] },
+                            { id: 'ZONE-03', code: 'MN-03', name: 'Mukherjee Nagar PG Hub', areas: ['Batra Cinema', 'Nehru Vihar'] },
+                            { id: 'ZONE-04', code: 'VJ-04', name: 'Vijay Nagar & Hudson', areas: ['Double Storey', 'Kingsway'] }
+                          ]).map(zone => {
+                            const zCode = (zone.code || '').toUpperCase();
+                            const zoneTiffins = normalizedList.filter(item => {
+                              const itemZone = (item.zoneCode || item.zone || '').toUpperCase();
+                              return itemZone === zCode || itemZone.includes(zCode) || zCode.includes(itemZone);
+                            });
+                            const totalZone = zoneTiffins.length;
+                            const zoneExtraOrders = extraOrdersList.filter(o => {
+                              const isMealExtra = o.deliverWithMeal || o.deliveryMode === 'with_tiffin' || (o.isExtraOrder && o.mealSlot && o.mealSlot !== 'Instant');
+                              if (!isMealExtra || o.status === 'delivered' || o.status === 'cancelled') return false;
+                              const oAddr = (o.deliveryAddress || '').toUpperCase();
+                              return oAddr.includes(zCode) || zCode.includes(oAddr);
+                            });
+                            const decidedRider = zoneTiffins.find(t => t.rider && t.rider !== 'Unassigned')?.rider || zone.assignedRider || '';
+                            const selectedRider = zoneRiderSelection[zone.code] || '';
+                            const selectedSlot = zoneSlotSelection[zone.code] || 'All';
+                            const isAssigningThis = isAssigningZone === zone.code;
 
                             return (
-                              <tr
-                                key={item.id}
-                                className={`transition-colors ${
-                                  isSelected
-                                    ? 'bg-red-50/60'
-                                    : item.isSkipped || item.isPaused
-                                    ? 'bg-rose-50/25 hover:bg-rose-50/40'
-                                    : 'hover:bg-slate-50/60'
-                                }`}
+                              <div
+                                key={zone.id || zone.code}
+                                className="bg-slate-50/70 border border-slate-200 rounded-2xl p-3.5 space-y-2.5 flex flex-col justify-between"
                               >
-                                {/* Checkbox */}
-                                <td className="py-3 px-4 text-center">
-                                  <input
-                                    type="checkbox"
-                                    checked={isSelected}
-                                    onChange={() =>
-                                      setSelectedDispatchIds(prev =>
-                                        prev.includes(item.id) ? prev.filter(i => i !== item.id) : [...prev, item.id]
-                                      )
-                                    }
-                                    className="rounded border-slate-300 text-[#B91C1C] focus:ring-[#B91C1C] cursor-pointer"
-                                  />
-                                </td>
-
-                                {/* Sequential Delivery # & Box ID */}
-                                <td className="py-3 px-4">
-                                  <div className="space-y-1">
-                                    <span className="font-mono font-bold text-[11px] text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200">
-                                      #{idx + 1}
+                                <div className="space-y-1">
+                                  <div className="flex items-center justify-between">
+                                    <span className="font-mono text-xs font-black px-2 py-0.5 rounded-lg bg-red-100 text-orange-900 border border-red-200">
+                                      📍 {zone.code}
                                     </span>
                                     <div className="flex items-center gap-1">
-                                      <span className="font-mono font-black text-[#B91C1C] bg-red-50 px-1.5 py-0.5 rounded text-[10px] border border-red-200">
-                                        #{item.id}
+                                      <span className="text-[11px] font-black text-slate-600">
+                                        {totalZone} Tiffins
                                       </span>
-                                      <button
-                                        type="button"
-                                        onClick={() => {
-                                          navigator.clipboard.writeText(item.id);
-                                          showToast(`Box ID #${item.id} copied!`);
-                                        }}
-                                        className="text-slate-300 hover:text-slate-600 p-0.5 transition cursor-pointer"
-                                        title="Copy Box ID"
-                                      >
-                                        <Copy size={11} />
-                                      </button>
-                                    </div>
-                                    {item.otp && (
-                                      <span className="text-[9px] font-mono font-bold text-emerald-700 block">
-                                        OTP: {item.otp}
-                                      </span>
-                                    )}
-                                  </div>
-                                </td>
-
-                                {/* Student & Hostel Address */}
-                                <td className="py-3 px-4">
-                                  <div className="space-y-1">
-                                    <button
-                                      type="button"
-                                      onClick={() => {
-                                        const match = subscribers.find(
-                                          s => (s.userId?.name || '').toLowerCase().trim() === item.student.toLowerCase().trim()
-                                        );
-                                        if (match) handleOpenSubscriberDetail(match);
-                                        else showToast(`Student "${item.student}" membership profile`, 'success');
-                                      }}
-                                      className="text-left font-black text-slate-900 hover:text-[#B91C1C] flex items-center gap-1 cursor-pointer group text-xs"
-                                    >
-                                      <span>{item.student}</span>
-                                      <ArrowUpRight size={11} className="text-slate-300 group-hover:text-[#B91C1C] transition-colors" />
-                                    </button>
-
-                                    <div className="text-[11px] text-slate-600 flex items-center gap-1">
-                                      <MapPin size={11} className="text-[#B91C1C] shrink-0" />
-                                      <span className="truncate max-w-[180px]" title={`${item.hostel}${item.room ? `, Rm ${item.room}` : ''}`}>
-                                        {item.hostel}{item.room ? `, Rm ${item.room}` : ''}
-                                      </span>
-                                    </div>
-
-                                    {item.phone && (
-                                      <a href={`tel:${item.phone}`} className="text-[10px] text-slate-400 hover:text-[#B91C1C] font-mono flex items-center gap-1">
-                                        <Phone size={10} /> {item.phone}
-                                      </a>
-                                    )}
-                                  </div>
-                                </td>
-
-                                {/* Shift, Plan & Extras */}
-                                <td className="py-3 px-4">
-                                  <div className="space-y-1">
-                                    <div className="flex items-center gap-1.5 flex-wrap">
-                                      <span
-                                        className={`font-black px-2 py-0.5 rounded text-[10px] ${
-                                          item.slot.toLowerCase().includes('breakfast')
-                                            ? 'bg-rose-100 text-rose-900 border border-rose-200'
-                                            : item.slot.toLowerCase().includes('lunch')
-                                            ? 'bg-amber-100 text-amber-900 border border-amber-200'
-                                            : 'bg-indigo-100 text-indigo-900 border border-indigo-200'
-                                        }`}
-                                      >
-                                        {item.slot}
-                                      </span>
-                                      <span className="text-[11px] font-bold text-slate-800">
-                                        {item.plan}
-                                      </span>
-                                    </div>
-
-                                    {/* Add-on Extras pill & toggle */}
-                                    {item.hasAttachedExtras || (item.extras && item.extras.length > 0 && !item.extras.includes('Standard')) ? (
-                                      <div className="flex items-center gap-1.5 pt-0.5 flex-wrap">
-                                        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold text-[10px] border border-amber-300">
-                                          <Sparkles size={10} className="text-amber-600 shrink-0" />
-                                          <span className="truncate max-w-[120px]" title={item.extras}>{item.extras}</span>
+                                      {zoneExtraOrders.length > 0 && (
+                                        <span className="text-[9px] font-black px-1.5 py-0.2 rounded-md bg-purple-100 text-purple-900 border border-purple-200">
+                                          +{zoneExtraOrders.length} Extras
                                         </span>
-                                        <button
-                                          type="button"
-                                          onClick={() => handleToggleExtrasPacked(item)}
-                                          className={`px-1.5 py-0.5 rounded text-[9px] font-black cursor-pointer transition border ${
-                                            item.extrasPacked
-                                              ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
-                                              : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
-                                          }`}
-                                        >
-                                          {item.extrasPacked ? '✓ Packed' : '☐ Pack'}
-                                        </button>
-                                      </div>
-                                    ) : (
-                                      <span className="text-[10px] text-slate-400">Regular Tiffin</span>
-                                    )}
+                                      )}
+                                    </div>
                                   </div>
-                                </td>
+                                  <h4 className="font-bold text-xs text-slate-900 truncate" title={zone.name}>
+                                    {zone.name}
+                                  </h4>
+                                  <div className="text-[10px] text-slate-500 flex items-center justify-between">
+                                    <span>Rider:</span>
+                                    <strong className={decidedRider ? 'text-emerald-700' : 'text-amber-700'}>
+                                      {decidedRider ? decidedRider.split('(')[0] : 'Unassigned'}
+                                    </strong>
+                                  </div>
+                                </div>
 
-                                {/* Zone Code */}
-                                <td className="py-3 px-4">
-                                  <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-red-50 text-[#991B1B] border border-red-200">
-                                    {item.zoneCode}
-                                  </span>
-                                </td>
-
-                                {/* 👑 Decided Rider (Admin Assigned Dynamic Dropdown) */}
-                                <td className="py-3 px-4">
-                                  <div className="space-y-1">
+                                <div className="space-y-1.5 pt-1 border-t border-slate-200">
+                                  <div className="flex gap-1">
                                     <select
-                                      value={item.rider ? item.rider.split('(')[0].trim() : 'Unassigned'}
-                                      onChange={e => handleAssignDispatchRider(item.id, e.target.value)}
-                                      className={`px-2.5 py-1.5 border rounded-xl text-xs font-black outline-none focus:ring-2 focus:ring-[#B91C1C] cursor-pointer transition max-w-[170px] truncate ${
-                                        item.rider === 'Unassigned' || !item.rider
-                                          ? 'bg-amber-50 border-amber-300 text-amber-900 animate-pulse'
-                                          : 'bg-emerald-50 border-emerald-300 text-emerald-950 font-bold'
-                                      }`}
-                                      title="Select which rider delivers this tiffin and attached extra orders"
+                                      value={selectedSlot}
+                                      onChange={e => setZoneSlotSelection(prev => ({ ...prev, [zone.code]: e.target.value }))}
+                                      className="w-1/3 bg-white border border-slate-200 rounded-lg px-1.5 py-1 text-[10px] font-bold text-slate-700 outline-none"
                                     >
-                                      <option value="Unassigned">⚠️ Choose Rider</option>
+                                      <option value="All">All Slots</option>
+                                      <option value="Breakfast">Breakfast</option>
+                                      <option value="Lunch">Lunch</option>
+                                      <option value="Dinner">Dinner</option>
+                                    </select>
+                                    <select
+                                      value={selectedRider}
+                                      onChange={e => setZoneRiderSelection(prev => ({ ...prev, [zone.code]: e.target.value }))}
+                                      className="flex-1 bg-white border border-red-300 rounded-lg px-2 py-1 text-xs font-bold text-slate-800 outline-none"
+                                    >
+                                      <option value="">-- Choose Rider --</option>
                                       {riders.map(r => (
-                                        <option key={r.id} value={r.name}>
+                                        <option key={r.id || r._id} value={r.name}>
                                           {r.name}
                                         </option>
                                       ))}
                                     </select>
-                                    <div className="text-[9px] text-slate-400">
-                                      {item.rider && item.rider !== 'Unassigned' ? (
-                                        item.hasAttachedExtras ? (
-                                          <span className="text-emerald-700 font-bold">✓ Tiffin + Extra Order Assigned</span>
-                                        ) : (
-                                          'Assigned'
-                                        )
-                                      ) : (
-                                        'Awaiting Assignment'
-                                      )}
+                                  </div>
+
+                                  <button
+                                    type="button"
+                                    disabled={!selectedRider || isAssigningThis}
+                                    onClick={() => handleAssignZoneRider(zone.code, selectedRider, selectedSlot)}
+                                    className="w-full py-1.5 bg-[#B91C1C] hover:bg-[#991B1B] disabled:opacity-50 text-white font-black text-xs rounded-lg transition flex items-center justify-center gap-1 cursor-pointer"
+                                  >
+                                    {isAssigningThis ? <RefreshCw size={11} className="animate-spin" /> : <Check size={12} />}
+                                    <span>Assign {zone.code}</span>
+                                  </button>
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* ── 🛵 RIDER ALLOCATION & LIVE STATUS DASHBOARD ── */}
+                    <div className="bg-white border-2 border-slate-200 rounded-3xl p-5 shadow-xs space-y-4">
+                      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-slate-100 pb-3">
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#991B1B] to-red-600 text-white flex items-center justify-center shadow-xs">
+                            <Bike size={20} />
+                          </div>
+                          <div>
+                            <div className="flex items-center gap-2">
+                              <h3 className="text-base font-black text-slate-900 tracking-tight">
+                                🛵 Rider Tiffin Allocation &amp; Live Tracking
+                              </h3>
+                              <span className="text-[11px] font-black px-2 py-0.5 rounded-full bg-red-100 text-[#7f1d1d] border border-red-200">
+                                {riderStats.length} Riders Active
+                              </span>
+                            </div>
+                            <p className="text-xs text-slate-500 mt-0.5">
+                              Kis rider ko kitne tiffin mile hain, unki location (kahan hain) aur sabhi live delivery status:
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-2 self-end sm:self-auto flex-wrap">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setQuickRateInput(deliveryRates.defaultPerDeliveryRate || 35);
+                              setRateModalOpen(true);
+                            }}
+                            className="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 transition flex items-center gap-1.5 cursor-pointer shadow-2xs"
+                            title="Delivery rate configure karein (Rider payout per box)"
+                          >
+                            <DollarSign size={13} className="text-amber-700" />
+                            <span>Rate: <strong>₹{deliveryRates.defaultPerDeliveryRate || 35}</strong>/box</span>
+                            <span className="text-[10px] font-black bg-amber-200/80 text-amber-950 px-1.5 py-0.2 rounded-md">⚡ Set Rate</span>
+                          </button>
+
+                          {dispatchRiderFilter !== 'All' && (
+                            <button
+                              type="button"
+                              onClick={() => setDispatchRiderFilter('All')}
+                              className="px-3 py-1.5 rounded-xl text-xs font-bold bg-red-50 text-[#991B1B] hover:bg-red-100 border border-red-200 transition flex items-center gap-1 cursor-pointer"
+                            >
+                              <X size={12} />
+                              <span>Clear Rider Filter</span>
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => setIsRiderSummaryOpen(prev => !prev)}
+                            className="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition flex items-center gap-1.5 cursor-pointer"
+                            title={isRiderSummaryOpen ? "Collapse dashboard" : "Expand dashboard"}
+                          >
+                            <span>{isRiderSummaryOpen ? 'Hide' : 'Show All'}</span>
+                            {isRiderSummaryOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                          </button>
+                        </div>
+                      </div>
+
+                      {isRiderSummaryOpen && (
+                        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 pt-1">
+                          {riderStats.map(r => {
+                            const isFilterActive = dispatchRiderFilter.toLowerCase() === r.name.toLowerCase();
+
+                            return (
+                              <div
+                                key={r.id}
+                                onClick={() => setDispatchRiderFilter(isFilterActive ? 'All' : r.name)}
+                                className={`border-2 rounded-2xl p-4 transition-all duration-200 cursor-pointer flex flex-col justify-between gap-3 shadow-xs hover:shadow-md ${isFilterActive
+                                    ? 'bg-red-50/70 border-[#B91C1C] ring-2 ring-red-400/30'
+                                    : 'bg-white border-slate-200/90 hover:border-red-300'
+                                  }`}
+                              >
+                                {/* Rider Header: Name, Vehicle, Phone & Duty */}
+                                <div className="flex items-start justify-between gap-2">
+                                  <div className="flex items-center gap-2.5">
+                                    <div className="w-10 h-10 rounded-xl bg-slate-900 text-white font-black text-sm flex items-center justify-center shrink-0 shadow-xs">
+                                      {r.name.charAt(0)}
                                     </div>
-                                    {item.rider && item.rider !== 'Unassigned' && (
-                                      <button
-                                        type="button"
-                                        onClick={() => setInspectRiderBoxes({ name: item.rider })}
-                                        className="text-[10px] text-[#B91C1C] hover:text-[#7f1d1d] font-bold hover:underline flex items-center gap-1 cursor-pointer pt-0.5"
-                                        title={`View all boxes assigned to ${item.rider}`}
-                                      >
-                                        <ClipboardList size={11} />
-                                        <span>Rider Ke Sabhi Boxes Dekhein</span>
-                                      </button>
+                                    <div>
+                                      <div className="flex items-center gap-1.5">
+                                        <h4 className="font-black text-sm text-slate-900 group-hover:text-[#B91C1C] transition">
+                                          {r.name}
+                                        </h4>
+                                        <span className="text-[10px] text-amber-600 font-bold flex items-center">
+                                          ★ {r.rating}
+                                        </span>
+                                      </div>
+                                      <div className="flex flex-wrap items-center gap-x-2 text-[11px] text-slate-500">
+                                        <span>{r.vehicle}</span>
+                                        {r.phone && (
+                                          <a
+                                            href={`tel:${r.phone}`}
+                                            onClick={e => e.stopPropagation()}
+                                            className="text-[#B91C1C] font-bold hover:underline flex items-center gap-0.5"
+                                          >
+                                            <Phone size={10} />
+                                            <span>{r.phone}</span>
+                                          </a>
+                                        )}
+                                      </div>
+                                    </div>
+                                  </div>
+
+                                  {/* Duty Status Badge */}
+                                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider flex items-center gap-1 shrink-0 ${r.dutyStatus === 'available'
+                                      ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                                      : r.dutyStatus === 'on-route'
+                                        ? 'bg-blue-100 text-blue-800 border border-blue-200'
+                                        : r.dutyStatus === 'busy'
+                                          ? 'bg-amber-100 text-amber-800 border border-amber-200'
+                                          : 'bg-slate-100 text-slate-700 border border-slate-200'
+                                    }`}>
+                                    <span className={`w-1.5 h-1.5 rounded-full ${r.dutyStatus === 'available'
+                                        ? 'bg-emerald-500 animate-pulse'
+                                        : r.dutyStatus === 'on-route'
+                                          ? 'bg-blue-500 animate-pulse'
+                                          : r.dutyStatus === 'busy'
+                                            ? 'bg-amber-500'
+                                            : 'bg-slate-400'
+                                      }`} />
+                                    {r.dutyStatus === 'available' ? 'Online' : r.dutyStatus === 'on-route' ? 'On Route' : r.dutyStatus === 'busy' ? 'Busy' : 'Offline'}
+                                  </span>
+                                </div>
+
+                                {/* Kitna Tiffin Mila Hai (Assigned Count) */}
+                                <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 space-y-1.5">
+                                  <div className="flex items-center justify-between">
+                                    <span className="text-[11px] font-bold text-slate-600 flex items-center gap-1">
+                                      <Package size={13} className="text-[#B91C1C]" />
+                                      <span>Total Tiffins Mila:</span>
+                                    </span>
+                                    <span className="text-sm font-black text-slate-900 bg-white border border-slate-200 px-2.5 py-0.5 rounded-lg shadow-2xs">
+                                      {r.total} Tiffins
+                                    </span>
+                                  </div>
+
+                                  <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                                    <span className="px-2 py-0.5 rounded-md text-[10px] font-black bg-rose-100 text-rose-900 border border-rose-200 flex items-center gap-1">
+                                      🌅 Breakfast: <strong>{r.breakfastCount}</strong>
+                                    </span>
+                                    <span className="px-2 py-0.5 rounded-md text-[10px] font-black bg-amber-100 text-amber-900 border border-amber-200 flex items-center gap-1">
+                                      ☀️ Lunch: <strong>{r.lunchCount}</strong>
+                                    </span>
+                                    <span className="px-2 py-0.5 rounded-md text-[10px] font-black bg-indigo-100 text-indigo-900 border border-indigo-200 flex items-center gap-1">
+                                      🌙 Dinner: <strong>{r.dinnerCount}</strong>
+                                    </span>
+                                    {r.extraCount > 0 && (
+                                      <span className="px-2 py-0.5 rounded-md text-[10px] font-black bg-purple-100 text-purple-900 border border-purple-200 flex items-center gap-1">
+                                        🥟 +{r.extraCount} Extras
+                                      </span>
                                     )}
                                   </div>
-                                </td>
+                                </div>
 
-                                {/* Status & Quick Stepper Action */}
-                                <td className="py-3 px-4">
-                                  <div className="space-y-1.5">
-                                    <div>
-                                      <span
-                                        className={`px-2.5 py-0.5 rounded-full font-black uppercase text-[10px] inline-flex items-center gap-1 ${
-                                          item.status === 'delivered'
-                                            ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
-                                            : item.status === 'dispatched' || item.status === 'on-route'
-                                            ? 'bg-blue-100 text-blue-800 border border-blue-200'
-                                            : item.status === 'packed'
-                                            ? 'bg-purple-100 text-purple-800 border border-purple-200'
-                                            : item.isSkipped || item.status === 'skipped'
-                                            ? 'bg-slate-200 text-slate-700 border border-slate-300'
-                                            : item.isPaused || item.status === 'paused'
-                                            ? 'bg-rose-100 text-rose-800 border border-rose-200'
-                                            : 'bg-amber-100 text-amber-800 border border-amber-200'
-                                        }`}
-                                      >
-                                        {item.status === 'delivered' && '✓'}
-                                        {item.status === 'dispatched' && '🛵'}
-                                        {item.status === 'packed' && '📦'}
-                                        {item.status}
-                                      </span>
+                                {/* Kaha Pe Hai (Location / Route / Hostels) */}
+                                <div className="text-[11px] space-y-1 bg-slate-50/50 rounded-xl p-2 border border-slate-100">
+                                  <div className="flex items-center gap-1.5 text-slate-700">
+                                    <MapPin size={12} className="text-rose-500 shrink-0" />
+                                    <span className="font-bold text-slate-900">Area / Route:</span>
+                                    <span className="text-slate-600 truncate">{r.route}</span>
+                                  </div>
+
+                                  <div className="flex items-start gap-1.5 text-slate-600">
+                                    <span className="font-bold text-slate-800 shrink-0">📍 Kaha Pe Hai:</span>
+                                    <span className="text-slate-600 line-clamp-1" title={r.hostels.join(', ')}>
+                                      {r.hostels.length > 0 ? (
+                                        r.hostels.slice(0, 3).join(', ') + (r.hostels.length > 3 ? ` +${r.hostels.length - 3} more` : '')
+                                      ) : (
+                                        <span className="text-slate-400 italic">No delivery stops yet</span>
+                                      )}
+                                    </span>
+                                  </div>
+
+                                  {r.zones.length > 0 && (
+                                    <div className="flex items-center gap-1 pt-0.5">
+                                      <span className="text-[10px] font-bold text-slate-500">Zones:</span>
+                                      {r.zones.map((z: string) => (
+                                        <span key={z} className="px-1.5 py-0.2 rounded bg-slate-200/80 text-slate-700 font-black text-[9px]">
+                                          {z}
+                                        </span>
+                                      ))}
                                     </div>
+                                  )}
+                                </div>
 
-                                    {/* Action Buttons Group */}
-                                    <div className="flex items-center gap-1">
+                                {/* All Statuses (Sabhi Status: Preparing / Packed / Out for Delivery / Delivered) */}
+                                <div className="space-y-1.5 pt-1 border-t border-slate-100">
+                                  <div className="flex items-center justify-between text-[10px] font-bold text-slate-600">
+                                    <span>All Status ({r.progressPercent}% Completed):</span>
+                                    <span className="text-emerald-700 font-black">{r.deliveredCount}/{r.total} Delivered</span>
+                                  </div>
+
+                                  {/* Multi-segment visual status bar */}
+                                  {r.total > 0 ? (
+                                    <div className="w-full bg-slate-200 rounded-full h-2 overflow-hidden flex shadow-inner">
+                                      <div style={{ width: `${(r.deliveredCount / r.total) * 100}%` }} className="bg-emerald-500 h-full transition-all" title={`Delivered: ${r.deliveredCount}`} />
+                                      <div style={{ width: `${(r.onRouteCount / r.total) * 100}%` }} className="bg-blue-500 h-full transition-all" title={`On Route: ${r.onRouteCount}`} />
+                                      <div style={{ width: `${(r.packedCount / r.total) * 100}%` }} className="bg-purple-500 h-full transition-all" title={`Packed: ${r.packedCount}`} />
+                                      <div style={{ width: `${(r.prepCount / r.total) * 100}%` }} className="bg-amber-400 h-full transition-all" title={`Preparing: ${r.prepCount}`} />
+                                    </div>
+                                  ) : (
+                                    <div className="w-full bg-slate-100 rounded-full h-2" />
+                                  )}
+
+                                  {/* 4 Clean Status Count Badges */}
+                                  <div className="grid grid-cols-4 gap-1 text-center pt-0.5">
+                                    <div className="bg-amber-50 border border-amber-200/60 rounded-md py-1 px-0.5">
+                                      <div className="text-[9px] font-bold text-amber-700">Prep</div>
+                                      <div className="text-xs font-black text-amber-950">{r.prepCount}</div>
+                                    </div>
+                                    <div className="bg-purple-50 border border-purple-200/60 rounded-md py-1 px-0.5">
+                                      <div className="text-[9px] font-bold text-purple-700">Packed</div>
+                                      <div className="text-xs font-black text-purple-950">{r.packedCount}</div>
+                                    </div>
+                                    <div className="bg-blue-50 border border-blue-200/60 rounded-md py-1 px-0.5">
+                                      <div className="text-[9px] font-bold text-blue-700">On Way</div>
+                                      <div className="text-xs font-black text-blue-950">{r.onRouteCount}</div>
+                                    </div>
+                                    <div className="bg-emerald-50 border border-emerald-200/60 rounded-md py-1 px-0.5">
+                                      <div className="text-[9px] font-bold text-emerald-700">Done</div>
+                                      <div className="text-xs font-black text-emerald-950">{r.deliveredCount}</div>
+                                    </div>
+                                  </div>
+                                </div>
+
+                                {/* Actions: Full Details Modal & Table Filter */}
+                                <div className="space-y-1.5 pt-1">
+                                  <button
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      setInspectRiderBoxes(r);
+                                    }}
+                                    className="w-full py-2 bg-gradient-to-r from-[#991B1B] via-[#B91C1C] to-red-600 hover:from-red-800 hover:to-[#B91C1C] text-white font-black text-xs rounded-xl transition flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
+                                    title={`Open complete box-by-box assignment list for ${r.name}`}
+                                  >
+                                    <ClipboardList size={14} />
+                                    <span>📋 Pura Details Dekhein ({r.total} Boxes)</span>
+                                  </button>
+
+                                  <button
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      setDispatchRiderFilter(isFilterActive ? 'All' : r.name);
+                                    }}
+                                    className={`w-full py-1.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${isFilterActive
+                                        ? 'bg-slate-900 text-white shadow-xs'
+                                        : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                                      }`}
+                                  >
+                                    {isFilterActive ? (
+                                      <>
+                                        <Check size={12} />
+                                        <span>✕ Clear Table Filter</span>
+                                      </>
+                                    ) : (
+                                      <>
+                                        <Filter size={12} />
+                                        <span>🔍 Table Me Filter Karein</span>
+                                      </>
+                                    )}
+                                  </button>
+                                </div>
+                              </div>
+                            );
+                          })}
+
+                          {/* Unassigned Tiffins Card */}
+                          {unassignedCount > 0 ? (
+                            <div
+                              onClick={() => setDispatchRiderFilter(dispatchRiderFilter === 'Unassigned' ? 'All' : 'Unassigned')}
+                              className={`border-2 rounded-2xl p-4 transition-all duration-200 cursor-pointer flex flex-col justify-between gap-3 shadow-xs hover:shadow-md ${dispatchRiderFilter === 'Unassigned'
+                                  ? 'bg-amber-100/70 border-amber-600 ring-2 ring-amber-400/30'
+                                  : 'bg-amber-50/50 border-amber-300 hover:border-amber-400'
+                                }`}
+                            >
+                              <div className="flex items-start justify-between gap-2">
+                                <div className="flex items-center gap-2.5">
+                                  <div className="w-10 h-10 rounded-xl bg-amber-500 text-white font-black text-lg flex items-center justify-center shrink-0 shadow-xs">
+                                    ⚠️
+                                  </div>
+                                  <div>
+                                    <h4 className="font-black text-sm text-amber-950">
+                                      Unassigned Tiffins
+                                    </h4>
+                                    <p className="text-[11px] text-amber-700 font-medium">
+                                      In tiffins ko abhi rider assign nahi hua
+                                    </p>
+                                  </div>
+                                </div>
+                                <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-200 text-amber-900 border border-amber-300">
+                                  Action Needed
+                                </span>
+                              </div>
+
+                              <div className="bg-white/80 border border-amber-200 rounded-xl p-2.5 space-y-1.5">
+                                <div className="flex items-center justify-between">
+                                  <span className="text-[11px] font-bold text-amber-900">Total Unassigned:</span>
+                                  <span className="text-sm font-black text-amber-950 bg-amber-100 px-2.5 py-0.5 rounded-lg">
+                                    {unassignedCount} Boxes
+                                  </span>
+                                </div>
+                                <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                                  <span className="px-2 py-0.5 rounded-md text-[10px] font-black bg-rose-100 text-rose-900">
+                                    🌅 Breakfast: {unassignedBreakfast}
+                                  </span>
+                                  <span className="px-2 py-0.5 rounded-md text-[10px] font-black bg-amber-100 text-amber-900">
+                                    ☀️ Lunch: {unassignedLunch}
+                                  </span>
+                                  <span className="px-2 py-0.5 rounded-md text-[10px] font-black bg-indigo-100 text-indigo-900">
+                                    🌙 Dinner: {unassignedDinner}
+                                  </span>
+                                </div>
+                              </div>
+
+                              <div className="grid grid-cols-2 gap-1.5 text-center text-xs">
+                                <div className="bg-white/80 border border-amber-200 rounded-lg py-1 px-2">
+                                  <span className="text-[10px] font-bold text-amber-800">🍳 Prep: </span>
+                                  <strong className="text-amber-950">{unassignedPrep}</strong>
+                                </div>
+                                <div className="bg-white/80 border border-amber-200 rounded-lg py-1 px-2">
+                                  <span className="text-[10px] font-bold text-amber-800">📦 Packed: </span>
+                                  <strong className="text-amber-950">{unassignedPacked}</strong>
+                                </div>
+                              </div>
+
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setDispatchRiderFilter(dispatchRiderFilter === 'Unassigned' ? 'All' : 'Unassigned');
+                                }}
+                                className={`w-full py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${dispatchRiderFilter === 'Unassigned'
+                                    ? 'bg-amber-600 text-white shadow-xs'
+                                    : 'bg-amber-200/80 hover:bg-amber-300 text-amber-900'
+                                  }`}
+                              >
+                                <Eye size={13} />
+                                <span>{dispatchRiderFilter === 'Unassigned' ? 'Showing Unassigned' : `View ${unassignedCount} Unassigned Tiffins`}</span>
+                              </button>
+                            </div>
+                          ) : (
+                            <div className="border-2 border-emerald-200 bg-emerald-50/50 rounded-2xl p-4 flex flex-col justify-center items-center text-center gap-2">
+                              <div className="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-black">
+                                <CheckCheck size={20} />
+                              </div>
+                              <div>
+                                <h4 className="font-black text-sm text-emerald-950">100% Assigned!</h4>
+                                <p className="text-[11px] text-emerald-700">Sabhi tiffins riders ko assign ho chuke hain.</p>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* ── SEARCH & FILTER CONTROLS ── */}
+                    <div className="bg-white border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 shadow-xs space-y-3">
+                      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                        {/* Search Input */}
+                        <div className="relative flex-1">
+                          <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                          <input
+                            type="text"
+                            placeholder="Search student, room number (e.g. 204), hostel building, box ID (#TIF), rider..."
+                            value={dispatchSearchQuery}
+                            onChange={e => setDispatchSearchQuery(e.target.value)}
+                            className="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 outline-none focus:border-[#B91C1C] focus:bg-white transition font-medium"
+                          />
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-2">
+                          {/* Rider Select */}
+                          <select
+                            value={dispatchRiderFilter}
+                            onChange={e => setDispatchRiderFilter(e.target.value)}
+                            className="px-3 py-2 bg-slate-50 text-slate-800 border border-slate-200 rounded-xl text-xs font-bold outline-none focus:border-[#B91C1C] cursor-pointer"
+                          >
+                            <option value="All">All Riders ({normalizedList.length} Tiffins)</option>
+                            {unassignedCount > 0 && (
+                              <option value="Unassigned">⚠️ Unassigned ({unassignedCount})</option>
+                            )}
+                            {riderStats.map(r => (
+                              <option key={r.id} value={r.name}>
+                                🛵 {r.name} ({r.total} Tiffins)
+                              </option>
+                            ))}
+                          </select>
+
+                          {/* Zone Select */}
+                          <select
+                            value={dispatchZoneFilter}
+                            onChange={e => setDispatchZoneFilter(e.target.value)}
+                            className="px-3 py-2 bg-slate-50 text-slate-800 border border-slate-200 rounded-xl text-xs font-bold outline-none focus:border-[#B91C1C] cursor-pointer"
+                          >
+                            <option value="All">All Delivery Zones</option>
+                            {deliveryZones.map(z => (
+                              <option key={z.id} value={z.code}>
+                                {z.name} ({z.code})
+                              </option>
+                            ))}
+                          </select>
+
+                          {/* Status Select */}
+                          <select
+                            value={dispatchStatusFilter}
+                            onChange={e => setDispatchStatusFilter(e.target.value)}
+                            className="px-3 py-2 bg-slate-50 text-slate-800 border border-slate-200 rounded-xl text-xs font-bold outline-none focus:border-[#B91C1C] cursor-pointer"
+                          >
+                            <option value="All">All Statuses</option>
+                            <option value="preparing">Preparing</option>
+                            <option value="packed">Packed</option>
+                            <option value="dispatched">Dispatched</option>
+                            <option value="delivered">Delivered</option>
+                            <option value="skipped">Skipped / Paused</option>
+                          </select>
+
+                          {/* Extra Add-ons Toggle */}
+                          <button
+                            type="button"
+                            onClick={() => setDispatchExtrasOnly(prev => !prev)}
+                            className={`px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${dispatchExtrasOnly
+                                ? 'bg-gradient-to-r from-[#991B1B] to-red-600 text-white font-black shadow-xs'
+                                : 'bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100'
+                              }`}
+                          >
+                            <Sparkles size={13} />
+                            <span>Extras Only</span>
+                            <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${dispatchExtrasOnly ? 'bg-white/20 text-white' : 'bg-amber-200 text-amber-950'
+                              }`}>
+                              {shiftList.filter(r => r.hasAttachedExtras).length}
+                            </span>
+                          </button>
+
+                          {(dispatchSearchQuery || dispatchZoneFilter !== 'All' || dispatchStatusFilter !== 'All' || dispatchRiderFilter !== 'All' || dispatchExtrasOnly) && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setDispatchSearchQuery('');
+                                setDispatchZoneFilter('All');
+                                setDispatchStatusFilter('All');
+                                setDispatchRiderFilter('All');
+                                setDispatchExtrasOnly(false);
+                              }}
+                              className="text-xs font-bold text-[#B91C1C] hover:text-[#991B1B] px-3 py-2 bg-red-50 rounded-xl cursor-pointer transition"
+                            >
+                              Clear
+                            </button>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Filter Active Notification Banner */}
+                      {dispatchRiderFilter !== 'All' && (
+                        <div className="bg-red-50/80 border border-red-200 rounded-xl px-3.5 py-2 flex items-center justify-between text-xs text-orange-950 font-bold">
+                          <div className="flex items-center gap-2">
+                            <Bike size={15} className="text-[#B91C1C] shrink-0" />
+                            <span>
+                              {dispatchRiderFilter === 'Unassigned' ? (
+                                <>Showing only <strong>Unassigned Tiffins</strong> ({filteredList.length} boxes)</>
+                              ) : (
+                                <>Showing only tiffins assigned to: <strong className="underline text-orange-900">{dispatchRiderFilter}</strong> ({filteredList.length} boxes match)</>
+                              )}
+                            </span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => setDispatchRiderFilter('All')}
+                            className="text-[11px] text-[#7f1d1d] hover:text-orange-950 bg-white border border-red-200 hover:border-red-300 px-2.5 py-1 rounded-lg cursor-pointer transition shadow-2xs"
+                          >
+                            Show All Riders ✕
+                          </button>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* ── BULK ACTIONS BAR (When selected) ── */}
+                    {selectedDispatchIds.length > 0 && (
+                      <div className="p-3 bg-red-50 border border-red-200 rounded-2xl flex flex-wrap items-center justify-between gap-3 shadow-xs">
+                        <div className="flex items-center gap-2">
+                          <span className="w-6 h-6 rounded-lg bg-[#B91C1C] text-white font-black text-xs flex items-center justify-center">
+                            {selectedDispatchIds.length}
+                          </span>
+                          <span className="text-xs font-bold text-orange-950">
+                            {selectedDispatchIds.length} tiffin box{selectedDispatchIds.length > 1 ? 'es' : ''} selected
+                          </span>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => handleBulkDispatchStatus('packed')}
+                            className="px-3 py-1.5 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-bold transition cursor-pointer"
+                          >
+                            Mark as Packed
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleBulkDispatchStatus('dispatched')}
+                            className="px-3 py-1.5 bg-[#B91C1C] hover:bg-[#991B1B] text-white rounded-xl text-xs font-bold transition cursor-pointer"
+                          >
+                            Mark as Dispatched
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleBulkDispatchStatus('delivered')}
+                            className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition cursor-pointer"
+                          >
+                            Mark as Delivered
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setSelectedDispatchIds([])}
+                            className="px-3 py-1.5 bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 rounded-xl text-xs font-bold transition cursor-pointer"
+                          >
+                            Deselect
+                          </button>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* ── STREAMLINED EASY TIFFIN TABLE ── */}
+                    <div className="bg-white border border-slate-200/90 rounded-3xl shadow-xs overflow-hidden">
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-left text-xs">
+                          <thead className="bg-slate-50 text-slate-600 font-bold uppercase tracking-wider border-b border-slate-200">
+                            <tr>
+                              <th className="py-3 px-4 w-10 text-center">
+                                <input
+                                  type="checkbox"
+                                  checked={isAllSelected}
+                                  onChange={handleToggleSelectAll}
+                                  className="rounded border-slate-300 text-[#B91C1C] focus:ring-[#B91C1C] cursor-pointer"
+                                  title="Select All"
+                                />
+                              </th>
+                              <th className="py-3 px-4">Delivery &amp; Box ID</th>
+                              <th className="py-3 px-4">Student &amp; Hostel Address</th>
+                              <th className="py-3 px-4">Meal, Plan &amp; Extras</th>
+                              <th className="py-3 px-4">Zone</th>
+                              <th className="py-3 px-4 font-black text-orange-950">👑 Assigned Rider</th>
+                              <th className="py-3 px-4">Status &amp; Actions</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-slate-100">
+                            {filteredList.length === 0 ? (
+                              <tr>
+                                <td colSpan={7} className="py-12 px-4 text-center">
+                                  <div className="max-w-md mx-auto space-y-3">
+                                    <div className="w-12 h-12 rounded-2xl bg-red-100 text-[#B91C1C] flex items-center justify-center mx-auto">
+                                      <Truck size={24} />
+                                    </div>
+                                    <h4 className="text-base font-black text-slate-900">No Tiffins Found</h4>
+                                    <p className="text-xs text-slate-500">
+                                      No tiffin boxes match your current shift, zone or search filters.
+                                    </p>
+                                    <div className="flex items-center justify-center gap-2 pt-2">
                                       <button
                                         type="button"
-                                        onClick={() => updateDispatchStatus(item.id, 'packed')}
-                                        className={`px-2 py-0.5 text-[9px] font-bold rounded-lg cursor-pointer transition ${
-                                          item.status === 'packed'
-                                            ? 'bg-purple-600 text-white font-black'
-                                            : 'bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200'
-                                        }`}
-                                        title="Mark Packed"
+                                        onClick={() => {
+                                          setDispatchFilter('All');
+                                          setDispatchZoneFilter('All');
+                                          setDispatchStatusFilter('All');
+                                          setDispatchRiderFilter('All');
+                                          setDispatchExtrasOnly(false);
+                                          setDispatchSearchQuery('');
+                                        }}
+                                        className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs transition cursor-pointer"
                                       >
-                                        Pack
+                                        Reset Filters
                                       </button>
                                       <button
                                         type="button"
-                                        onClick={() => updateDispatchStatus(item.id, 'dispatched')}
-                                        className={`px-2 py-0.5 text-[9px] font-bold rounded-lg cursor-pointer transition ${
-                                          item.status === 'dispatched' || item.status === 'on-route'
-                                            ? 'bg-blue-600 text-white font-black'
-                                            : 'bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200'
-                                        }`}
-                                        title="Mark Dispatched"
+                                        onClick={handleSyncDispatchRoster}
+                                        className="px-4 py-2 bg-[#B91C1C] hover:bg-[#991B1B] text-white font-bold rounded-xl text-xs transition cursor-pointer"
                                       >
-                                        Dispatch
-                                      </button>
-                                      <button
-                                        type="button"
-                                        onClick={() => updateDispatchStatus(item.id, 'delivered')}
-                                        className={`px-2 py-0.5 text-[9px] font-bold rounded-lg cursor-pointer transition ${
-                                          item.status === 'delivered'
-                                            ? 'bg-emerald-600 text-white font-black'
-                                            : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200'
-                                        }`}
-                                        title="Mark Delivered"
-                                      >
-                                        Done
-                                      </button>
-                                      <button
-                                        type="button"
-                                        onClick={() => handleDeleteDispatchItem(item.id)}
-                                        className="p-1 text-slate-300 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition cursor-pointer"
-                                        title="Remove from roster"
-                                      >
-                                        <Trash2 size={12} />
+                                        Auto-Sync Plans
                                       </button>
                                     </div>
                                   </div>
                                 </td>
                               </tr>
-                            );
-                          })
-                        )}
-                      </tbody>
-                    </table>
-                  </div>
+                            ) : (
+                              filteredList.map((item, idx) => {
+                                const isSelected = selectedDispatchIds.includes(item.id);
 
-                  {/* Table Footer info */}
-                  <div className="bg-slate-50 px-5 py-3 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
-                    <div>
-                      Showing <strong className="text-slate-900">{filteredList.length}</strong> of{' '}
-                      <strong className="text-slate-900">{normalizedList.length}</strong> tiffins
+                                return (
+                                  <tr
+                                    key={item.id}
+                                    className={`transition-colors ${isSelected
+                                        ? 'bg-red-50/60'
+                                        : item.isSkipped || item.isPaused
+                                          ? 'bg-rose-50/25 hover:bg-rose-50/40'
+                                          : 'hover:bg-slate-50/60'
+                                      }`}
+                                  >
+                                    {/* Checkbox */}
+                                    <td className="py-3 px-4 text-center">
+                                      <input
+                                        type="checkbox"
+                                        checked={isSelected}
+                                        onChange={() =>
+                                          setSelectedDispatchIds(prev =>
+                                            prev.includes(item.id) ? prev.filter(i => i !== item.id) : [...prev, item.id]
+                                          )
+                                        }
+                                        className="rounded border-slate-300 text-[#B91C1C] focus:ring-[#B91C1C] cursor-pointer"
+                                      />
+                                    </td>
+
+                                    {/* Sequential Delivery # & Box ID */}
+                                    <td className="py-3 px-4">
+                                      <div className="space-y-1">
+                                        <span className="font-mono font-bold text-[11px] text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200">
+                                          #{idx + 1}
+                                        </span>
+                                        <div className="flex items-center gap-1">
+                                          <span className="font-mono font-black text-[#B91C1C] bg-red-50 px-1.5 py-0.5 rounded text-[10px] border border-red-200">
+                                            #{item.id}
+                                          </span>
+                                          <button
+                                            type="button"
+                                            onClick={() => {
+                                              navigator.clipboard.writeText(item.id);
+                                              showToast(`Box ID #${item.id} copied!`);
+                                            }}
+                                            className="text-slate-300 hover:text-slate-600 p-0.5 transition cursor-pointer"
+                                            title="Copy Box ID"
+                                          >
+                                            <Copy size={11} />
+                                          </button>
+                                        </div>
+                                        {item.otp && (
+                                          <span className="text-[9px] font-mono font-bold text-emerald-700 block">
+                                            OTP: {item.otp}
+                                          </span>
+                                        )}
+                                      </div>
+                                    </td>
+
+                                    {/* Student & Hostel Address */}
+                                    <td className="py-3 px-4">
+                                      <div className="space-y-1">
+                                        <button
+                                          type="button"
+                                          onClick={() => {
+                                            const match = subscribers.find(
+                                              s => (s.userId?.name || '').toLowerCase().trim() === item.student.toLowerCase().trim()
+                                            );
+                                            if (match) handleOpenSubscriberDetail(match);
+                                            else showToast(`Student "${item.student}" membership profile`, 'success');
+                                          }}
+                                          className="text-left font-black text-slate-900 hover:text-[#B91C1C] flex items-center gap-1 cursor-pointer group text-xs"
+                                        >
+                                          <span>{item.student}</span>
+                                          <ArrowUpRight size={11} className="text-slate-300 group-hover:text-[#B91C1C] transition-colors" />
+                                        </button>
+
+                                        <div className="text-[11px] text-slate-600 flex items-center gap-1">
+                                          <MapPin size={11} className="text-[#B91C1C] shrink-0" />
+                                          <span className="truncate max-w-[180px]" title={`${item.hostel}${item.room ? `, Rm ${item.room}` : ''}`}>
+                                            {item.hostel}{item.room ? `, Rm ${item.room}` : ''}
+                                          </span>
+                                        </div>
+
+                                        {item.phone && (
+                                          <a href={`tel:${item.phone}`} className="text-[10px] text-slate-400 hover:text-[#B91C1C] font-mono flex items-center gap-1">
+                                            <Phone size={10} /> {item.phone}
+                                          </a>
+                                        )}
+                                      </div>
+                                    </td>
+
+                                    {/* Shift, Plan & Extras */}
+                                    <td className="py-3 px-4">
+                                      <div className="space-y-1">
+                                        <div className="flex items-center gap-1.5 flex-wrap">
+                                          <span
+                                            className={`font-black px-2 py-0.5 rounded text-[10px] ${item.slot.toLowerCase().includes('breakfast')
+                                                ? 'bg-rose-100 text-rose-900 border border-rose-200'
+                                                : item.slot.toLowerCase().includes('lunch')
+                                                  ? 'bg-amber-100 text-amber-900 border border-amber-200'
+                                                  : 'bg-indigo-100 text-indigo-900 border border-indigo-200'
+                                              }`}
+                                          >
+                                            {item.slot}
+                                          </span>
+                                          <span className="text-[11px] font-bold text-slate-800">
+                                            {item.plan}
+                                          </span>
+                                        </div>
+
+                                        {/* Add-on Extras pill & toggle */}
+                                        {item.hasAttachedExtras || (item.extras && item.extras.length > 0 && !item.extras.includes('Standard')) ? (
+                                          <div className="flex items-center gap-1.5 pt-0.5 flex-wrap">
+                                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold text-[10px] border border-amber-300">
+                                              <Sparkles size={10} className="text-amber-600 shrink-0" />
+                                              <span className="truncate max-w-[120px]" title={item.extras}>{item.extras}</span>
+                                            </span>
+                                            <button
+                                              type="button"
+                                              onClick={() => handleToggleExtrasPacked(item)}
+                                              className={`px-1.5 py-0.5 rounded text-[9px] font-black cursor-pointer transition border ${item.extrasPacked
+                                                  ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                                                  : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+                                                }`}
+                                            >
+                                              {item.extrasPacked ? '✓ Packed' : '☐ Pack'}
+                                            </button>
+                                          </div>
+                                        ) : (
+                                          <span className="text-[10px] text-slate-400">Regular Tiffin</span>
+                                        )}
+                                      </div>
+                                    </td>
+
+                                    {/* Zone Code */}
+                                    <td className="py-3 px-4">
+                                      <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-red-50 text-[#991B1B] border border-red-200">
+                                        {item.zoneCode}
+                                      </span>
+                                    </td>
+
+                                    {/* 👑 Decided Rider (Admin Assigned Dynamic Dropdown) */}
+                                    <td className="py-3 px-4">
+                                      <div className="space-y-1">
+                                        <select
+                                          value={item.rider ? item.rider.split('(')[0].trim() : 'Unassigned'}
+                                          onChange={e => handleAssignDispatchRider(item.id, e.target.value)}
+                                          className={`px-2.5 py-1.5 border rounded-xl text-xs font-black outline-none focus:ring-2 focus:ring-[#B91C1C] cursor-pointer transition max-w-[170px] truncate ${item.rider === 'Unassigned' || !item.rider
+                                              ? 'bg-amber-50 border-amber-300 text-amber-900 animate-pulse'
+                                              : 'bg-emerald-50 border-emerald-300 text-emerald-950 font-bold'
+                                            }`}
+                                          title="Select which rider delivers this tiffin and attached extra orders"
+                                        >
+                                          <option value="Unassigned">⚠️ Choose Rider</option>
+                                          {riders.map(r => (
+                                            <option key={r.id} value={r.name}>
+                                              {r.name}
+                                            </option>
+                                          ))}
+                                        </select>
+                                        <div className="text-[9px] text-slate-400">
+                                          {item.rider && item.rider !== 'Unassigned' ? (
+                                            item.hasAttachedExtras ? (
+                                              <span className="text-emerald-700 font-bold">✓ Tiffin + Extra Order Assigned</span>
+                                            ) : (
+                                              'Assigned'
+                                            )
+                                          ) : (
+                                            'Awaiting Assignment'
+                                          )}
+                                        </div>
+                                        {item.rider && item.rider !== 'Unassigned' && (
+                                          <button
+                                            type="button"
+                                            onClick={() => setInspectRiderBoxes({ name: item.rider })}
+                                            className="text-[10px] text-[#B91C1C] hover:text-[#7f1d1d] font-bold hover:underline flex items-center gap-1 cursor-pointer pt-0.5"
+                                            title={`View all boxes assigned to ${item.rider}`}
+                                          >
+                                            <ClipboardList size={11} />
+                                            <span>Rider Ke Sabhi Boxes Dekhein</span>
+                                          </button>
+                                        )}
+                                      </div>
+                                    </td>
+
+                                    {/* Status & Quick Stepper Action */}
+                                    <td className="py-3 px-4">
+                                      <div className="space-y-1.5">
+                                        <div>
+                                          <span
+                                            className={`px-2.5 py-0.5 rounded-full font-black uppercase text-[10px] inline-flex items-center gap-1 ${item.status === 'delivered'
+                                                ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                                                : item.status === 'dispatched' || item.status === 'on-route'
+                                                  ? 'bg-blue-100 text-blue-800 border border-blue-200'
+                                                  : item.status === 'packed'
+                                                    ? 'bg-purple-100 text-purple-800 border border-purple-200'
+                                                    : item.isSkipped || item.status === 'skipped'
+                                                      ? 'bg-slate-200 text-slate-700 border border-slate-300'
+                                                      : item.isPaused || item.status === 'paused'
+                                                        ? 'bg-rose-100 text-rose-800 border border-rose-200'
+                                                        : 'bg-amber-100 text-amber-800 border border-amber-200'
+                                              }`}
+                                          >
+                                            {item.status === 'delivered' && '✓'}
+                                            {item.status === 'dispatched' && '🛵'}
+                                            {item.status === 'packed' && '📦'}
+                                            {item.status}
+                                          </span>
+                                        </div>
+
+                                        {/* Action Buttons Group */}
+                                        <div className="flex items-center gap-1">
+                                          <button
+                                            type="button"
+                                            onClick={() => updateDispatchStatus(item.id, 'packed')}
+                                            className={`px-2 py-0.5 text-[9px] font-bold rounded-lg cursor-pointer transition ${item.status === 'packed'
+                                                ? 'bg-purple-600 text-white font-black'
+                                                : 'bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200'
+                                              }`}
+                                            title="Mark Packed"
+                                          >
+                                            Pack
+                                          </button>
+                                          <button
+                                            type="button"
+                                            onClick={() => updateDispatchStatus(item.id, 'dispatched')}
+                                            className={`px-2 py-0.5 text-[9px] font-bold rounded-lg cursor-pointer transition ${item.status === 'dispatched' || item.status === 'on-route'
+                                                ? 'bg-blue-600 text-white font-black'
+                                                : 'bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200'
+                                              }`}
+                                            title="Mark Dispatched"
+                                          >
+                                            Dispatch
+                                          </button>
+                                          <button
+                                            type="button"
+                                            onClick={() => updateDispatchStatus(item.id, 'delivered')}
+                                            className={`px-2 py-0.5 text-[9px] font-bold rounded-lg cursor-pointer transition ${item.status === 'delivered'
+                                                ? 'bg-emerald-600 text-white font-black'
+                                                : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200'
+                                              }`}
+                                            title="Mark Delivered"
+                                          >
+                                            Done
+                                          </button>
+                                          <button
+                                            type="button"
+                                            onClick={() => handleDeleteDispatchItem(item.id)}
+                                            className="p-1 text-slate-300 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition cursor-pointer"
+                                            title="Remove from roster"
+                                          >
+                                            <Trash2 size={12} />
+                                          </button>
+                                        </div>
+                                      </div>
+                                    </td>
+                                  </tr>
+                                );
+                              })
+                            )}
+                          </tbody>
+                        </table>
+                      </div>
+
+                      {/* Table Footer info */}
+                      <div className="bg-slate-50 px-5 py-3 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+                        <div>
+                          Showing <strong className="text-slate-900">{filteredList.length}</strong> of{' '}
+                          <strong className="text-slate-900">{normalizedList.length}</strong> tiffins
+                        </div>
+                        <div className="flex items-center gap-3 text-[11px]">
+                          <span className="flex items-center gap-1">
+                            <span className="w-2 h-2 rounded-full bg-emerald-500" /> Delivered: {delivCount}
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <span className="w-2 h-2 rounded-full bg-blue-500" /> On Route: {onRouteCount}
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <span className="w-2 h-2 rounded-full bg-purple-500" /> Packed: {packedCount}
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <span className="w-2 h-2 rounded-full bg-amber-500" /> Kitchen Prep: {prepCount}
+                          </span>
+                        </div>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-3 text-[11px]">
-                      <span className="flex items-center gap-1">
-                        <span className="w-2 h-2 rounded-full bg-emerald-500" /> Delivered: {delivCount}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <span className="w-2 h-2 rounded-full bg-blue-500" /> On Route: {onRouteCount}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <span className="w-2 h-2 rounded-full bg-purple-500" /> Packed: {packedCount}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <span className="w-2 h-2 rounded-full bg-amber-500" /> Kitchen Prep: {prepCount}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                </>
+                  </>
                 )}
               </div>
             );
@@ -8696,9 +8628,8 @@ export default function AdminPanel() {
                 {plans.map(plan => (
                   <div
                     key={plan._id}
-                    className={`bg-white rounded-3xl border ${
-                      plan.isPopular ? 'border-[#B91C1C] shadow-md ring-2 ring-red-500/10' : 'border-slate-200 shadow-xs'
-                    } p-6 flex flex-col justify-between hover:shadow-lg transition-all`}
+                    className={`bg-white rounded-3xl border ${plan.isPopular ? 'border-[#B91C1C] shadow-md ring-2 ring-red-500/10' : 'border-slate-200 shadow-xs'
+                      } p-6 flex flex-col justify-between hover:shadow-lg transition-all`}
                   >
                     <div>
                       <div className="flex justify-between items-start mb-3">
@@ -8806,11 +8737,10 @@ export default function AdminPanel() {
                   return (
                     <div
                       key={day}
-                      className={`rounded-3xl p-5 transition flex flex-col justify-between relative overflow-hidden group ${
-                        isToday
+                      className={`rounded-3xl p-5 transition flex flex-col justify-between relative overflow-hidden group ${isToday
                           ? 'bg-gradient-to-b from-red-50/70 via-white to-white border-2 border-[#B91C1C] shadow-md ring-4 ring-red-500/10'
                           : 'bg-white border border-slate-200/90 shadow-xs hover:shadow-md hover:border-slate-300'
-                      }`}
+                        }`}
                     >
                       {isToday && (
                         <div className="absolute top-0 right-0 bg-gradient-to-l from-[#991B1B] to-red-600 text-white text-[9px] font-black uppercase tracking-wider px-3 py-1 rounded-bl-xl shadow-xs flex items-center gap-1">
@@ -8822,11 +8752,10 @@ export default function AdminPanel() {
                       <div>
                         <div className="flex justify-between items-center mb-4 pb-3 border-b border-slate-100">
                           <div className="flex items-center gap-2.5">
-                            <span className={`w-10 h-10 rounded-2xl font-black text-sm flex items-center justify-center shadow-xs ${
-                              isToday
+                            <span className={`w-10 h-10 rounded-2xl font-black text-sm flex items-center justify-center shadow-xs ${isToday
                                 ? 'bg-[#B91C1C] text-white shadow-red-500/30'
                                 : 'bg-slate-100 text-slate-700'
-                            }`}>
+                              }`}>
                               {day}
                             </span>
                             <div>
@@ -8913,8 +8842,8 @@ export default function AdminPanel() {
                     {extrasActiveTab === 'catalog'
                       ? 'Configure extra sides, rotis, desserts and beverages that students can order to pack with daily tiffins'
                       : extrasActiveTab === 'requests'
-                      ? 'Subscriber orders requesting extra add-ons packed directly with Lunch or Dinner meal. Admin approves and assigns rider with meal dispatch.'
-                      : 'Real-time extra items ordered by students (Rotis, Gulab Jamun, Paneer, Lassi) to pack with daily tiffins'}
+                        ? 'Subscriber orders requesting extra add-ons packed directly with Lunch or Dinner meal. Admin approves and assigns rider with meal dispatch.'
+                        : 'Real-time extra items ordered by students (Rotis, Gulab Jamun, Paneer, Lassi) to pack with daily tiffins'}
                   </p>
                 </div>
 
@@ -8924,19 +8853,17 @@ export default function AdminPanel() {
                     <button
                       type="button"
                       onClick={() => setExtrasActiveTab('requests')}
-                      className={`relative px-3.5 py-1.5 rounded-lg text-xs font-black transition cursor-pointer flex items-center gap-1.5 ${
-                        extrasActiveTab === 'requests'
+                      className={`relative px-3.5 py-1.5 rounded-lg text-xs font-black transition cursor-pointer flex items-center gap-1.5 ${extrasActiveTab === 'requests'
                           ? 'bg-gradient-to-r from-[#991B1B] to-red-600 text-white shadow-xs'
                           : 'text-slate-600 hover:text-slate-900'
-                      }`}
+                        }`}
                     >
                       <Package size={13} />
                       <span>Meal Pack Requests</span>
-                      <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-black ${
-                        extrasActiveTab === 'requests'
+                      <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-black ${extrasActiveTab === 'requests'
                           ? 'bg-white/20 text-white'
                           : pendingPackWithMealCount > 0 ? 'bg-amber-500 text-white animate-pulse' : 'bg-slate-200 text-slate-700'
-                      }`}>
+                        }`}>
                         {pendingPackWithMealCount}
                       </span>
                     </button>
@@ -8944,11 +8871,10 @@ export default function AdminPanel() {
                     <button
                       type="button"
                       onClick={() => setExtrasActiveTab('orders')}
-                      className={`px-3.5 py-1.5 rounded-lg text-xs font-black transition cursor-pointer flex items-center gap-1.5 ${
-                        extrasActiveTab === 'orders'
+                      className={`px-3.5 py-1.5 rounded-lg text-xs font-black transition cursor-pointer flex items-center gap-1.5 ${extrasActiveTab === 'orders'
                           ? 'bg-gradient-to-r from-[#991B1B] to-red-600 text-white shadow-xs'
                           : 'text-slate-600 hover:text-slate-900'
-                      }`}
+                        }`}
                     >
                       <Sparkles size={13} />
                       <span>Live Extra Orders</span>
@@ -8960,11 +8886,10 @@ export default function AdminPanel() {
                     <button
                       type="button"
                       onClick={() => setExtrasActiveTab('catalog')}
-                      className={`px-3.5 py-1.5 rounded-lg text-xs font-black transition cursor-pointer flex items-center gap-1.5 ${
-                        extrasActiveTab === 'catalog'
+                      className={`px-3.5 py-1.5 rounded-lg text-xs font-black transition cursor-pointer flex items-center gap-1.5 ${extrasActiveTab === 'catalog'
                           ? 'bg-gradient-to-r from-[#991B1B] to-red-600 text-white shadow-xs'
                           : 'text-slate-600 hover:text-slate-900'
-                      }`}
+                        }`}
                     >
                       <Utensils size={13} />
                       <span>Add-ons Menu</span>
@@ -9062,13 +8987,6 @@ export default function AdminPanel() {
                     <div className="bg-gradient-to-r from-red-50/60 via-slate-50 to-red-50/60 border border-red-200/80 rounded-2xl p-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 shadow-xs">
                       <div className="flex items-start gap-3">
                         <div className="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-sm">
-                          <Package size={20} />
-                        </div>
-                        <div>
-                          <h4 className="text-sm font-black text-amber-950 flex items-center gap-2">
-                            <span>Admin-Controlled Meal Pack Requests</span>
-                            <span className="text-[10px] bg-amber-200 text-amber-900 px-2 py-0.5 rounded-full font-bold">Rider Direct Claim Blocked</span>
-                          </h4>
                           <p className="text-xs text-amber-900/80 mt-0.5 max-w-3xl">
                             When subscribers order add-ons with <strong>"Pack with Meal"</strong>, the request arrives here. Riders cannot pick these up as solo deliveries. Admin verifies the request, assigns the delivery rider, and dispatches it bundled directly with the student's scheduled meal tiffin.
                           </p>
@@ -9090,11 +9008,10 @@ export default function AdminPanel() {
                           <button
                             type="button"
                             onClick={() => setRequestFilter('pending')}
-                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
-                              requestFilter === 'pending'
+                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${requestFilter === 'pending'
                                 ? 'bg-amber-500 text-white shadow-xs'
                                 : 'bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100'
-                            }`}
+                              }`}
                           >
                             <span>⏳ Pending Action ({pendingRequests.length})</span>
                             {pendingRequests.length > 0 && (
@@ -9104,55 +9021,50 @@ export default function AdminPanel() {
                           <button
                             type="button"
                             onClick={() => setRequestFilter('all')}
-                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-                              requestFilter === 'all'
+                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${requestFilter === 'all'
                                 ? 'bg-[#B91C1C] text-white shadow-xs'
                                 : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200'
-                            }`}
+                              }`}
                           >
                             All Requests ({packWithMealList.length})
                           </button>
                           <button
                             type="button"
                             onClick={() => setRequestFilter('breakfast')}
-                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
-                              requestFilter === 'breakfast'
+                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${requestFilter === 'breakfast'
                                 ? 'bg-amber-600 text-white shadow-xs'
                                 : 'bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100'
-                            }`}
+                              }`}
                           >
                             <span>🌅</span> Breakfast ({breakfastRequests.length})
                           </button>
                           <button
                             type="button"
                             onClick={() => setRequestFilter('lunch')}
-                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
-                              requestFilter === 'lunch'
+                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${requestFilter === 'lunch'
                                 ? 'bg-amber-600 text-white shadow-xs'
                                 : 'bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100'
-                            }`}
+                              }`}
                           >
                             <Sun size={12} /> Lunch ({lunchRequests.length})
                           </button>
                           <button
                             type="button"
                             onClick={() => setRequestFilter('dinner')}
-                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
-                              requestFilter === 'dinner'
+                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${requestFilter === 'dinner'
                                 ? 'bg-purple-600 text-white shadow-xs'
                                 : 'bg-purple-50 text-purple-800 border border-purple-200 hover:bg-purple-100'
-                            }`}
+                              }`}
                           >
                             <Moon size={12} /> Dinner ({dinnerRequests.length})
                           </button>
                           <button
                             type="button"
                             onClick={() => setRequestFilter('dispatched')}
-                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
-                              requestFilter === 'dispatched'
+                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${requestFilter === 'dispatched'
                                 ? 'bg-emerald-600 text-white shadow-xs'
                                 : 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100'
-                            }`}
+                              }`}
                           >
                             <CheckCircle2 size={12} /> Dispatched ({dispatchedRequests.length})
                           </button>
@@ -9187,15 +9099,15 @@ export default function AdminPanel() {
                           {filteredRequests.map((order: any) => {
                             const orderId = order.orderId || order._id || 'ORD-REQ';
                             const isDispatched = order.status === 'on-the-way' || order.status === 'delivered';
-                            const isLunch = (order.mealSlot || '').toLowerCase().includes('lunch') || 
-                                            (order.attachedMealSlot || '').toLowerCase().includes('lunch') || 
-                                            (order.notes || '').toLowerCase().includes('lunch');
+                            const isLunch = (order.mealSlot || '').toLowerCase().includes('lunch') ||
+                              (order.attachedMealSlot || '').toLowerCase().includes('lunch') ||
+                              (order.notes || '').toLowerCase().includes('lunch');
                             const targetSlot = isLunch ? 'lunch' : 'dinner';
                             const mealLabel = isLunch ? 'Lunch Tiffin (12:30 PM)' : 'Dinner Tiffin (7:30 PM)';
 
                             // Try to match student to dispatch roster tiffin box
                             const studentNameClean = (order.customerName || '').toLowerCase().trim();
-                            
+
                             // Step 1: Match student AND exact meal slot (Lunch vs Dinner)
                             let matchedTiffin = dispatchRoster.find(d => {
                               const tSlot = (d.slot || d.mealSlot || '').toLowerCase();
@@ -9233,18 +9145,18 @@ export default function AdminPanel() {
                             }
 
                             // Clean up rider name to match fleet rider list if needed
-                            const matchedRiderObj = riders.find(r => 
+                            const matchedRiderObj = riders.find(r =>
                               rawMealRider && (
-                                rawMealRider === r.name || 
-                                rawMealRider.includes(r.name) || 
+                                rawMealRider === r.name ||
+                                rawMealRider.includes(r.name) ||
                                 r.name.includes(rawMealRider.split('(')[0].trim())
                               )
                             );
-                            const cleanMealRider = matchedRiderObj 
-                              ? matchedRiderObj.name 
-                              : (rawMealRider && rawMealRider !== 'Unassigned' && !rawMealRider.includes('Pending') 
-                                  ? rawMealRider.split('(')[0].trim() 
-                                  : '');
+                            const cleanMealRider = matchedRiderObj
+                              ? matchedRiderObj.name
+                              : (rawMealRider && rawMealRider !== 'Unassigned' && !rawMealRider.includes('Pending')
+                                ? rawMealRider.split('(')[0].trim()
+                                : '');
 
                             // Assigned rider: Meal me jo assign hoga wahi Pack with Meal Request me hoga!
                             const resolvedRiderRaw =
@@ -9256,23 +9168,20 @@ export default function AdminPanel() {
                             return (
                               <div
                                 key={orderId}
-                                className={`rounded-2xl border transition shadow-xs overflow-hidden ${
-                                  isDispatched
+                                className={`rounded-2xl border transition shadow-xs overflow-hidden ${isDispatched
                                     ? 'bg-slate-50/50 border-slate-200'
                                     : 'bg-white border-amber-300 ring-1 ring-amber-200/70 hover:shadow-md'
-                                }`}
+                                  }`}
                               >
                                 {/* Card Header */}
-                                <div className={`px-4 py-3 border-b flex flex-wrap items-center justify-between gap-2 ${
-                                  isDispatched ? 'bg-slate-100/60 border-slate-200' : 'bg-amber-50/60 border-amber-200'
-                                }`}>
+                                <div className={`px-4 py-3 border-b flex flex-wrap items-center justify-between gap-2 ${isDispatched ? 'bg-slate-100/60 border-slate-200' : 'bg-amber-50/60 border-amber-200'
+                                  }`}>
                                   <div className="flex items-center gap-2.5 flex-wrap">
                                     <span className="font-mono text-xs font-black text-slate-900 bg-white px-2 py-0.5 rounded-md border border-slate-200 shadow-2xs">
                                       #{orderId}
                                     </span>
-                                    <span className={`text-[11px] font-black px-2.5 py-0.5 rounded-full flex items-center gap-1 ${
-                                      isLunch ? 'bg-amber-100 text-amber-900 border border-amber-200' : 'bg-purple-100 text-purple-900 border border-purple-200'
-                                    }`}>
+                                    <span className={`text-[11px] font-black px-2.5 py-0.5 rounded-full flex items-center gap-1 ${isLunch ? 'bg-amber-100 text-amber-900 border border-amber-200' : 'bg-purple-100 text-purple-900 border border-purple-200'
+                                      }`}>
                                       {isLunch ? <Sun size={12} /> : <Moon size={12} />}
                                       <span>Pack with {mealLabel}</span>
                                     </span>
@@ -9392,11 +9301,10 @@ export default function AdminPanel() {
                                       <button
                                         type="button"
                                         onClick={() => handleSendExtraWithMeal(order, currentRiderName)}
-                                        className={`w-full py-2.5 px-3 rounded-xl text-xs font-black transition flex items-center justify-center gap-1.5 shadow-md cursor-pointer ${
-                                          isDispatched
+                                        className={`w-full py-2.5 px-3 rounded-xl text-xs font-black transition flex items-center justify-center gap-1.5 shadow-md cursor-pointer ${isDispatched
                                             ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
                                             : 'bg-gradient-to-r from-[#991B1B] via-[#B91C1C] to-red-600 hover:from-red-800 hover:to-[#B91C1C] text-white active:scale-95 shadow-red-500/20'
-                                        }`}
+                                          }`}
                                       >
                                         <span>🚀</span>
                                         <span>
@@ -9500,21 +9408,19 @@ export default function AdminPanel() {
                         <div className="flex flex-wrap items-center gap-2">
                           <button
                             onClick={() => setExtraOrdersStatusFilter('all')}
-                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-                              extraOrdersStatusFilter === 'all'
+                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${extraOrdersStatusFilter === 'all'
                                 ? 'bg-[#B91C1C] text-white shadow-xs'
                                 : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200'
-                            }`}
+                              }`}
                           >
                             All ({extraOrdersList.length})
                           </button>
                           <button
                             onClick={() => setExtraOrdersStatusFilter('pack_with_meal')}
-                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
-                              extraOrdersStatusFilter === 'pack_with_meal'
+                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${extraOrdersStatusFilter === 'pack_with_meal'
                                 ? 'bg-purple-600 text-white shadow-xs'
                                 : 'bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100'
-                            }`}
+                              }`}
                           >
                             <span>📦 Pack with Meal ({packWithMealList.length})</span>
                             {packWithMealPending.length > 0 && (
@@ -9523,31 +9429,28 @@ export default function AdminPanel() {
                           </button>
                           <button
                             onClick={() => setExtraOrdersStatusFilter('confirmed')}
-                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-                              extraOrdersStatusFilter === 'confirmed'
+                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${extraOrdersStatusFilter === 'confirmed'
                                 ? 'bg-blue-600 text-white shadow-xs'
                                 : 'bg-blue-50 text-blue-700 border border-blue-200'
-                            }`}
+                              }`}
                           >
                             Confirmed ({extraOrdersList.filter(o => o.status === 'confirmed').length})
                           </button>
                           <button
                             onClick={() => setExtraOrdersStatusFilter('preparing')}
-                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-                              extraOrdersStatusFilter === 'preparing'
+                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${extraOrdersStatusFilter === 'preparing'
                                 ? 'bg-amber-600 text-white shadow-xs'
                                 : 'bg-amber-50 text-amber-800 border border-amber-200'
-                            }`}
+                              }`}
                           >
                             Preparing ({extraOrdersList.filter(o => o.status === 'preparing').length})
                           </button>
                           <button
                             onClick={() => setExtraOrdersStatusFilter('delivered')}
-                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-                              extraOrdersStatusFilter === 'delivered'
+                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${extraOrdersStatusFilter === 'delivered'
                                 ? 'bg-emerald-600 text-white shadow-xs'
                                 : 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                            }`}
+                              }`}
                           >
                             Delivered ({extraOrdersList.filter(o => o.status === 'delivered').length})
                           </button>
@@ -9701,9 +9604,8 @@ export default function AdminPanel() {
                                     </td>
 
                                     <td className="py-3.5 px-4">
-                                      <div className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl font-black text-xs border ${
-                                        order.deliverWithMeal ? 'bg-purple-50 border-purple-200 text-purple-900' : 'bg-red-50 border-red-200 text-[#7f1d1d]'
-                                      }`}>
+                                      <div className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl font-black text-xs border ${order.deliverWithMeal ? 'bg-purple-50 border-purple-200 text-purple-900' : 'bg-red-50 border-red-200 text-[#7f1d1d]'
+                                        }`}>
                                         {isDinner ? <Moon size={12} className={order.deliverWithMeal ? 'text-purple-600' : 'text-[#B91C1C]'} /> : isBreakfast ? <span className="text-xs">🌅</span> : <Sun size={12} className={order.deliverWithMeal ? 'text-purple-600' : 'text-[#B91C1C]'} />}
                                         <span>{order.mealSlot || (isBreakfast ? 'Breakfast' : isDinner ? 'Dinner Tiffin' : isLunch ? 'Lunch Tiffin' : 'Tiffin Box')}</span>
                                       </div>
@@ -9808,11 +9710,10 @@ export default function AdminPanel() {
                                           <button
                                             type="button"
                                             onClick={() => handleSendExtraWithMeal(order)}
-                                            className={`w-full px-2.5 py-1.5 rounded-xl font-black text-[10px] transition flex items-center justify-center gap-1 shadow-xs cursor-pointer ${
-                                              order.status === 'on-the-way'
+                                            className={`w-full px-2.5 py-1.5 rounded-xl font-black text-[10px] transition flex items-center justify-center gap-1 shadow-xs cursor-pointer ${order.status === 'on-the-way'
                                                 ? 'bg-emerald-600 text-white shadow-emerald-500/20'
                                                 : 'bg-gradient-to-r from-[#991B1B] via-[#B91C1C] to-red-600 hover:from-red-800 hover:to-[#B91C1C] text-white shadow-red-950/20 active:scale-95'
-                                            }`}
+                                              }`}
                                             title={`Admin: Approve & send extra items bundled with ${order.mealSlot || 'Meal'}`}
                                           >
                                             <span>🚀</span>
@@ -9905,9 +9806,8 @@ export default function AdminPanel() {
 
                           <div className="pt-3 border-t border-slate-100 mt-3 flex justify-between items-center">
                             <span
-                              className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
-                                extra.isActive ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'
-                              }`}
+                              className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${extra.isActive ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'
+                                }`}
                             >
                               {extra.isActive ? 'In Stock' : 'Out of Stock'}
                             </span>
@@ -9941,9 +9841,7 @@ export default function AdminPanel() {
               7. TAB: STUDENT SUBSCRIPTIONS & COMPLETE MANAGEMENT SUITE
           ══════════════════════════════════════════════════════════ */}
           {activeTab === 'subscribers' && (
-            <React.Suspense fallback={<div className="p-12 text-center text-sm font-bold text-slate-400">Loading Subscriptions Suite...</div>}>
-              <SubscriptionManagementSuite />
-            </React.Suspense>
+            <SubscriptionManagementSuite />
           )}
 
           {/* ══════════════════════════════════════════════════════════
@@ -10088,16 +9986,14 @@ export default function AdminPanel() {
                       <button
                         key={st}
                         onClick={() => setSkipFilterStatus(st)}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer ${
-                          skipFilterStatus === st
+                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer ${skipFilterStatus === st
                             ? 'bg-[#B91C1C] text-white shadow-xs'
                             : 'bg-white hover:bg-slate-100 text-slate-600 border border-slate-200'
-                        }`}
+                          }`}
                       >
                         {st.charAt(0).toUpperCase() + st.slice(1)}
-                        <span className={`ml-1.5 px-1.5 py-0.5 rounded-full text-[10px] ${
-                          skipFilterStatus === st ? 'bg-[#991B1B] text-white' : 'bg-slate-100 text-slate-600 font-semibold'
-                        }`}>
+                        <span className={`ml-1.5 px-1.5 py-0.5 rounded-full text-[10px] ${skipFilterStatus === st ? 'bg-[#991B1B] text-white' : 'bg-slate-100 text-slate-600 font-semibold'
+                          }`}>
                           {st === 'all'
                             ? skipRequests.length
                             : skipRequests.filter(s => (s.status || 'approved').toLowerCase() === st).length}
@@ -10175,33 +10071,30 @@ export default function AdminPanel() {
                               <span className="font-black text-slate-900 text-sm">{skip.student}</span>
 
                               {/* Meal Slot Tag */}
-                              <span className={`text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${
-                                isLunch
+                              <span className={`text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${isLunch
                                   ? 'bg-amber-100 text-amber-800 border-amber-300'
                                   : 'bg-indigo-100 text-indigo-800 border-indigo-300'
-                              }`}>
+                                }`}>
                                 {isLunch ? '☀️ Lunch (12:30 PM)' : '🌙 Dinner (07:30 PM)'}
                               </span>
 
                               {/* Date Tag */}
-                              <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${
-                                isToday
+                              <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${isToday
                                   ? 'bg-red-100 text-[#7f1d1d] border border-red-200'
                                   : isTomorrow
-                                  ? 'bg-blue-100 text-blue-800 border border-blue-200'
-                                  : 'bg-slate-200 text-slate-700'
-                              }`}>
+                                    ? 'bg-blue-100 text-blue-800 border border-blue-200'
+                                    : 'bg-slate-200 text-slate-700'
+                                }`}>
                                 📅 {isToday ? 'Today, ' : isTomorrow ? 'Tomorrow, ' : ''}{skip.date}
                               </span>
 
                               {/* Status Tag */}
-                              <span className={`text-[10px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider border ${
-                                status === 'approved'
+                              <span className={`text-[10px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider border ${status === 'approved'
                                   ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
                                   : status === 'pending'
-                                  ? 'bg-amber-100 text-amber-800 border-amber-300'
-                                  : 'bg-rose-100 text-rose-800 border-rose-300'
-                              }`}>
+                                    ? 'bg-amber-100 text-amber-800 border-amber-300'
+                                    : 'bg-rose-100 text-rose-800 border-rose-300'
+                                }`}>
                                 {status}
                               </span>
                             </div>
@@ -10338,16 +10231,14 @@ export default function AdminPanel() {
                       <button
                         key={tab.key}
                         onClick={() => setComplaintFilter(tab.key as any)}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
-                          complaintFilter === tab.key
+                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${complaintFilter === tab.key
                             ? 'bg-[#B91C1C] text-white shadow-xs'
                             : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200/80'
-                        }`}
+                          }`}
                       >
                         <span>{tab.label}</span>
-                        <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                          complaintFilter === tab.key ? 'bg-white/20' : 'bg-slate-200 text-slate-700'
-                        }`}>
+                        <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${complaintFilter === tab.key ? 'bg-white/20' : 'bg-slate-200 text-slate-700'
+                          }`}>
                           {tab.count}
                         </span>
                       </button>
@@ -10397,9 +10288,8 @@ export default function AdminPanel() {
                       return (
                         <div
                           key={ticket.ticketId || ticket._id}
-                          className={`bg-white border rounded-2xl p-5 shadow-xs transition hover:shadow-md ${
-                            isResolved ? 'border-slate-200/80 bg-slate-50/20' : 'border-amber-200/80 bg-amber-50/10'
-                          }`}
+                          className={`bg-white border rounded-2xl p-5 shadow-xs transition hover:shadow-md ${isResolved ? 'border-slate-200/80 bg-slate-50/20' : 'border-amber-200/80 bg-amber-50/10'
+                            }`}
                         >
                           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-2.5">
                             <div className="flex items-center gap-2.5">
@@ -10418,11 +10308,10 @@ export default function AdminPanel() {
                             </div>
 
                             <div className="flex items-center gap-2">
-                              <span className={`text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase border ${
-                                isResolved
+                              <span className={`text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase border ${isResolved
                                   ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                                   : 'bg-amber-50 text-amber-700 border-amber-300 animate-pulse'
-                              }`}>
+                                }`}>
                                 {isResolved ? 'Resolved' : 'Pending Action'}
                               </span>
                             </div>
@@ -10499,16 +10388,14 @@ export default function AdminPanel() {
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className={`px-3 py-1 rounded-full text-xs font-bold border flex items-center gap-1.5 ${
-                    kitchenSettings.status === 'operational'
+                  <span className={`px-3 py-1 rounded-full text-xs font-bold border flex items-center gap-1.5 ${kitchenSettings.status === 'operational'
                       ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                       : kitchenSettings.status === 'busy'
-                      ? 'bg-amber-50 text-amber-700 border-amber-200'
-                      : 'bg-rose-50 text-rose-700 border-rose-200'
-                  }`}>
-                    <span className={`w-2 h-2 rounded-full ${
-                      kitchenSettings.status === 'operational' ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'
-                    }`} />
+                        ? 'bg-amber-50 text-amber-700 border-amber-200'
+                        : 'bg-rose-50 text-rose-700 border-rose-200'
+                    }`}>
+                    <span className={`w-2 h-2 rounded-full ${kitchenSettings.status === 'operational' ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'
+                      }`} />
                     Status: {kitchenSettings.status.toUpperCase()}
                   </span>
                 </div>
@@ -10577,11 +10464,10 @@ export default function AdminPanel() {
                             key={mode.id}
                             type="button"
                             onClick={() => setKitchenSettings(prev => ({ ...prev, status: mode.id as any }))}
-                            className={`p-2.5 rounded-xl text-left border transition cursor-pointer ${
-                              kitchenSettings.status === mode.id
+                            className={`p-2.5 rounded-xl text-left border transition cursor-pointer ${kitchenSettings.status === mode.id
                                 ? 'bg-red-50 border-[#B91C1C] text-orange-950 font-bold shadow-2xs'
                                 : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
-                            }`}
+                              }`}
                           >
                             <p className="text-xs font-black">{mode.label}</p>
                             <p className="text-[10px] text-slate-500 mt-0.5">{mode.desc}</p>
@@ -10755,11 +10641,10 @@ export default function AdminPanel() {
                   <div className="flex flex-wrap items-center gap-2">
                     <button
                       onClick={() => setOrderCustomerTypeFilter('all')}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
-                        orderCustomerTypeFilter === 'all'
+                      className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${orderCustomerTypeFilter === 'all'
                           ? 'bg-[#B91C1C] text-white shadow-xs'
                           : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200'
-                      }`}
+                        }`}
                     >
                       <span>All Orders</span>
                       <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${orderCustomerTypeFilter === 'all' ? 'bg-white/20' : 'bg-slate-200 text-slate-700'}`}>
@@ -10769,11 +10654,10 @@ export default function AdminPanel() {
 
                     <button
                       onClick={() => setOrderCustomerTypeFilter('extras')}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
-                        orderCustomerTypeFilter === 'extras'
+                      className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${orderCustomerTypeFilter === 'extras'
                           ? 'bg-gradient-to-r from-[#991B1B] to-red-600 text-white shadow-xs'
                           : 'bg-amber-50 text-amber-900 hover:bg-amber-100 border border-amber-200'
-                      }`}
+                        }`}
                     >
                       <span>🥟 Extra Add-ons</span>
                       <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${orderCustomerTypeFilter === 'extras' ? 'bg-white/20' : 'bg-amber-200 text-amber-950 font-black'}`}>
@@ -10783,11 +10667,10 @@ export default function AdminPanel() {
 
                     <button
                       onClick={() => setOrderCustomerTypeFilter('subscribers')}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
-                        orderCustomerTypeFilter === 'subscribers'
+                      className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${orderCustomerTypeFilter === 'subscribers'
                           ? 'bg-gradient-to-r from-[#991B1B] to-red-600 text-white shadow-xs'
                           : 'bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200'
-                      }`}
+                        }`}
                     >
                       <Star size={12} className={orderCustomerTypeFilter === 'subscribers' ? 'fill-white' : 'fill-amber-500 text-amber-500'} />
                       <span>Subscribers Only</span>
@@ -10798,11 +10681,10 @@ export default function AdminPanel() {
 
                     <button
                       onClick={() => setOrderCustomerTypeFilter('guests')}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
-                        orderCustomerTypeFilter === 'guests'
+                      className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${orderCustomerTypeFilter === 'guests'
                           ? 'bg-slate-800 text-white shadow-xs'
                           : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200'
-                      }`}
+                        }`}
                     >
                       <span>Non-Subscribers</span>
                       <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${orderCustomerTypeFilter === 'guests' ? 'bg-white/20' : 'bg-slate-200 text-slate-700'}`}>
@@ -10840,8 +10722,8 @@ export default function AdminPanel() {
                       {orderCustomerTypeFilter === 'extras'
                         ? 'No extra add-on orders found matching current filter.'
                         : orderCustomerTypeFilter === 'subscribers'
-                        ? 'No orders from monthly subscribers matching current search.'
-                        : 'New student orders will show up here live with instant status updates.'}
+                          ? 'No orders from monthly subscribers matching current search.'
+                          : 'New student orders will show up here live with instant status updates.'}
                     </p>
                   </div>
                 ) : (
@@ -10889,7 +10771,7 @@ export default function AdminPanel() {
                               <td className="py-3.5 px-4">
                                 <p className="font-bold text-slate-900">{order.customerName || 'Student Customer'}</p>
                                 <p className="text-[11px] text-slate-400">{order.customerPhone || ''}</p>
-                                
+
                                 {matchedSub ? (
                                   <button
                                     type="button"
@@ -11112,26 +10994,23 @@ export default function AdminPanel() {
                     <div className="flex items-center bg-slate-100 p-0.5 rounded-xl text-xs font-bold">
                       <button
                         onClick={() => setDishAvailabilityFilter('all')}
-                        className={`px-2.5 py-1 rounded-lg transition ${
-                          dishAvailabilityFilter === 'all' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
-                        }`}
+                        className={`px-2.5 py-1 rounded-lg transition ${dishAvailabilityFilter === 'all' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                          }`}
                       >
                         All Stock
                       </button>
                       <button
                         onClick={() => setDishAvailabilityFilter('in_stock')}
-                        className={`px-2.5 py-1 rounded-lg transition flex items-center gap-1 ${
-                          dishAvailabilityFilter === 'in_stock' ? 'bg-emerald-500 text-white shadow-xs' : 'text-emerald-700 hover:text-emerald-800'
-                        }`}
+                        className={`px-2.5 py-1 rounded-lg transition flex items-center gap-1 ${dishAvailabilityFilter === 'in_stock' ? 'bg-emerald-500 text-white shadow-xs' : 'text-emerald-700 hover:text-emerald-800'
+                          }`}
                       >
                         <span className="w-1.5 h-1.5 rounded-full bg-current" />
                         In Stock
                       </button>
                       <button
                         onClick={() => setDishAvailabilityFilter('out_of_stock')}
-                        className={`px-2.5 py-1 rounded-lg transition flex items-center gap-1 ${
-                          dishAvailabilityFilter === 'out_of_stock' ? 'bg-rose-500 text-white shadow-xs' : 'text-rose-700 hover:text-rose-800'
-                        }`}
+                        className={`px-2.5 py-1 rounded-lg transition flex items-center gap-1 ${dishAvailabilityFilter === 'out_of_stock' ? 'bg-rose-500 text-white shadow-xs' : 'text-rose-700 hover:text-rose-800'
+                          }`}
                       >
                         <span className="w-1.5 h-1.5 rounded-full bg-current" />
                         Sold Out
@@ -11142,25 +11021,22 @@ export default function AdminPanel() {
                     <div className="flex items-center bg-slate-100 p-0.5 rounded-xl text-xs font-bold">
                       <button
                         onClick={() => setDishDietFilter('all')}
-                        className={`px-2.5 py-1 rounded-lg transition ${
-                          dishDietFilter === 'all' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
-                        }`}
+                        className={`px-2.5 py-1 rounded-lg transition ${dishDietFilter === 'all' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                          }`}
                       >
                         All Diet
                       </button>
                       <button
                         onClick={() => setDishDietFilter('veg')}
-                        className={`px-2.5 py-1 rounded-lg transition ${
-                          dishDietFilter === 'veg' ? 'bg-emerald-600 text-white shadow-xs' : 'text-emerald-700 hover:text-emerald-800'
-                        }`}
+                        className={`px-2.5 py-1 rounded-lg transition ${dishDietFilter === 'veg' ? 'bg-emerald-600 text-white shadow-xs' : 'text-emerald-700 hover:text-emerald-800'
+                          }`}
                       >
                         🟢 Veg
                       </button>
                       <button
                         onClick={() => setDishDietFilter('nonveg')}
-                        className={`px-2.5 py-1 rounded-lg transition ${
-                          dishDietFilter === 'nonveg' ? 'bg-rose-600 text-white shadow-xs' : 'text-rose-700 hover:text-rose-800'
-                        }`}
+                        className={`px-2.5 py-1 rounded-lg transition ${dishDietFilter === 'nonveg' ? 'bg-rose-600 text-white shadow-xs' : 'text-rose-700 hover:text-rose-800'
+                          }`}
                       >
                         🔴 Non-Veg
                       </button>
@@ -11189,11 +11065,10 @@ export default function AdminPanel() {
                     <button
                       key={cat.id}
                       onClick={() => setDishFilterCat(cat.id)}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-                        dishFilterCat === cat.id
+                      className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${dishFilterCat === cat.id
                           ? 'bg-[#B91C1C] text-white shadow-xs'
                           : 'bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-100'
-                      }`}
+                        }`}
                     >
                       {cat.label}
                     </button>
@@ -11251,30 +11126,26 @@ export default function AdminPanel() {
                       return (
                         <div
                           key={dishId}
-                          className={`bg-white border rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition flex flex-col group ${
-                            isInStock ? 'border-slate-200/90' : 'border-rose-200/80 bg-rose-50/20'
-                          }`}
+                          className={`bg-white border rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition flex flex-col group ${isInStock ? 'border-slate-200/90' : 'border-rose-200/80 bg-rose-50/20'
+                            }`}
                         >
                           <div className="relative h-44 w-full bg-slate-100 overflow-hidden">
                             <img
                               src={dish.image || 'https://images.pexels.com/photos/12737656/pexels-photo-12737656.jpeg?auto=compress&cs=tinysrgb&w=400'}
                               alt={dish.name}
-                              className={`w-full h-full object-cover group-hover:scale-105 transition duration-300 ${
-                                !isInStock ? 'grayscale opacity-70' : ''
-                              }`}
+                              className={`w-full h-full object-cover group-hover:scale-105 transition duration-300 ${!isInStock ? 'grayscale opacity-70' : ''
+                                }`}
                             />
                             {/* Badges top-left */}
                             <div className="absolute top-3 left-3 flex items-center gap-1.5 flex-wrap">
-                              <span className={`px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider flex items-center gap-1 shadow-xs ${
-                                dish.isVeg ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'
-                              }`}>
+                              <span className={`px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider flex items-center gap-1 shadow-xs ${dish.isVeg ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'
+                                }`}>
                                 <span className={`w-1.5 h-1.5 rounded-full ${dish.isVeg ? 'bg-emerald-200' : 'bg-rose-200'}`} />
                                 {dish.isVeg ? 'VEG' : 'NON-VEG'}
                               </span>
 
-                              <span className={`px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider flex items-center gap-1 shadow-xs ${
-                                isInStock ? 'bg-emerald-700 text-white' : 'bg-rose-700 text-white'
-                              }`}>
+                              <span className={`px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider flex items-center gap-1 shadow-xs ${isInStock ? 'bg-emerald-700 text-white' : 'bg-rose-700 text-white'
+                                }`}>
                                 <span className={`w-1.5 h-1.5 rounded-full ${isInStock ? 'bg-emerald-300' : 'bg-rose-300 animate-pulse'}`} />
                                 {isInStock ? 'IN STOCK' : 'SOLD OUT'}
                               </span>
@@ -11359,11 +11230,10 @@ export default function AdminPanel() {
                                 {/* Fast 1-click Stock Toggle */}
                                 <button
                                   onClick={() => handleToggleDishAvailability(dish)}
-                                  className={`px-2 py-1 rounded-lg text-[10px] font-black flex items-center gap-1 transition cursor-pointer border ${
-                                    isInStock
+                                  className={`px-2 py-1 rounded-lg text-[10px] font-black flex items-center gap-1 transition cursor-pointer border ${isInStock
                                       ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
                                       : 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100'
-                                  }`}
+                                    }`}
                                   title={isInStock ? 'Click to mark Out of Stock' : 'Click to mark In Stock'}
                                 >
                                   <span className={`w-1.5 h-1.5 rounded-full ${isInStock ? 'bg-emerald-500' : 'bg-rose-500'}`} />
@@ -11412,9 +11282,7 @@ export default function AdminPanel() {
               TAB: CUSTOMER MANAGEMENT & CRM (COMPLETE BITEZ SUITE)
           ══════════════════════════════════════════════════════════ */}
           {(activeTab === 'users' || activeTab === 'customers' || activeTab === 'customer') && (
-            <React.Suspense fallback={<div className="p-12 text-center text-sm font-bold text-slate-400">Loading Customer Suite...</div>}>
-              <CustomerManagementSuite />
-            </React.Suspense>
+            <CustomerManagementSuite />
           )}
 
           {/* ══════════════════════════════════════════════════════════
@@ -11466,9 +11334,8 @@ export default function AdminPanel() {
                     return (
                       <div
                         key={cid}
-                        className={`bg-white border rounded-3xl p-5 shadow-xs flex flex-col justify-between relative overflow-hidden transition hover:shadow-md ${
-                          isActive ? 'border-slate-200/90' : 'border-slate-200/60 bg-slate-50/40 opacity-75'
-                        }`}
+                        className={`bg-white border rounded-3xl p-5 shadow-xs flex flex-col justify-between relative overflow-hidden transition hover:shadow-md ${isActive ? 'border-slate-200/90' : 'border-slate-200/60 bg-slate-50/40 opacity-75'
+                          }`}
                       >
                         <div>
                           <div className="flex items-start justify-between gap-3 mb-3">
@@ -11487,11 +11354,10 @@ export default function AdminPanel() {
                                 <Copy size={13} />
                               </button>
                             </div>
-                            <span className={`text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase border ${
-                              isActive
+                            <span className={`text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase border ${isActive
                                 ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                                 : 'bg-slate-100 text-slate-500 border-slate-200'
-                            }`}>
+                              }`}>
                               {isActive ? 'Active' : 'Paused'}
                             </span>
                           </div>
@@ -11532,11 +11398,10 @@ export default function AdminPanel() {
                         <div className="flex items-center justify-between pt-3 border-t border-slate-100">
                           <button
                             onClick={() => handleToggleCoupon(cpn)}
-                            className={`text-xs font-bold px-3 py-1.5 rounded-xl border transition cursor-pointer ${
-                              isActive
+                            className={`text-xs font-bold px-3 py-1.5 rounded-xl border transition cursor-pointer ${isActive
                                 ? 'bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100'
                                 : 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
-                            }`}
+                              }`}
                           >
                             {isActive ? 'Pause Promo' : 'Activate Promo'}
                           </button>
@@ -12010,7 +11875,7 @@ export default function AdminPanel() {
                     value={zoneForm.dinnerSlot}
                     onChange={e => setZoneForm({ ...zoneForm, dinnerSlot: e.target.value })}
                     className="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:border-[#B91C1C]"
-                  
+
                     placeholder="07:30 PM - 08:30 PM"
                   />
                 </div>
@@ -12387,13 +12252,12 @@ export default function AdminPanel() {
                         <h2 className="text-xl font-black tracking-tight">
                           {selectedSubscriber.userId?.name || 'Student Member'}
                         </h2>
-                        <span className={`text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase ${
-                          selectedSubscriber.status === 'active'
+                        <span className={`text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase ${selectedSubscriber.status === 'active'
                             ? 'bg-emerald-500 text-white'
                             : selectedSubscriber.status === 'paused'
-                            ? 'bg-amber-400 text-slate-900'
-                            : 'bg-rose-500 text-white'
-                        }`}>
+                              ? 'bg-amber-400 text-slate-900'
+                              : 'bg-rose-500 text-white'
+                          }`}>
                           {selectedSubscriber.status}
                         </span>
                       </div>
@@ -12447,27 +12311,24 @@ export default function AdminPanel() {
                 <button
                   type="button"
                   onClick={() => setSubscriberDetailActiveTab('overview')}
-                  className={`px-4 py-2 font-bold text-xs rounded-t-xl transition-all cursor-pointer flex items-center gap-1.5 ${
-                    subscriberDetailActiveTab === 'overview'
+                  className={`px-4 py-2 font-bold text-xs rounded-t-xl transition-all cursor-pointer flex items-center gap-1.5 ${subscriberDetailActiveTab === 'overview'
                       ? 'bg-white text-[#B91C1C] border-t border-x border-slate-200 shadow-2xs font-extrabold'
                       : 'text-slate-500 hover:text-slate-800'
-                  }`}
+                    }`}
                 >
                   <Utensils size={13} /> Membership &amp; Kitchen Overview
                 </button>
                 <button
                   type="button"
                   onClick={() => setSubscriberDetailActiveTab('orders')}
-                  className={`px-4 py-2 font-bold text-xs rounded-t-xl transition-all cursor-pointer flex items-center gap-1.5 ${
-                    subscriberDetailActiveTab === 'orders'
+                  className={`px-4 py-2 font-bold text-xs rounded-t-xl transition-all cursor-pointer flex items-center gap-1.5 ${subscriberDetailActiveTab === 'orders'
                       ? 'bg-white text-[#B91C1C] border-t border-x border-slate-200 shadow-2xs font-extrabold'
                       : 'text-slate-500 hover:text-slate-800'
-                  }`}
+                    }`}
                 >
                   <Package size={13} /> Order History
-                  <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                    subscriberDetailActiveTab === 'orders' ? 'bg-red-100 text-[#991B1B]' : 'bg-slate-200 text-slate-700'
-                  }`}>
+                  <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${subscriberDetailActiveTab === 'orders' ? 'bg-red-100 text-[#991B1B]' : 'bg-slate-200 text-slate-700'
+                    }`}>
                     {studentOrders.length}
                   </span>
                 </button>
@@ -12498,7 +12359,7 @@ export default function AdminPanel() {
                           <span className="text-xs text-slate-400 font-normal ml-1">/ {totalMealsCount}</span>
                         </p>
                         <div className="w-full bg-slate-200 rounded-full h-1.5 mt-2 overflow-hidden">
-                          <div 
+                          <div
                             className={`h-full rounded-full ${mealsPercent > 25 ? 'bg-[#B91C1C]' : 'bg-rose-500'}`}
                             style={{ width: `${mealsPercent}%` }}
                           />
@@ -12868,13 +12729,12 @@ export default function AdminPanel() {
                             Order History
                           </span>
                         </h2>
-                        <span className={`text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase ${
-                          sub.status === 'active'
+                        <span className={`text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase ${sub.status === 'active'
                             ? 'bg-emerald-500 text-white'
                             : sub.status === 'paused'
-                            ? 'bg-amber-400 text-slate-900'
-                            : 'bg-rose-500 text-white'
-                        }`}>
+                              ? 'bg-amber-400 text-slate-900'
+                              : 'bg-rose-500 text-white'
+                          }`}>
                           {sub.status} Subscriber
                         </span>
                       </div>
@@ -12981,11 +12841,10 @@ export default function AdminPanel() {
                 <div className="flex flex-wrap gap-1.5">
                   <button
                     onClick={() => setSubOrdersTab('all')}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1 ${
-                      subOrdersTab === 'all'
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1 ${subOrdersTab === 'all'
                         ? 'bg-[#B91C1C] text-white shadow-xs'
                         : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200'
-                    }`}
+                      }`}
                   >
                     <span>All Activity</span>
                     <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${subOrdersTab === 'all' ? 'bg-white/20' : 'bg-slate-200 text-slate-700'}`}>
@@ -12995,11 +12854,10 @@ export default function AdminPanel() {
 
                   <button
                     onClick={() => setSubOrdersTab('food')}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1 ${
-                      subOrdersTab === 'food'
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1 ${subOrdersTab === 'food'
                         ? 'bg-[#B91C1C] text-white shadow-xs'
                         : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200'
-                    }`}
+                      }`}
                   >
                     <Package size={12} />
                     <span>Food Orders</span>
@@ -13010,11 +12868,10 @@ export default function AdminPanel() {
 
                   <button
                     onClick={() => setSubOrdersTab('tiffins')}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1 ${
-                      subOrdersTab === 'tiffins'
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1 ${subOrdersTab === 'tiffins'
                         ? 'bg-[#B91C1C] text-white shadow-xs'
                         : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200'
-                    }`}
+                      }`}
                   >
                     <Truck size={12} />
                     <span>Daily Tiffins</span>
@@ -13025,11 +12882,10 @@ export default function AdminPanel() {
 
                   <button
                     onClick={() => setSubOrdersTab('skips')}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1 ${
-                      subOrdersTab === 'skips'
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1 ${subOrdersTab === 'skips'
                         ? 'bg-[#B91C1C] text-white shadow-xs'
                         : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200'
-                    }`}
+                      }`}
                   >
                     <RotateCcw size={12} />
                     <span>Meal Skips</span>
@@ -13040,11 +12896,10 @@ export default function AdminPanel() {
 
                   <button
                     onClick={() => setSubOrdersTab('subs')}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1 ${
-                      subOrdersTab === 'subs'
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1 ${subOrdersTab === 'subs'
                         ? 'bg-[#B91C1C] text-white shadow-xs'
                         : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200'
-                    }`}
+                      }`}
                   >
                     <FileText size={12} />
                     <span>Plans &amp; Invoices</span>
@@ -13260,11 +13115,10 @@ export default function AdminPanel() {
                                   <span className="font-mono font-bold text-slate-900">
                                     #{disp.id || disp._id}
                                   </span>
-                                  <span className={`text-[10px] font-black px-2 py-0.5 rounded-full uppercase ${
-                                    disp.status === 'delivered'
+                                  <span className={`text-[10px] font-black px-2 py-0.5 rounded-full uppercase ${disp.status === 'delivered'
                                       ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                       : 'bg-amber-50 text-amber-700 border border-amber-200'
-                                  }`}>
+                                    }`}>
                                     {disp.status}
                                   </span>
                                 </div>
@@ -13313,9 +13167,8 @@ export default function AdminPanel() {
                                     <span className="font-bold text-slate-900">{skip.mealSlot || 'Scheduled Meal'}</span>
                                     <span className="text-slate-400">•</span>
                                     <span className="text-slate-500 font-medium">Date: {skip.date || 'Recent'}</span>
-                                    <span className={`text-[10px] font-black px-2 py-0.2 rounded-full uppercase ${
-                                      skip.status === 'approved' ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-700'
-                                    }`}>
+                                    <span className={`text-[10px] font-black px-2 py-0.2 rounded-full uppercase ${skip.status === 'approved' ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-700'
+                                      }`}>
                                       {skip.status || 'approved'}
                                     </span>
                                   </div>
@@ -13955,11 +13808,10 @@ export default function AdminPanel() {
                   <button
                     type="button"
                     onClick={() => setManualSkipForm(prev => ({ ...prev, mealType: 'lunch' }))}
-                    className={`p-3 rounded-2xl border-2 text-left transition cursor-pointer ${
-                      manualSkipForm.mealType === 'lunch'
+                    className={`p-3 rounded-2xl border-2 text-left transition cursor-pointer ${manualSkipForm.mealType === 'lunch'
                         ? 'border-[#B91C1C] bg-red-50/70 shadow-xs'
                         : 'border-slate-200 hover:border-slate-300 bg-white'
-                    }`}
+                      }`}
                   >
                     <div className="flex items-center gap-2 mb-1">
                       <Sun size={16} className="text-amber-500" />
@@ -13971,11 +13823,10 @@ export default function AdminPanel() {
                   <button
                     type="button"
                     onClick={() => setManualSkipForm(prev => ({ ...prev, mealType: 'dinner' }))}
-                    className={`p-3 rounded-2xl border-2 text-left transition cursor-pointer ${
-                      manualSkipForm.mealType === 'dinner'
+                    className={`p-3 rounded-2xl border-2 text-left transition cursor-pointer ${manualSkipForm.mealType === 'dinner'
                         ? 'border-[#B91C1C] bg-red-50/70 shadow-xs'
                         : 'border-slate-200 hover:border-slate-300 bg-white'
-                    }`}
+                      }`}
                   >
                     <div className="flex items-center gap-2 mb-1">
                       <Moon size={16} className="text-indigo-500" />
@@ -14652,13 +14503,12 @@ export default function AdminPanel() {
                     return (
                       <div
                         key={box.id || idx}
-                        className={`p-4 rounded-2xl border-2 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-2xs ${
-                          isDelivered
+                        className={`p-4 rounded-2xl border-2 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-2xs ${isDelivered
                             ? 'bg-emerald-50/30 border-emerald-200/80'
                             : box.status === 'dispatched' || box.status === 'on-route'
-                            ? 'bg-blue-50/30 border-blue-200/80'
-                            : 'bg-white border-slate-200/90 hover:border-red-200'
-                        }`}
+                              ? 'bg-blue-50/30 border-blue-200/80'
+                              : 'bg-white border-slate-200/90 hover:border-red-200'
+                          }`}
                       >
                         {/* Left: Stop Number & Box ID & Student Details */}
                         <div className="flex items-start gap-3">
@@ -14671,9 +14521,8 @@ export default function AdminPanel() {
                                 {box.id}
                               </span>
                               <h4 className="font-black text-sm text-slate-900">{box.student}</h4>
-                              <span className={`text-[10px] font-black px-2 py-0.5 rounded-md ${
-                                isLunch ? 'bg-amber-100 text-amber-900' : 'bg-indigo-100 text-indigo-900'
-                              }`}>
+                              <span className={`text-[10px] font-black px-2 py-0.5 rounded-md ${isLunch ? 'bg-amber-100 text-amber-900' : 'bg-indigo-100 text-indigo-900'
+                                }`}>
                                 {isLunch ? '☀️ Lunch Box' : '🌙 Dinner Box'}
                               </span>
                             </div>
@@ -14715,15 +14564,14 @@ export default function AdminPanel() {
                           <select
                             value={box.status || 'preparing'}
                             onChange={e => updateDispatchStatus(box.id, e.target.value)}
-                            className={`px-3 py-1.5 rounded-xl text-xs font-black outline-none border cursor-pointer transition ${
-                              isDelivered
+                            className={`px-3 py-1.5 rounded-xl text-xs font-black outline-none border cursor-pointer transition ${isDelivered
                                 ? 'bg-emerald-100 border-emerald-300 text-emerald-950'
                                 : box.status === 'dispatched' || box.status === 'on-route'
-                                ? 'bg-blue-100 border-blue-300 text-blue-950'
-                                : box.status === 'packed'
-                                ? 'bg-purple-100 border-purple-300 text-purple-950'
-                                : 'bg-amber-100 border-amber-300 text-amber-950'
-                            }`}
+                                  ? 'bg-blue-100 border-blue-300 text-blue-950'
+                                  : box.status === 'packed'
+                                    ? 'bg-purple-100 border-purple-300 text-purple-950'
+                                    : 'bg-amber-100 border-amber-300 text-amber-950'
+                              }`}
                           >
                             <option value="preparing">🍳 Preparing</option>
                             <option value="packed">📦 Packed</option>
@@ -14774,11 +14622,10 @@ export default function AdminPanel() {
       {rateModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fade-in">
           <div className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden">
-            <div className={`p-5 text-white flex justify-between items-center transition-colors ${
-              quickRateType === 'mess'
+            <div className={`p-5 text-white flex justify-between items-center transition-colors ${quickRateType === 'mess'
                 ? 'bg-gradient-to-r from-[#991B1B] via-[#B91C1C] to-red-600'
                 : 'bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900'
-            }`}>
+              }`}>
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-xs flex items-center justify-center text-xl font-black">
                   {quickRateType === 'mess' ? '🍱' : '⚡'}
@@ -14814,11 +14661,10 @@ export default function AdminPanel() {
                       setQuickRateType('mess');
                       setQuickRateInput(deliveryRates.messPerBoxRate || 25);
                     }}
-                    className={`py-2 px-3 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center gap-1.5 ${
-                      quickRateType === 'mess'
+                    className={`py-2 px-3 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center gap-1.5 ${quickRateType === 'mess'
                         ? 'bg-amber-500 text-white shadow-xs'
                         : 'text-slate-600 hover:text-slate-900'
-                    }`}
+                      }`}
                   >
                     <span>🍱 Mess Tiffin (/box)</span>
                   </button>
@@ -14828,11 +14674,10 @@ export default function AdminPanel() {
                       setQuickRateType('instant');
                       setQuickRateInput(deliveryRates.instantPerOrderRate || 40);
                     }}
-                    className={`py-2 px-3 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center gap-1.5 ${
-                      quickRateType === 'instant'
+                    className={`py-2 px-3 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center gap-1.5 ${quickRateType === 'instant'
                         ? 'bg-blue-600 text-white shadow-xs'
                         : 'text-slate-600 hover:text-slate-900'
-                    }`}
+                      }`}
                   >
                     <Zap size={12} />
                     <span>⚡ Instant Food (/order)</span>
@@ -14851,9 +14696,8 @@ export default function AdminPanel() {
                     min="0"
                     value={quickRateInput}
                     onChange={e => setQuickRateInput(Math.max(0, Number(e.target.value)))}
-                    className={`w-full px-4 py-2.5 bg-slate-50 border-2 rounded-xl text-lg font-black text-slate-900 outline-none focus:bg-white transition ${
-                      quickRateType === 'mess' ? 'border-[#B91C1C]' : 'border-slate-800'
-                    }`}
+                    className={`w-full px-4 py-2.5 bg-slate-50 border-2 rounded-xl text-lg font-black text-slate-900 outline-none focus:bg-white transition ${quickRateType === 'mess' ? 'border-[#B91C1C]' : 'border-slate-800'
+                      }`}
                     autoFocus
                   />
                   <span className="text-xs font-bold text-slate-500">
@@ -14873,11 +14717,10 @@ export default function AdminPanel() {
                       key={val}
                       type="button"
                       onClick={() => setQuickRateInput(val)}
-                      className={`px-3 py-1 rounded-xl text-xs font-black transition cursor-pointer ${
-                        quickRateInput === val
+                      className={`px-3 py-1 rounded-xl text-xs font-black transition cursor-pointer ${quickRateInput === val
                           ? (quickRateType === 'mess' ? 'bg-[#B91C1C] text-white shadow-xs' : 'bg-slate-900 text-white shadow-xs')
                           : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
-                      }`}
+                        }`}
                     >
                       ₹{val} {val === (quickRateType === 'mess' ? 25 : 40) ? '(Standard)' : ''}
                     </button>
@@ -14886,16 +14729,14 @@ export default function AdminPanel() {
               </div>
 
               {/* Bulk Apply Checkbox */}
-              <label className={`flex items-start gap-3 p-3 rounded-2xl border cursor-pointer ${
-                quickRateType === 'mess' ? 'bg-red-50/60 border-red-200/80' : 'bg-slate-50 border-slate-200'
-              }`}>
+              <label className={`flex items-start gap-3 p-3 rounded-2xl border cursor-pointer ${quickRateType === 'mess' ? 'bg-red-50/60 border-red-200/80' : 'bg-slate-50 border-slate-200'
+                }`}>
                 <input
                   type="checkbox"
                   checked={quickApplyToAll}
                   onChange={e => setQuickApplyToAll(e.target.checked)}
-                  className={`w-4 h-4 mt-0.5 rounded ${
-                    quickRateType === 'mess' ? 'text-[#B91C1C] focus:ring-red-400' : 'text-slate-900 focus:ring-slate-400'
-                  }`}
+                  className={`w-4 h-4 mt-0.5 rounded ${quickRateType === 'mess' ? 'text-[#B91C1C] focus:ring-red-400' : 'text-slate-900 focus:ring-slate-400'
+                    }`}
                 />
                 <div>
                   <p className="text-xs font-black text-slate-900">
@@ -14930,11 +14771,10 @@ export default function AdminPanel() {
                     }
                     handleSaveDeliveryRates(updated, quickApplyToAll, quickRateType);
                   }}
-                  className={`px-5 py-2 disabled:opacity-50 text-white font-black text-xs rounded-xl shadow-md shadow-red-950/20 transition flex items-center gap-1.5 cursor-pointer ${
-                    quickRateType === 'mess'
+                  className={`px-5 py-2 disabled:opacity-50 text-white font-black text-xs rounded-xl shadow-md shadow-red-950/20 transition flex items-center gap-1.5 cursor-pointer ${quickRateType === 'mess'
                       ? 'bg-gradient-to-r from-[#991B1B] via-[#B91C1C] to-red-600 hover:from-red-800 hover:to-[#B91C1C]'
                       : 'bg-gradient-to-r from-slate-900 to-slate-800 hover:bg-slate-950'
-                  }`}
+                    }`}
                 >
                   {isSavingRates ? <RefreshCw size={13} className="animate-spin" /> : <CheckCircle2 size={13} />}
                   <span>Save &amp; Apply Rate</span>

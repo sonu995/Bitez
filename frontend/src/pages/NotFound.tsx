@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Home, UtensilsCrossed, MapPin, ArrowLeft, HelpCircle, Compass } from 'lucide-react';
+import { Home, UtensilsCrossed, MapPin, ArrowLeft, HelpCircle } from 'lucide-react';
 
 const NotFound: React.FC = () => {
   const navigate = useNavigate();

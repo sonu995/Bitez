@@ -5,6 +5,7 @@ export { default as Header } from './Header';
 export { default as Footer } from './Footer';
 export { default as MobileBottomNav } from './MobileBottomNav';
 export { default as TiffinMateLogo } from './TiffinMateLogo';
+export { default as ErrorBoundary } from './ErrorBoundary';
 
 // Modal & Form Components
 export { default as LocationModal } from './LocationModal';

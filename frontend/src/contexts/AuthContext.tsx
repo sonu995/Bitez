@@ -1,26 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { authAPI, walletAPI, subscriptionsAPI } from '../services/api';
-
-interface User {
-  id: string;
-  name: string;
-  email: string;
-  phone: string;
-  role: 'customer' | 'admin' | 'delivery';
-  walletBalance: number;
-  deliveryAddress?: string;
-  hostel?: string;
-  room?: string;
-  dietPreference?: string;
-  activeSubscription?: string | null | any;
-  subscription?: {
-    id: string;
-    plan: string;
-    remainingMeals: number;
-    expiryDate: string;
-    status?: string;
-  };
-}
+import { User } from '../types';
 
 interface AuthContextType {
   user: User | null;
@@ -111,6 +91,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setUserSubscription(null);
       setIsLoading(false);
     }
+
+    const handleUnauthorized = () => {
+      logout();
+    };
+    window.addEventListener('bitez:unauthorized', handleUnauthorized);
+    return () => window.removeEventListener('bitez:unauthorized', handleUnauthorized);
   }, []);
 
   const login = async (email: string, password: string) => {

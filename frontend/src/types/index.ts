@@ -93,6 +93,18 @@ export interface ExtraItem {
   isAvailable?: boolean;
 }
 
+export interface CartItem {
+  id: string;
+  name: string;
+  price: number;
+  quantity: number;
+  image: string;
+  restaurant: string;
+  isVeg: boolean;
+  isExtra?: boolean;
+  mealSlot?: string;
+}
+
 export interface Subscription {
   id: string;
   _id?: string;

@@ -1,16 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-
-export interface CartItem {
-  id: string;
-  name: string;
-  price: number;
-  quantity: number;
-  image: string;
-  restaurant: string;
-  isVeg: boolean;
-  isExtra?: boolean;
-  mealSlot?: string;
-}
+import { CartItem } from '../types';
+export type { CartItem };
 
 interface CartContextType {
   items: CartItem[];
