@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
+const { JWT_SECRET, JWT_EXPIRE } = require('../config/env');
 const Order = require('../models/Order');
 const Subscription = require('../models/Subscription');
 const Complaint = require('../models/Complaint');
@@ -41,8 +42,8 @@ router.post('/quick-login', async (req, res) => {
     }
     const token = jwt.sign(
       { id: admin._id || admin.id, role: admin.role },
-      process.env.JWT_SECRET || 'mess_app_super_secret_jwt_key_2024',
-      { expiresIn: '30d' }
+      JWT_SECRET,
+      { expiresIn: JWT_EXPIRE }
     );
     res.json({
       success: true,

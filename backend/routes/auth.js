@@ -2,13 +2,11 @@ const express = require('express');
 const router = express.Router();
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
+const { JWT_SECRET, JWT_EXPIRE } = require('../config/env');
 
 const { protect } = require('../middleware/auth');
 
 // Generate JWT token
-const JWT_SECRET = process.env.JWT_SECRET || 'bitez_super_secret_jwt_key_2026';
-const JWT_EXPIRE = process.env.JWT_EXPIRE || '30d';
-
 const generateToken = (id) => {
   return jwt.sign({ id }, JWT_SECRET, { expiresIn: JWT_EXPIRE });
 };

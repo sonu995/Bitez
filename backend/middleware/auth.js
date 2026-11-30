@@ -1,5 +1,6 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
+const { JWT_SECRET } = require('../config/env');
 
 // Protect routes — verify JWT Authentication
 const protect = async (req, res, next) => {
@@ -17,7 +18,6 @@ const protect = async (req, res, next) => {
   }
 
   try {
-    const JWT_SECRET = process.env.JWT_SECRET || 'bitez_super_secret_jwt_key_2026';
     const decoded = jwt.verify(token, JWT_SECRET);
     const user = await User.findById(decoded.id).select('-password');
     if (!user) {

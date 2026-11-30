@@ -1,14 +1,11 @@
 const express = require('express');
 const cors = require('cors');
-const dotenv = require('dotenv');
 const path = require('path');
+const { PORT } = require('./config/env');
 const connectDB = require('./config/db');
 const { apiLimiter, authLimiter } = require('./middleware/rateLimiter');
+const { errorHandler, notFoundHandler } = require('./middleware/errorHandler');
 const { initMidnightCron } = require('./cron/midnightJobs');
-
-// Load env vars
-dotenv.config({ path: path.join(__dirname, '.env') });
-dotenv.config();
 
 // Connect to MongoDB
 connectDB();
@@ -132,20 +129,11 @@ app.get(['/', '/health', '/api/health'], (req, res) => {
 });
 
 // 404 handler
-app.use((req, res) => {
-  res.status(404).json({ success: false, message: `Route ${req.originalUrl} not found` });
-});
+app.use(notFoundHandler);
 
 // Global error handler
-app.use((err, req, res, next) => {
-  console.error(`[CRITICAL 500] ${req.method} ${req.originalUrl}:`, err.stack || err.message);
-  try {
-    fs.appendFileSync(path.join(__dirname, 'server_errors.log'), `[${new Date().toISOString()}] [CRITICAL 500] ${req.method} ${req.originalUrl}\n${err.stack || err.message}\n`);
-  } catch (e) {}
-  res.status(500).json({ success: false, message: err.message || 'Server Error' });
-});
+app.use(errorHandler);
 
-const PORT = process.env.PORT || 5000;
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`🚀 Server running on http://0.0.0.0:${PORT} (port ${PORT})`);
   // Initialize automated midnight scheduler
