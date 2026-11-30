@@ -724,8 +724,8 @@ const Subscriptions = () => {
                 Mess Dashboard
               </span>
               <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-bold text-[11px] ${isPaused
-                  ? 'bg-amber-50 text-amber-800 border border-amber-200'
-                  : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                ? 'bg-amber-50 text-amber-800 border border-amber-200'
+                : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                 }`}>
                 <span className={`w-2 h-2 rounded-full ${isPaused ? 'bg-amber-400' : 'bg-emerald-500 animate-pulse'}`}></span>
                 {isPaused ? 'Deliveries Paused' : 'Live Active Dispatch'}
@@ -847,8 +847,8 @@ const Subscriptions = () => {
 
                 <div className="flex items-center gap-2">
                   <span className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-black tracking-wider uppercase border shadow-2xs ${isPaused
-                      ? 'bg-amber-50 text-amber-800 border-amber-200'
-                      : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                    ? 'bg-amber-50 text-amber-800 border-amber-200'
+                    : 'bg-emerald-50 text-emerald-700 border-emerald-200'
                     }`}>
                     <span className={`w-2 h-2 rounded-full ${isPaused ? 'bg-amber-400' : 'bg-emerald-500 animate-pulse'}`} />
                     {isPaused ? '⏸️ PAUSED' : '🟢 ACTIVE & PACKING'}
@@ -993,8 +993,8 @@ const Subscriptions = () => {
 
               {/* Breakfast Shift */}
               <div className={`bg-white rounded-3xl border p-5 transition-all shadow-2xs relative ${activeShiftName === 'breakfast'
-                  ? 'border-2 border-orange-500 shadow-md shadow-orange-500/10'
-                  : 'border-slate-200/80 hover:border-orange-200'
+                ? 'border-2 border-orange-500 shadow-md shadow-orange-500/10'
+                : 'border-slate-200/80 hover:border-orange-200'
                 }`}>
                 {activeShiftName === 'breakfast' && (
                   <span className="absolute -top-2.5 right-4 bg-gradient-to-r from-orange-500 to-amber-500 text-white text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full shadow-2xs">
@@ -1012,10 +1012,10 @@ const Subscriptions = () => {
                     </div>
                   </div>
                   <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full ${currentMins >= 570
-                      ? 'bg-slate-100 text-slate-600'
-                      : mealsPerDay === 3
-                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                        : 'bg-orange-50 text-orange-600 border border-orange-200'
+                    ? 'bg-slate-100 text-slate-600'
+                    : mealsPerDay === 3
+                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                      : 'bg-orange-50 text-orange-600 border border-orange-200'
                     }`}>
                     {currentMins >= 570 ? 'Served' : mealsPerDay === 3 ? 'Included' : 'Add-on'}
                   </span>
@@ -1052,8 +1052,8 @@ const Subscriptions = () => {
 
               {/* Lunch Shift */}
               <div className={`bg-white rounded-3xl border p-5 transition-all shadow-2xs relative ${activeShiftName === 'lunch'
-                  ? 'border-2 border-orange-500 shadow-md shadow-orange-500/10'
-                  : 'border-slate-200/80 hover:border-orange-200'
+                ? 'border-2 border-orange-500 shadow-md shadow-orange-500/10'
+                : 'border-slate-200/80 hover:border-orange-200'
                 }`}>
                 {activeShiftName === 'lunch' && (
                   <span className="absolute -top-2.5 right-4 bg-gradient-to-r from-orange-500 to-amber-500 text-white text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full shadow-2xs">
@@ -1071,12 +1071,12 @@ const Subscriptions = () => {
                     </div>
                   </div>
                   <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full ${currentMins >= 900
-                      ? 'bg-slate-100 text-slate-600'
-                      : currentMins >= 750
-                        ? 'bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-2xs animate-pulse'
-                        : !isLunchCutoffPassed
-                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                          : 'bg-amber-50 text-amber-800 border border-amber-200'
+                    ? 'bg-slate-100 text-slate-600'
+                    : currentMins >= 750
+                      ? 'bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-2xs animate-pulse'
+                      : !isLunchCutoffPassed
+                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                        : 'bg-amber-50 text-amber-800 border border-amber-200'
                     }`}>
                     {currentMins >= 900
                       ? 'Delivered'
@@ -1112,8 +1112,8 @@ const Subscriptions = () => {
 
               {/* Dinner Shift — Warm Twilight Amber */}
               <div className={`bg-white rounded-3xl border p-5 transition-all shadow-2xs relative ${activeShiftName === 'dinner'
-                  ? 'border-2 border-orange-500 shadow-md shadow-orange-500/10'
-                  : 'border-slate-200/80 hover:border-orange-200'
+                ? 'border-2 border-orange-500 shadow-md shadow-orange-500/10'
+                : 'border-slate-200/80 hover:border-orange-200'
                 }`}>
                 {activeShiftName === 'dinner' && (
                   <span className="absolute -top-2.5 right-4 bg-gradient-to-r from-orange-500 to-amber-500 text-white text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full shadow-2xs">
@@ -1131,12 +1131,12 @@ const Subscriptions = () => {
                     </div>
                   </div>
                   <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full ${currentMins >= 1320
-                      ? 'bg-slate-100 text-slate-600'
-                      : currentMins >= 1170
-                        ? 'bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-2xs animate-pulse'
-                        : !isDinnerCutoffPassed
-                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                          : 'bg-amber-50 text-amber-800 border border-amber-200'
+                    ? 'bg-slate-100 text-slate-600'
+                    : currentMins >= 1170
+                      ? 'bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-2xs animate-pulse'
+                      : !isDinnerCutoffPassed
+                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                        : 'bg-amber-50 text-amber-800 border border-amber-200'
                     }`}>
                     {currentMins >= 1320
                       ? 'Delivered'
@@ -1826,8 +1826,8 @@ const Subscriptions = () => {
                 onClick={() => scrollTrust('left')}
                 disabled={!canScrollTrustLeft}
                 className={`w-9 h-9 rounded-full border flex items-center justify-center transition-all ${canScrollTrustLeft
-                    ? 'border-stone-300 bg-white hover:bg-stone-100 text-stone-900 shadow-2xs active:scale-95 cursor-pointer'
-                    : 'border-stone-200 bg-stone-50 text-stone-300 cursor-not-allowed opacity-50'
+                  ? 'border-stone-300 bg-white hover:bg-stone-100 text-stone-900 shadow-2xs active:scale-95 cursor-pointer'
+                  : 'border-stone-200 bg-stone-50 text-stone-300 cursor-not-allowed opacity-50'
                   }`}
                 title="Scroll Left"
                 aria-label="Previous card"
@@ -1839,8 +1839,8 @@ const Subscriptions = () => {
                 onClick={() => scrollTrust('right')}
                 disabled={!canScrollTrustRight}
                 className={`w-9 h-9 rounded-full border flex items-center justify-center transition-all ${canScrollTrustRight
-                    ? 'border-stone-300 bg-white hover:bg-stone-100 text-stone-900 shadow-2xs active:scale-95 cursor-pointer'
-                    : 'border-stone-200 bg-stone-50 text-stone-300 cursor-not-allowed opacity-50'
+                  ? 'border-stone-300 bg-white hover:bg-stone-100 text-stone-900 shadow-2xs active:scale-95 cursor-pointer'
+                  : 'border-stone-200 bg-stone-50 text-stone-300 cursor-not-allowed opacity-50'
                   }`}
                 title="Scroll Right"
                 aria-label="Next card"
@@ -2089,8 +2089,8 @@ const Subscriptions = () => {
                 {/* Extra Addon Notification Banner */}
                 {extraNotification && (
                   <div className={`mt-6 p-3.5 rounded-xl flex items-center justify-between gap-4 max-w-xl mx-auto shadow-xs animate-fade-in ${extraNotification.type === 'success'
-                      ? 'bg-emerald-50 border border-emerald-200 text-emerald-900'
-                      : 'bg-amber-50 border border-amber-200 text-amber-900'
+                    ? 'bg-emerald-50 border border-emerald-200 text-emerald-900'
+                    : 'bg-amber-50 border border-amber-200 text-amber-900'
                     }`}>
                     <div className="flex items-center gap-2">
                       <CheckCircle2 className={`w-4 h-4 shrink-0 ${extraNotification.type === 'success' ? 'text-emerald-600' : 'text-[#B91C1C]'}`} />
@@ -2185,8 +2185,8 @@ const Subscriptions = () => {
                 <div
                   key={i}
                   className={`rounded-xl transition overflow-hidden border ${isOpen
-                      ? 'bg-stone-50/60 border-stone-300 shadow-xs'
-                      : 'bg-white hover:bg-stone-50/40 border-stone-200'
+                    ? 'bg-stone-50/60 border-stone-300 shadow-xs'
+                    : 'bg-white hover:bg-stone-50/40 border-stone-200'
                     }`}
                 >
                   <button
@@ -2211,8 +2211,8 @@ const Subscriptions = () => {
                     </div>
 
                     <div className={`w-7 h-7 rounded-full flex items-center justify-center transition shrink-0 ${isOpen
-                        ? 'bg-[#B91C1C] text-white rotate-180'
-                        : 'bg-stone-100 text-stone-500 group-hover:text-stone-900'
+                      ? 'bg-[#B91C1C] text-white rotate-180'
+                      : 'bg-stone-100 text-stone-500 group-hover:text-stone-900'
                       }`}>
                       <ChevronDown className="w-4 h-4" />
                     </div>
@@ -2725,8 +2725,8 @@ const Subscriptions = () => {
                       type="button"
                       onClick={() => setHostel(h)}
                       className={`py-1.5 px-2.5 rounded-xl text-xs font-bold transition-all border text-left cursor-pointer ${hostel === h
-                          ? 'bg-[#B91C1C] text-white border-[#B91C1C] shadow-xs'
-                          : 'bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100'
+                        ? 'bg-[#B91C1C] text-white border-[#B91C1C] shadow-xs'
+                        : 'bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100'
                         }`}
                     >
                       {h}
@@ -2798,8 +2798,8 @@ const Subscriptions = () => {
                       type="button"
                       onClick={() => setDietPreference(d.key)}
                       className={`py-1.5 px-2 rounded-xl text-xs font-bold transition-all border text-left cursor-pointer ${dietPreference === d.key
-                          ? 'bg-[#B91C1C] text-white border-[#B91C1C] shadow-xs'
-                          : 'bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100'
+                        ? 'bg-[#B91C1C] text-white border-[#B91C1C] shadow-xs'
+                        : 'bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100'
                         }`}
                     >
                       {d.label}
@@ -2823,8 +2823,8 @@ const Subscriptions = () => {
                       type="button"
                       onClick={() => setPaymentMethod(p.key)}
                       className={`py-1.5 px-1.5 rounded-xl text-[11px] font-bold transition-all border text-center cursor-pointer truncate ${paymentMethod === p.key
-                          ? 'bg-stone-900 text-white border-stone-900'
-                          : 'bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100'
+                        ? 'bg-stone-900 text-white border-stone-900'
+                        : 'bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100'
                         }`}
                     >
                       {p.label}

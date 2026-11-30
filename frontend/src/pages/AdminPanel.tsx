@@ -2780,8 +2780,8 @@ export default function AdminPanel() {
                 type="button"
                 onClick={() => setRateSectionTab('mess')}
                 className={`px-4 py-2 rounded-xl text-xs font-black transition cursor-pointer flex items-center gap-2 ${rateSectionTab === 'mess'
-                    ? 'bg-amber-500 text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-amber-500 text-white shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
                   }`}
               >
                 <span>🍱 Mess Delivery Rates (Tiffins)</span>
@@ -2795,8 +2795,8 @@ export default function AdminPanel() {
                 type="button"
                 onClick={() => setRateSectionTab('instant')}
                 className={`px-4 py-2 rounded-xl text-xs font-black transition cursor-pointer flex items-center gap-2 ${rateSectionTab === 'instant'
-                    ? 'bg-blue-600 text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-blue-600 text-white shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
                   }`}
               >
                 <Zap size={13} />
@@ -2811,8 +2811,8 @@ export default function AdminPanel() {
                 type="button"
                 onClick={() => setRateSectionTab('all')}
                 className={`px-4 py-2 rounded-xl text-xs font-black transition cursor-pointer flex items-center gap-2 ${rateSectionTab === 'all'
-                    ? 'bg-slate-900 text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-slate-900 text-white shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
                   }`}
               >
                 <span>⚖️ Dual View (Both Side-by-Side)</span>
@@ -4249,10 +4249,10 @@ export default function AdminPanel() {
 
                       <td className="py-3 px-3">
                         <span className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase ${r.status === 'available'
-                            ? 'bg-emerald-100 text-emerald-800'
-                            : r.status === 'on-route'
-                              ? 'bg-blue-100 text-blue-800'
-                              : 'bg-slate-100 text-slate-700'
+                          ? 'bg-emerald-100 text-emerald-800'
+                          : r.status === 'on-route'
+                            ? 'bg-blue-100 text-blue-800'
+                            : 'bg-slate-100 text-slate-700'
                           }`}>
                           {r.status || 'offline'}
                         </span>
@@ -5143,10 +5143,10 @@ export default function AdminPanel() {
                             setMobileMenuOpen(false);
                           }}
                           className={`w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer group ${isActive
-                              ? 'bg-[#B91C1C] text-white shadow-sm font-black'
-                              : isAlert
-                                ? 'bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 shadow-2xs'
-                                : 'text-slate-600 hover:text-[#B91C1C] hover:bg-red-50/70'
+                            ? 'bg-[#B91C1C] text-white shadow-sm font-black'
+                            : isAlert
+                              ? 'bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 shadow-2xs'
+                              : 'text-slate-600 hover:text-[#B91C1C] hover:bg-red-50/70'
                             }`}
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
@@ -5165,10 +5165,10 @@ export default function AdminPanel() {
                           {badge !== null && (
                             <span
                               className={`text-[10px] font-black px-1.5 py-0.2 rounded-full shrink-0 ${isActive
-                                  ? 'bg-white/20 text-white'
-                                  : isAlert
-                                    ? 'bg-amber-500 text-white shadow-xs animate-pulse font-black'
-                                    : 'bg-slate-100 text-slate-700 border border-slate-200'
+                                ? 'bg-white/20 text-white'
+                                : isAlert
+                                  ? 'bg-amber-500 text-white shadow-xs animate-pulse font-black'
+                                  : 'bg-slate-100 text-slate-700 border border-slate-200'
                                 }`}
                             >
                               {badge}
@@ -5588,8 +5588,8 @@ export default function AdminPanel() {
                                 <span className="font-extrabold text-slate-900 text-sm">{route.name}</span>
                                 <span
                                   className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-full ${route.status === 'completed'
-                                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                      : 'bg-blue-50 text-blue-700 border border-blue-200'
+                                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                    : 'bg-blue-50 text-blue-700 border border-blue-200'
                                     }`}
                                 >
                                   {route.status}
@@ -5796,8 +5796,8 @@ export default function AdminPanel() {
                             <div
                               key={skip.id || skip._id}
                               className={`p-3 rounded-xl border text-xs transition ${isPending
-                                  ? 'bg-amber-50/70 border-amber-200 text-amber-950 shadow-2xs'
-                                  : 'bg-white border-slate-200 text-slate-800'
+                                ? 'bg-amber-50/70 border-amber-200 text-amber-950 shadow-2xs'
+                                : 'bg-white border-slate-200 text-slate-800'
                                 }`}
                             >
                               <div className="flex justify-between items-start gap-2">
@@ -5816,10 +5816,10 @@ export default function AdminPanel() {
                                 <div className="text-right shrink-0">
                                   <span
                                     className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${isPending
-                                        ? 'bg-amber-500 text-white animate-pulse'
-                                        : skip.status === 'approved'
-                                          ? 'bg-emerald-100 text-emerald-800'
-                                          : 'bg-rose-100 text-rose-800'
+                                      ? 'bg-amber-500 text-white animate-pulse'
+                                      : skip.status === 'approved'
+                                        ? 'bg-emerald-100 text-emerald-800'
+                                        : 'bg-rose-100 text-rose-800'
                                       }`}
                                   >
                                     {skip.status || 'Pending'}
@@ -6006,10 +6006,10 @@ export default function AdminPanel() {
 
                             <span
                               className={`text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full ${zone.status === 'active'
-                                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                  : zone.status === 'busy'
-                                    ? 'bg-amber-50 text-amber-700 border border-amber-200'
-                                    : 'bg-slate-100 text-slate-600'
+                                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                : zone.status === 'busy'
+                                  ? 'bg-amber-50 text-amber-700 border border-amber-200'
+                                  : 'bg-slate-100 text-slate-600'
                                 }`}
                             >
                               {zone.status}
@@ -6400,8 +6400,8 @@ export default function AdminPanel() {
                       type="button"
                       onClick={() => setDispatchViewMode('live')}
                       className={`px-4 py-2 rounded-lg text-xs font-black transition flex items-center gap-2 cursor-pointer ${dispatchViewMode === 'live'
-                          ? 'bg-[#B91C1C] text-white shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900'
+                        ? 'bg-[#B91C1C] text-white shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
                         }`}
                     >
                       <Truck size={14} />
@@ -6419,8 +6419,8 @@ export default function AdminPanel() {
                         fetchDispatchHistory();
                       }}
                       className={`px-4 py-2 rounded-lg text-xs font-black transition flex items-center gap-2 cursor-pointer ${dispatchViewMode === 'history'
-                          ? 'bg-slate-900 text-white shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900'
+                        ? 'bg-slate-900 text-white shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
                         }`}
                     >
                       <History size={14} />
@@ -6573,8 +6573,8 @@ export default function AdminPanel() {
                                 setHistoryTimeframe(tf.key as any);
                               }}
                               className={`px-3 py-1.5 rounded-lg text-xs font-black transition cursor-pointer ${isActive
-                                  ? 'bg-[#B91C1C] text-white shadow-xs'
-                                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
+                                ? 'bg-[#B91C1C] text-white shadow-xs'
+                                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
                                 }`}
                             >
                               {tf.label}
@@ -6795,8 +6795,8 @@ export default function AdminPanel() {
                                 key={r.name}
                                 onClick={() => setHistoryRiderFilter(isSelected ? 'All' : r.name)}
                                 className={`p-3.5 rounded-2xl border-2 transition cursor-pointer flex flex-col justify-between gap-2 shadow-2xs hover:shadow-xs ${isSelected
-                                    ? 'bg-red-50/80 border-[#B91C1C] ring-2 ring-red-200'
-                                    : 'bg-slate-50 border-slate-200 hover:border-red-300'
+                                  ? 'bg-red-50/80 border-[#B91C1C] ring-2 ring-red-200'
+                                  : 'bg-slate-50 border-slate-200 hover:border-red-300'
                                   }`}
                               >
                                 <div className="flex items-start justify-between">
@@ -6893,10 +6893,10 @@ export default function AdminPanel() {
                               <div
                                 key={dm.date}
                                 className={`p-4 rounded-2xl border-2 transition flex flex-col justify-between gap-3 shadow-2xs hover:shadow-xs ${dm.isToday
-                                    ? 'bg-red-50/60 border-red-300 ring-2 ring-red-200'
-                                    : dm.isYesterday
-                                      ? 'bg-blue-50/40 border-blue-300'
-                                      : 'bg-white border-slate-200 hover:border-slate-300'
+                                  ? 'bg-red-50/60 border-red-300 ring-2 ring-red-200'
+                                  : dm.isYesterday
+                                    ? 'bg-blue-50/40 border-blue-300'
+                                    : 'bg-white border-slate-200 hover:border-slate-300'
                                   }`}
                               >
                                 <div>
@@ -7136,8 +7136,8 @@ export default function AdminPanel() {
                                             <span>{item.date || (item.createdAt ? item.createdAt.slice(0, 10) : 'Today')}</span>
                                           </div>
                                           <span className={`inline-flex items-center gap-1 text-[10px] font-black px-1.5 py-0.2 rounded mt-0.5 ${(item.slot || '').toLowerCase().includes('lunch')
-                                              ? 'bg-amber-100 text-amber-900'
-                                              : 'bg-indigo-100 text-indigo-900'
+                                            ? 'bg-amber-100 text-amber-900'
+                                            : 'bg-indigo-100 text-indigo-900'
                                             }`}>
                                             {(item.slot || '').toLowerCase().includes('lunch') ? '☀️ Lunch' : '🌙 Dinner'}
                                           </span>
@@ -7330,8 +7330,8 @@ export default function AdminPanel() {
                           type="button"
                           onClick={() => setDispatchFilter('Breakfast')}
                           className={`px-3.5 py-2 rounded-lg text-xs font-black transition cursor-pointer flex items-center gap-2 ${dispatchFilter === 'Breakfast'
-                              ? 'bg-rose-500 text-white shadow-xs'
-                              : 'text-slate-600 hover:text-slate-900'
+                            ? 'bg-rose-500 text-white shadow-xs'
+                            : 'text-slate-600 hover:text-slate-900'
                             }`}
                         >
                           <span>🌅 Breakfast Shift</span>
@@ -7345,8 +7345,8 @@ export default function AdminPanel() {
                           type="button"
                           onClick={() => setDispatchFilter('Lunch')}
                           className={`px-3.5 py-2 rounded-lg text-xs font-black transition cursor-pointer flex items-center gap-2 ${dispatchFilter === 'Lunch'
-                              ? 'bg-amber-500 text-white shadow-xs'
-                              : 'text-slate-600 hover:text-slate-900'
+                            ? 'bg-amber-500 text-white shadow-xs'
+                            : 'text-slate-600 hover:text-slate-900'
                             }`}
                         >
                           <span>☀️ Lunch Shift</span>
@@ -7360,8 +7360,8 @@ export default function AdminPanel() {
                           type="button"
                           onClick={() => setDispatchFilter('Dinner')}
                           className={`px-3.5 py-2 rounded-lg text-xs font-black transition cursor-pointer flex items-center gap-2 ${dispatchFilter === 'Dinner'
-                              ? 'bg-indigo-600 text-white shadow-xs'
-                              : 'text-slate-600 hover:text-slate-900'
+                            ? 'bg-indigo-600 text-white shadow-xs'
+                            : 'text-slate-600 hover:text-slate-900'
                             }`}
                         >
                           <span>🌙 Dinner Shift</span>
@@ -7375,8 +7375,8 @@ export default function AdminPanel() {
                           type="button"
                           onClick={() => setDispatchFilter('All')}
                           className={`px-3.5 py-2 rounded-lg text-xs font-black transition cursor-pointer flex items-center gap-2 ${dispatchFilter === 'All'
-                              ? 'bg-slate-900 text-white shadow-xs'
-                              : 'text-slate-600 hover:text-slate-900'
+                            ? 'bg-slate-900 text-white shadow-xs'
+                            : 'text-slate-600 hover:text-slate-900'
                             }`}
                         >
                           <span>📦 All Shifts</span>
@@ -7431,8 +7431,8 @@ export default function AdminPanel() {
                             type="button"
                             onClick={() => setDispatchAssignMode('shift')}
                             className={`px-3 py-1.5 rounded-lg text-xs font-black transition flex items-center gap-1.5 cursor-pointer ${dispatchAssignMode === 'shift'
-                                ? 'bg-[#B91C1C] text-white shadow-xs'
-                                : 'text-slate-600 hover:text-slate-900'
+                              ? 'bg-[#B91C1C] text-white shadow-xs'
+                              : 'text-slate-600 hover:text-slate-900'
                               }`}
                           >
                             <Clock size={13} />
@@ -7442,8 +7442,8 @@ export default function AdminPanel() {
                             type="button"
                             onClick={() => setDispatchAssignMode('zone')}
                             className={`px-3 py-1.5 rounded-lg text-xs font-black transition flex items-center gap-1.5 cursor-pointer ${dispatchAssignMode === 'zone'
-                                ? 'bg-[#B91C1C] text-white shadow-xs'
-                                : 'text-slate-600 hover:text-slate-900'
+                              ? 'bg-[#B91C1C] text-white shadow-xs'
+                              : 'text-slate-600 hover:text-slate-900'
                               }`}
                           >
                             <MapPin size={13} />
@@ -7806,8 +7806,8 @@ export default function AdminPanel() {
                                 key={r.id}
                                 onClick={() => setDispatchRiderFilter(isFilterActive ? 'All' : r.name)}
                                 className={`border-2 rounded-2xl p-4 transition-all duration-200 cursor-pointer flex flex-col justify-between gap-3 shadow-xs hover:shadow-md ${isFilterActive
-                                    ? 'bg-red-50/70 border-[#B91C1C] ring-2 ring-red-400/30'
-                                    : 'bg-white border-slate-200/90 hover:border-red-300'
+                                  ? 'bg-red-50/70 border-[#B91C1C] ring-2 ring-red-400/30'
+                                  : 'bg-white border-slate-200/90 hover:border-red-300'
                                   }`}
                               >
                                 {/* Rider Header: Name, Vehicle, Phone & Duty */}
@@ -7843,20 +7843,20 @@ export default function AdminPanel() {
 
                                   {/* Duty Status Badge */}
                                   <span className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider flex items-center gap-1 shrink-0 ${r.dutyStatus === 'available'
-                                      ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
-                                      : r.dutyStatus === 'on-route'
-                                        ? 'bg-blue-100 text-blue-800 border border-blue-200'
-                                        : r.dutyStatus === 'busy'
-                                          ? 'bg-amber-100 text-amber-800 border border-amber-200'
-                                          : 'bg-slate-100 text-slate-700 border border-slate-200'
+                                    ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                                    : r.dutyStatus === 'on-route'
+                                      ? 'bg-blue-100 text-blue-800 border border-blue-200'
+                                      : r.dutyStatus === 'busy'
+                                        ? 'bg-amber-100 text-amber-800 border border-amber-200'
+                                        : 'bg-slate-100 text-slate-700 border border-slate-200'
                                     }`}>
                                     <span className={`w-1.5 h-1.5 rounded-full ${r.dutyStatus === 'available'
-                                        ? 'bg-emerald-500 animate-pulse'
-                                        : r.dutyStatus === 'on-route'
-                                          ? 'bg-blue-500 animate-pulse'
-                                          : r.dutyStatus === 'busy'
-                                            ? 'bg-amber-500'
-                                            : 'bg-slate-400'
+                                      ? 'bg-emerald-500 animate-pulse'
+                                      : r.dutyStatus === 'on-route'
+                                        ? 'bg-blue-500 animate-pulse'
+                                        : r.dutyStatus === 'busy'
+                                          ? 'bg-amber-500'
+                                          : 'bg-slate-400'
                                       }`} />
                                     {r.dutyStatus === 'available' ? 'Online' : r.dutyStatus === 'on-route' ? 'On Route' : r.dutyStatus === 'busy' ? 'Busy' : 'Offline'}
                                   </span>
@@ -7985,8 +7985,8 @@ export default function AdminPanel() {
                                       setDispatchRiderFilter(isFilterActive ? 'All' : r.name);
                                     }}
                                     className={`w-full py-1.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${isFilterActive
-                                        ? 'bg-slate-900 text-white shadow-xs'
-                                        : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                                      ? 'bg-slate-900 text-white shadow-xs'
+                                      : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
                                       }`}
                                   >
                                     {isFilterActive ? (
@@ -8011,8 +8011,8 @@ export default function AdminPanel() {
                             <div
                               onClick={() => setDispatchRiderFilter(dispatchRiderFilter === 'Unassigned' ? 'All' : 'Unassigned')}
                               className={`border-2 rounded-2xl p-4 transition-all duration-200 cursor-pointer flex flex-col justify-between gap-3 shadow-xs hover:shadow-md ${dispatchRiderFilter === 'Unassigned'
-                                  ? 'bg-amber-100/70 border-amber-600 ring-2 ring-amber-400/30'
-                                  : 'bg-amber-50/50 border-amber-300 hover:border-amber-400'
+                                ? 'bg-amber-100/70 border-amber-600 ring-2 ring-amber-400/30'
+                                : 'bg-amber-50/50 border-amber-300 hover:border-amber-400'
                                 }`}
                             >
                               <div className="flex items-start justify-between gap-2">
@@ -8072,8 +8072,8 @@ export default function AdminPanel() {
                                   setDispatchRiderFilter(dispatchRiderFilter === 'Unassigned' ? 'All' : 'Unassigned');
                                 }}
                                 className={`w-full py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${dispatchRiderFilter === 'Unassigned'
-                                    ? 'bg-amber-600 text-white shadow-xs'
-                                    : 'bg-amber-200/80 hover:bg-amber-300 text-amber-900'
+                                  ? 'bg-amber-600 text-white shadow-xs'
+                                  : 'bg-amber-200/80 hover:bg-amber-300 text-amber-900'
                                   }`}
                               >
                                 <Eye size={13} />
@@ -8161,8 +8161,8 @@ export default function AdminPanel() {
                             type="button"
                             onClick={() => setDispatchExtrasOnly(prev => !prev)}
                             className={`px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${dispatchExtrasOnly
-                                ? 'bg-gradient-to-r from-[#991B1B] to-red-600 text-white font-black shadow-xs'
-                                : 'bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100'
+                              ? 'bg-gradient-to-r from-[#991B1B] to-red-600 text-white font-black shadow-xs'
+                              : 'bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100'
                               }`}
                           >
                             <Sparkles size={13} />
@@ -8329,10 +8329,10 @@ export default function AdminPanel() {
                                   <tr
                                     key={item.id}
                                     className={`transition-colors ${isSelected
-                                        ? 'bg-red-50/60'
-                                        : item.isSkipped || item.isPaused
-                                          ? 'bg-rose-50/25 hover:bg-rose-50/40'
-                                          : 'hover:bg-slate-50/60'
+                                      ? 'bg-red-50/60'
+                                      : item.isSkipped || item.isPaused
+                                        ? 'bg-rose-50/25 hover:bg-rose-50/40'
+                                        : 'hover:bg-slate-50/60'
                                       }`}
                                   >
                                     {/* Checkbox */}
@@ -8418,10 +8418,10 @@ export default function AdminPanel() {
                                         <div className="flex items-center gap-1.5 flex-wrap">
                                           <span
                                             className={`font-black px-2 py-0.5 rounded text-[10px] ${item.slot.toLowerCase().includes('breakfast')
-                                                ? 'bg-rose-100 text-rose-900 border border-rose-200'
-                                                : item.slot.toLowerCase().includes('lunch')
-                                                  ? 'bg-amber-100 text-amber-900 border border-amber-200'
-                                                  : 'bg-indigo-100 text-indigo-900 border border-indigo-200'
+                                              ? 'bg-rose-100 text-rose-900 border border-rose-200'
+                                              : item.slot.toLowerCase().includes('lunch')
+                                                ? 'bg-amber-100 text-amber-900 border border-amber-200'
+                                                : 'bg-indigo-100 text-indigo-900 border border-indigo-200'
                                               }`}
                                           >
                                             {item.slot}
@@ -8442,8 +8442,8 @@ export default function AdminPanel() {
                                               type="button"
                                               onClick={() => handleToggleExtrasPacked(item)}
                                               className={`px-1.5 py-0.5 rounded text-[9px] font-black cursor-pointer transition border ${item.extrasPacked
-                                                  ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
-                                                  : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+                                                ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                                                : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
                                                 }`}
                                             >
                                               {item.extrasPacked ? '✓ Packed' : '☐ Pack'}
@@ -8469,8 +8469,8 @@ export default function AdminPanel() {
                                           value={item.rider ? item.rider.split('(')[0].trim() : 'Unassigned'}
                                           onChange={e => handleAssignDispatchRider(item.id, e.target.value)}
                                           className={`px-2.5 py-1.5 border rounded-xl text-xs font-black outline-none focus:ring-2 focus:ring-[#B91C1C] cursor-pointer transition max-w-[170px] truncate ${item.rider === 'Unassigned' || !item.rider
-                                              ? 'bg-amber-50 border-amber-300 text-amber-900 animate-pulse'
-                                              : 'bg-emerald-50 border-emerald-300 text-emerald-950 font-bold'
+                                            ? 'bg-amber-50 border-amber-300 text-amber-900 animate-pulse'
+                                            : 'bg-emerald-50 border-emerald-300 text-emerald-950 font-bold'
                                             }`}
                                           title="Select which rider delivers this tiffin and attached extra orders"
                                         >
@@ -8512,16 +8512,16 @@ export default function AdminPanel() {
                                         <div>
                                           <span
                                             className={`px-2.5 py-0.5 rounded-full font-black uppercase text-[10px] inline-flex items-center gap-1 ${item.status === 'delivered'
-                                                ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
-                                                : item.status === 'dispatched' || item.status === 'on-route'
-                                                  ? 'bg-blue-100 text-blue-800 border border-blue-200'
-                                                  : item.status === 'packed'
-                                                    ? 'bg-purple-100 text-purple-800 border border-purple-200'
-                                                    : item.isSkipped || item.status === 'skipped'
-                                                      ? 'bg-slate-200 text-slate-700 border border-slate-300'
-                                                      : item.isPaused || item.status === 'paused'
-                                                        ? 'bg-rose-100 text-rose-800 border border-rose-200'
-                                                        : 'bg-amber-100 text-amber-800 border border-amber-200'
+                                              ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                                              : item.status === 'dispatched' || item.status === 'on-route'
+                                                ? 'bg-blue-100 text-blue-800 border border-blue-200'
+                                                : item.status === 'packed'
+                                                  ? 'bg-purple-100 text-purple-800 border border-purple-200'
+                                                  : item.isSkipped || item.status === 'skipped'
+                                                    ? 'bg-slate-200 text-slate-700 border border-slate-300'
+                                                    : item.isPaused || item.status === 'paused'
+                                                      ? 'bg-rose-100 text-rose-800 border border-rose-200'
+                                                      : 'bg-amber-100 text-amber-800 border border-amber-200'
                                               }`}
                                           >
                                             {item.status === 'delivered' && '✓'}
@@ -8537,8 +8537,8 @@ export default function AdminPanel() {
                                             type="button"
                                             onClick={() => updateDispatchStatus(item.id, 'packed')}
                                             className={`px-2 py-0.5 text-[9px] font-bold rounded-lg cursor-pointer transition ${item.status === 'packed'
-                                                ? 'bg-purple-600 text-white font-black'
-                                                : 'bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200'
+                                              ? 'bg-purple-600 text-white font-black'
+                                              : 'bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200'
                                               }`}
                                             title="Mark Packed"
                                           >
@@ -8548,8 +8548,8 @@ export default function AdminPanel() {
                                             type="button"
                                             onClick={() => updateDispatchStatus(item.id, 'dispatched')}
                                             className={`px-2 py-0.5 text-[9px] font-bold rounded-lg cursor-pointer transition ${item.status === 'dispatched' || item.status === 'on-route'
-                                                ? 'bg-blue-600 text-white font-black'
-                                                : 'bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200'
+                                              ? 'bg-blue-600 text-white font-black'
+                                              : 'bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200'
                                               }`}
                                             title="Mark Dispatched"
                                           >
@@ -8559,8 +8559,8 @@ export default function AdminPanel() {
                                             type="button"
                                             onClick={() => updateDispatchStatus(item.id, 'delivered')}
                                             className={`px-2 py-0.5 text-[9px] font-bold rounded-lg cursor-pointer transition ${item.status === 'delivered'
-                                                ? 'bg-emerald-600 text-white font-black'
-                                                : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200'
+                                              ? 'bg-emerald-600 text-white font-black'
+                                              : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200'
                                               }`}
                                             title="Mark Delivered"
                                           >
@@ -8745,8 +8745,8 @@ export default function AdminPanel() {
                     <div
                       key={day}
                       className={`rounded-3xl p-5 transition flex flex-col justify-between relative overflow-hidden group ${isToday
-                          ? 'bg-gradient-to-b from-red-50/70 via-white to-white border-2 border-[#B91C1C] shadow-md ring-4 ring-red-500/10'
-                          : 'bg-white border border-slate-200/90 shadow-xs hover:shadow-md hover:border-slate-300'
+                        ? 'bg-gradient-to-b from-red-50/70 via-white to-white border-2 border-[#B91C1C] shadow-md ring-4 ring-red-500/10'
+                        : 'bg-white border border-slate-200/90 shadow-xs hover:shadow-md hover:border-slate-300'
                         }`}
                     >
                       {isToday && (
@@ -8760,8 +8760,8 @@ export default function AdminPanel() {
                         <div className="flex justify-between items-center mb-4 pb-3 border-b border-slate-100">
                           <div className="flex items-center gap-2.5">
                             <span className={`w-10 h-10 rounded-2xl font-black text-sm flex items-center justify-center shadow-xs ${isToday
-                                ? 'bg-[#B91C1C] text-white shadow-red-500/30'
-                                : 'bg-slate-100 text-slate-700'
+                              ? 'bg-[#B91C1C] text-white shadow-red-500/30'
+                              : 'bg-slate-100 text-slate-700'
                               }`}>
                               {day}
                             </span>
@@ -8861,15 +8861,15 @@ export default function AdminPanel() {
                       type="button"
                       onClick={() => setExtrasActiveTab('requests')}
                       className={`relative px-3.5 py-1.5 rounded-lg text-xs font-black transition cursor-pointer flex items-center gap-1.5 ${extrasActiveTab === 'requests'
-                          ? 'bg-gradient-to-r from-[#991B1B] to-red-600 text-white shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900'
+                        ? 'bg-gradient-to-r from-[#991B1B] to-red-600 text-white shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
                         }`}
                     >
                       <Package size={13} />
                       <span>Meal Pack Requests</span>
                       <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-black ${extrasActiveTab === 'requests'
-                          ? 'bg-white/20 text-white'
-                          : pendingPackWithMealCount > 0 ? 'bg-amber-500 text-white animate-pulse' : 'bg-slate-200 text-slate-700'
+                        ? 'bg-white/20 text-white'
+                        : pendingPackWithMealCount > 0 ? 'bg-amber-500 text-white animate-pulse' : 'bg-slate-200 text-slate-700'
                         }`}>
                         {pendingPackWithMealCount}
                       </span>
@@ -8879,8 +8879,8 @@ export default function AdminPanel() {
                       type="button"
                       onClick={() => setExtrasActiveTab('orders')}
                       className={`px-3.5 py-1.5 rounded-lg text-xs font-black transition cursor-pointer flex items-center gap-1.5 ${extrasActiveTab === 'orders'
-                          ? 'bg-gradient-to-r from-[#991B1B] to-red-600 text-white shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900'
+                        ? 'bg-gradient-to-r from-[#991B1B] to-red-600 text-white shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
                         }`}
                     >
                       <Sparkles size={13} />
@@ -8894,8 +8894,8 @@ export default function AdminPanel() {
                       type="button"
                       onClick={() => setExtrasActiveTab('catalog')}
                       className={`px-3.5 py-1.5 rounded-lg text-xs font-black transition cursor-pointer flex items-center gap-1.5 ${extrasActiveTab === 'catalog'
-                          ? 'bg-gradient-to-r from-[#991B1B] to-red-600 text-white shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900'
+                        ? 'bg-gradient-to-r from-[#991B1B] to-red-600 text-white shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
                         }`}
                     >
                       <Utensils size={13} />
@@ -9016,8 +9016,8 @@ export default function AdminPanel() {
                             type="button"
                             onClick={() => setRequestFilter('pending')}
                             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${requestFilter === 'pending'
-                                ? 'bg-amber-500 text-white shadow-xs'
-                                : 'bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100'
+                              ? 'bg-amber-500 text-white shadow-xs'
+                              : 'bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100'
                               }`}
                           >
                             <span>⏳ Pending Action ({pendingRequests.length})</span>
@@ -9029,8 +9029,8 @@ export default function AdminPanel() {
                             type="button"
                             onClick={() => setRequestFilter('all')}
                             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${requestFilter === 'all'
-                                ? 'bg-[#B91C1C] text-white shadow-xs'
-                                : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200'
+                              ? 'bg-[#B91C1C] text-white shadow-xs'
+                              : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200'
                               }`}
                           >
                             All Requests ({packWithMealList.length})
@@ -9039,8 +9039,8 @@ export default function AdminPanel() {
                             type="button"
                             onClick={() => setRequestFilter('breakfast')}
                             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${requestFilter === 'breakfast'
-                                ? 'bg-amber-600 text-white shadow-xs'
-                                : 'bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100'
+                              ? 'bg-amber-600 text-white shadow-xs'
+                              : 'bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100'
                               }`}
                           >
                             <span>🌅</span> Breakfast ({breakfastRequests.length})
@@ -9049,8 +9049,8 @@ export default function AdminPanel() {
                             type="button"
                             onClick={() => setRequestFilter('lunch')}
                             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${requestFilter === 'lunch'
-                                ? 'bg-amber-600 text-white shadow-xs'
-                                : 'bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100'
+                              ? 'bg-amber-600 text-white shadow-xs'
+                              : 'bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100'
                               }`}
                           >
                             <Sun size={12} /> Lunch ({lunchRequests.length})
@@ -9059,8 +9059,8 @@ export default function AdminPanel() {
                             type="button"
                             onClick={() => setRequestFilter('dinner')}
                             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${requestFilter === 'dinner'
-                                ? 'bg-purple-600 text-white shadow-xs'
-                                : 'bg-purple-50 text-purple-800 border border-purple-200 hover:bg-purple-100'
+                              ? 'bg-purple-600 text-white shadow-xs'
+                              : 'bg-purple-50 text-purple-800 border border-purple-200 hover:bg-purple-100'
                               }`}
                           >
                             <Moon size={12} /> Dinner ({dinnerRequests.length})
@@ -9069,8 +9069,8 @@ export default function AdminPanel() {
                             type="button"
                             onClick={() => setRequestFilter('dispatched')}
                             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${requestFilter === 'dispatched'
-                                ? 'bg-emerald-600 text-white shadow-xs'
-                                : 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100'
+                              ? 'bg-emerald-600 text-white shadow-xs'
+                              : 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100'
                               }`}
                           >
                             <CheckCircle2 size={12} /> Dispatched ({dispatchedRequests.length})
@@ -9176,8 +9176,8 @@ export default function AdminPanel() {
                               <div
                                 key={orderId}
                                 className={`rounded-2xl border transition shadow-xs overflow-hidden ${isDispatched
-                                    ? 'bg-slate-50/50 border-slate-200'
-                                    : 'bg-white border-amber-300 ring-1 ring-amber-200/70 hover:shadow-md'
+                                  ? 'bg-slate-50/50 border-slate-200'
+                                  : 'bg-white border-amber-300 ring-1 ring-amber-200/70 hover:shadow-md'
                                   }`}
                               >
                                 {/* Card Header */}
@@ -9309,8 +9309,8 @@ export default function AdminPanel() {
                                         type="button"
                                         onClick={() => handleSendExtraWithMeal(order, currentRiderName)}
                                         className={`w-full py-2.5 px-3 rounded-xl text-xs font-black transition flex items-center justify-center gap-1.5 shadow-md cursor-pointer ${isDispatched
-                                            ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                                            : 'bg-gradient-to-r from-[#991B1B] via-[#B91C1C] to-red-600 hover:from-red-800 hover:to-[#B91C1C] text-white active:scale-95 shadow-red-500/20'
+                                          ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                                          : 'bg-gradient-to-r from-[#991B1B] via-[#B91C1C] to-red-600 hover:from-red-800 hover:to-[#B91C1C] text-white active:scale-95 shadow-red-500/20'
                                           }`}
                                       >
                                         <span>🚀</span>
@@ -9416,8 +9416,8 @@ export default function AdminPanel() {
                           <button
                             onClick={() => setExtraOrdersStatusFilter('all')}
                             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${extraOrdersStatusFilter === 'all'
-                                ? 'bg-[#B91C1C] text-white shadow-xs'
-                                : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200'
+                              ? 'bg-[#B91C1C] text-white shadow-xs'
+                              : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200'
                               }`}
                           >
                             All ({extraOrdersList.length})
@@ -9425,8 +9425,8 @@ export default function AdminPanel() {
                           <button
                             onClick={() => setExtraOrdersStatusFilter('pack_with_meal')}
                             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${extraOrdersStatusFilter === 'pack_with_meal'
-                                ? 'bg-purple-600 text-white shadow-xs'
-                                : 'bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100'
+                              ? 'bg-purple-600 text-white shadow-xs'
+                              : 'bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100'
                               }`}
                           >
                             <span>📦 Pack with Meal ({packWithMealList.length})</span>
@@ -9437,8 +9437,8 @@ export default function AdminPanel() {
                           <button
                             onClick={() => setExtraOrdersStatusFilter('confirmed')}
                             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${extraOrdersStatusFilter === 'confirmed'
-                                ? 'bg-blue-600 text-white shadow-xs'
-                                : 'bg-blue-50 text-blue-700 border border-blue-200'
+                              ? 'bg-blue-600 text-white shadow-xs'
+                              : 'bg-blue-50 text-blue-700 border border-blue-200'
                               }`}
                           >
                             Confirmed ({extraOrdersList.filter(o => o.status === 'confirmed').length})
@@ -9446,8 +9446,8 @@ export default function AdminPanel() {
                           <button
                             onClick={() => setExtraOrdersStatusFilter('preparing')}
                             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${extraOrdersStatusFilter === 'preparing'
-                                ? 'bg-amber-600 text-white shadow-xs'
-                                : 'bg-amber-50 text-amber-800 border border-amber-200'
+                              ? 'bg-amber-600 text-white shadow-xs'
+                              : 'bg-amber-50 text-amber-800 border border-amber-200'
                               }`}
                           >
                             Preparing ({extraOrdersList.filter(o => o.status === 'preparing').length})
@@ -9455,8 +9455,8 @@ export default function AdminPanel() {
                           <button
                             onClick={() => setExtraOrdersStatusFilter('delivered')}
                             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${extraOrdersStatusFilter === 'delivered'
-                                ? 'bg-emerald-600 text-white shadow-xs'
-                                : 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                              ? 'bg-emerald-600 text-white shadow-xs'
+                              : 'bg-emerald-50 text-emerald-800 border border-emerald-200'
                               }`}
                           >
                             Delivered ({extraOrdersList.filter(o => o.status === 'delivered').length})
@@ -9718,8 +9718,8 @@ export default function AdminPanel() {
                                             type="button"
                                             onClick={() => handleSendExtraWithMeal(order)}
                                             className={`w-full px-2.5 py-1.5 rounded-xl font-black text-[10px] transition flex items-center justify-center gap-1 shadow-xs cursor-pointer ${order.status === 'on-the-way'
-                                                ? 'bg-emerald-600 text-white shadow-emerald-500/20'
-                                                : 'bg-gradient-to-r from-[#991B1B] via-[#B91C1C] to-red-600 hover:from-red-800 hover:to-[#B91C1C] text-white shadow-red-950/20 active:scale-95'
+                                              ? 'bg-emerald-600 text-white shadow-emerald-500/20'
+                                              : 'bg-gradient-to-r from-[#991B1B] via-[#B91C1C] to-red-600 hover:from-red-800 hover:to-[#B91C1C] text-white shadow-red-950/20 active:scale-95'
                                               }`}
                                             title={`Admin: Approve & send extra items bundled with ${order.mealSlot || 'Meal'}`}
                                           >
@@ -9994,8 +9994,8 @@ export default function AdminPanel() {
                         key={st}
                         onClick={() => setSkipFilterStatus(st)}
                         className={`px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer ${skipFilterStatus === st
-                            ? 'bg-[#B91C1C] text-white shadow-xs'
-                            : 'bg-white hover:bg-slate-100 text-slate-600 border border-slate-200'
+                          ? 'bg-[#B91C1C] text-white shadow-xs'
+                          : 'bg-white hover:bg-slate-100 text-slate-600 border border-slate-200'
                           }`}
                       >
                         {st.charAt(0).toUpperCase() + st.slice(1)}
@@ -10079,28 +10079,28 @@ export default function AdminPanel() {
 
                               {/* Meal Slot Tag */}
                               <span className={`text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${isLunch
-                                  ? 'bg-amber-100 text-amber-800 border-amber-300'
-                                  : 'bg-indigo-100 text-indigo-800 border-indigo-300'
+                                ? 'bg-amber-100 text-amber-800 border-amber-300'
+                                : 'bg-indigo-100 text-indigo-800 border-indigo-300'
                                 }`}>
                                 {isLunch ? '☀️ Lunch (12:30 PM)' : '🌙 Dinner (07:30 PM)'}
                               </span>
 
                               {/* Date Tag */}
                               <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${isToday
-                                  ? 'bg-red-100 text-[#7f1d1d] border border-red-200'
-                                  : isTomorrow
-                                    ? 'bg-blue-100 text-blue-800 border border-blue-200'
-                                    : 'bg-slate-200 text-slate-700'
+                                ? 'bg-red-100 text-[#7f1d1d] border border-red-200'
+                                : isTomorrow
+                                  ? 'bg-blue-100 text-blue-800 border border-blue-200'
+                                  : 'bg-slate-200 text-slate-700'
                                 }`}>
                                 📅 {isToday ? 'Today, ' : isTomorrow ? 'Tomorrow, ' : ''}{skip.date}
                               </span>
 
                               {/* Status Tag */}
                               <span className={`text-[10px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider border ${status === 'approved'
-                                  ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
-                                  : status === 'pending'
-                                    ? 'bg-amber-100 text-amber-800 border-amber-300'
-                                    : 'bg-rose-100 text-rose-800 border-rose-300'
+                                ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                                : status === 'pending'
+                                  ? 'bg-amber-100 text-amber-800 border-amber-300'
+                                  : 'bg-rose-100 text-rose-800 border-rose-300'
                                 }`}>
                                 {status}
                               </span>
@@ -10239,8 +10239,8 @@ export default function AdminPanel() {
                         key={tab.key}
                         onClick={() => setComplaintFilter(tab.key as any)}
                         className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${complaintFilter === tab.key
-                            ? 'bg-[#B91C1C] text-white shadow-xs'
-                            : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200/80'
+                          ? 'bg-[#B91C1C] text-white shadow-xs'
+                          : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200/80'
                           }`}
                       >
                         <span>{tab.label}</span>
@@ -10316,8 +10316,8 @@ export default function AdminPanel() {
 
                             <div className="flex items-center gap-2">
                               <span className={`text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase border ${isResolved
-                                  ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                                  : 'bg-amber-50 text-amber-700 border-amber-300 animate-pulse'
+                                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                : 'bg-amber-50 text-amber-700 border-amber-300 animate-pulse'
                                 }`}>
                                 {isResolved ? 'Resolved' : 'Pending Action'}
                               </span>
@@ -10396,10 +10396,10 @@ export default function AdminPanel() {
                 </div>
                 <div className="flex items-center gap-2">
                   <span className={`px-3 py-1 rounded-full text-xs font-bold border flex items-center gap-1.5 ${kitchenSettings.status === 'operational'
-                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                      : kitchenSettings.status === 'busy'
-                        ? 'bg-amber-50 text-amber-700 border-amber-200'
-                        : 'bg-rose-50 text-rose-700 border-rose-200'
+                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                    : kitchenSettings.status === 'busy'
+                      ? 'bg-amber-50 text-amber-700 border-amber-200'
+                      : 'bg-rose-50 text-rose-700 border-rose-200'
                     }`}>
                     <span className={`w-2 h-2 rounded-full ${kitchenSettings.status === 'operational' ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'
                       }`} />
@@ -10472,8 +10472,8 @@ export default function AdminPanel() {
                             type="button"
                             onClick={() => setKitchenSettings(prev => ({ ...prev, status: mode.id as any }))}
                             className={`p-2.5 rounded-xl text-left border transition cursor-pointer ${kitchenSettings.status === mode.id
-                                ? 'bg-red-50 border-[#B91C1C] text-orange-950 font-bold shadow-2xs'
-                                : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+                              ? 'bg-red-50 border-[#B91C1C] text-orange-950 font-bold shadow-2xs'
+                              : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
                               }`}
                           >
                             <p className="text-xs font-black">{mode.label}</p>
@@ -10649,8 +10649,8 @@ export default function AdminPanel() {
                     <button
                       onClick={() => setOrderCustomerTypeFilter('all')}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${orderCustomerTypeFilter === 'all'
-                          ? 'bg-[#B91C1C] text-white shadow-xs'
-                          : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200'
+                        ? 'bg-[#B91C1C] text-white shadow-xs'
+                        : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200'
                         }`}
                     >
                       <span>All Orders</span>
@@ -10662,8 +10662,8 @@ export default function AdminPanel() {
                     <button
                       onClick={() => setOrderCustomerTypeFilter('extras')}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${orderCustomerTypeFilter === 'extras'
-                          ? 'bg-gradient-to-r from-[#991B1B] to-red-600 text-white shadow-xs'
-                          : 'bg-amber-50 text-amber-900 hover:bg-amber-100 border border-amber-200'
+                        ? 'bg-gradient-to-r from-[#991B1B] to-red-600 text-white shadow-xs'
+                        : 'bg-amber-50 text-amber-900 hover:bg-amber-100 border border-amber-200'
                         }`}
                     >
                       <span>🥟 Extra Add-ons</span>
@@ -10675,8 +10675,8 @@ export default function AdminPanel() {
                     <button
                       onClick={() => setOrderCustomerTypeFilter('subscribers')}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${orderCustomerTypeFilter === 'subscribers'
-                          ? 'bg-gradient-to-r from-[#991B1B] to-red-600 text-white shadow-xs'
-                          : 'bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200'
+                        ? 'bg-gradient-to-r from-[#991B1B] to-red-600 text-white shadow-xs'
+                        : 'bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200'
                         }`}
                     >
                       <Star size={12} className={orderCustomerTypeFilter === 'subscribers' ? 'fill-white' : 'fill-amber-500 text-amber-500'} />
@@ -10689,8 +10689,8 @@ export default function AdminPanel() {
                     <button
                       onClick={() => setOrderCustomerTypeFilter('guests')}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${orderCustomerTypeFilter === 'guests'
-                          ? 'bg-slate-800 text-white shadow-xs'
-                          : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200'
+                        ? 'bg-slate-800 text-white shadow-xs'
+                        : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200'
                         }`}
                     >
                       <span>Non-Subscribers</span>
@@ -11073,8 +11073,8 @@ export default function AdminPanel() {
                       key={cat.id}
                       onClick={() => setDishFilterCat(cat.id)}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${dishFilterCat === cat.id
-                          ? 'bg-[#B91C1C] text-white shadow-xs'
-                          : 'bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-100'
+                        ? 'bg-[#B91C1C] text-white shadow-xs'
+                        : 'bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-100'
                         }`}
                     >
                       {cat.label}
@@ -11238,8 +11238,8 @@ export default function AdminPanel() {
                                 <button
                                   onClick={() => handleToggleDishAvailability(dish)}
                                   className={`px-2 py-1 rounded-lg text-[10px] font-black flex items-center gap-1 transition cursor-pointer border ${isInStock
-                                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
-                                      : 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100'
+                                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
+                                    : 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100'
                                     }`}
                                   title={isInStock ? 'Click to mark Out of Stock' : 'Click to mark In Stock'}
                                 >
@@ -11362,8 +11362,8 @@ export default function AdminPanel() {
                               </button>
                             </div>
                             <span className={`text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase border ${isActive
-                                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                                : 'bg-slate-100 text-slate-500 border-slate-200'
+                              ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                              : 'bg-slate-100 text-slate-500 border-slate-200'
                               }`}>
                               {isActive ? 'Active' : 'Paused'}
                             </span>
@@ -11406,8 +11406,8 @@ export default function AdminPanel() {
                           <button
                             onClick={() => handleToggleCoupon(cpn)}
                             className={`text-xs font-bold px-3 py-1.5 rounded-xl border transition cursor-pointer ${isActive
-                                ? 'bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100'
-                                : 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
+                              ? 'bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100'
+                              : 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
                               }`}
                           >
                             {isActive ? 'Pause Promo' : 'Activate Promo'}
@@ -12260,10 +12260,10 @@ export default function AdminPanel() {
                           {selectedSubscriber.userId?.name || 'Student Member'}
                         </h2>
                         <span className={`text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase ${selectedSubscriber.status === 'active'
-                            ? 'bg-emerald-500 text-white'
-                            : selectedSubscriber.status === 'paused'
-                              ? 'bg-amber-400 text-slate-900'
-                              : 'bg-rose-500 text-white'
+                          ? 'bg-emerald-500 text-white'
+                          : selectedSubscriber.status === 'paused'
+                            ? 'bg-amber-400 text-slate-900'
+                            : 'bg-rose-500 text-white'
                           }`}>
                           {selectedSubscriber.status}
                         </span>
@@ -12319,8 +12319,8 @@ export default function AdminPanel() {
                   type="button"
                   onClick={() => setSubscriberDetailActiveTab('overview')}
                   className={`px-4 py-2 font-bold text-xs rounded-t-xl transition-all cursor-pointer flex items-center gap-1.5 ${subscriberDetailActiveTab === 'overview'
-                      ? 'bg-white text-[#B91C1C] border-t border-x border-slate-200 shadow-2xs font-extrabold'
-                      : 'text-slate-500 hover:text-slate-800'
+                    ? 'bg-white text-[#B91C1C] border-t border-x border-slate-200 shadow-2xs font-extrabold'
+                    : 'text-slate-500 hover:text-slate-800'
                     }`}
                 >
                   <Utensils size={13} /> Membership &amp; Kitchen Overview
@@ -12329,8 +12329,8 @@ export default function AdminPanel() {
                   type="button"
                   onClick={() => setSubscriberDetailActiveTab('orders')}
                   className={`px-4 py-2 font-bold text-xs rounded-t-xl transition-all cursor-pointer flex items-center gap-1.5 ${subscriberDetailActiveTab === 'orders'
-                      ? 'bg-white text-[#B91C1C] border-t border-x border-slate-200 shadow-2xs font-extrabold'
-                      : 'text-slate-500 hover:text-slate-800'
+                    ? 'bg-white text-[#B91C1C] border-t border-x border-slate-200 shadow-2xs font-extrabold'
+                    : 'text-slate-500 hover:text-slate-800'
                     }`}
                 >
                   <Package size={13} /> Order History
@@ -12737,10 +12737,10 @@ export default function AdminPanel() {
                           </span>
                         </h2>
                         <span className={`text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase ${sub.status === 'active'
-                            ? 'bg-emerald-500 text-white'
-                            : sub.status === 'paused'
-                              ? 'bg-amber-400 text-slate-900'
-                              : 'bg-rose-500 text-white'
+                          ? 'bg-emerald-500 text-white'
+                          : sub.status === 'paused'
+                            ? 'bg-amber-400 text-slate-900'
+                            : 'bg-rose-500 text-white'
                           }`}>
                           {sub.status} Subscriber
                         </span>
@@ -12849,8 +12849,8 @@ export default function AdminPanel() {
                   <button
                     onClick={() => setSubOrdersTab('all')}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1 ${subOrdersTab === 'all'
-                        ? 'bg-[#B91C1C] text-white shadow-xs'
-                        : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200'
+                      ? 'bg-[#B91C1C] text-white shadow-xs'
+                      : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200'
                       }`}
                   >
                     <span>All Activity</span>
@@ -12862,8 +12862,8 @@ export default function AdminPanel() {
                   <button
                     onClick={() => setSubOrdersTab('food')}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1 ${subOrdersTab === 'food'
-                        ? 'bg-[#B91C1C] text-white shadow-xs'
-                        : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200'
+                      ? 'bg-[#B91C1C] text-white shadow-xs'
+                      : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200'
                       }`}
                   >
                     <Package size={12} />
@@ -12876,8 +12876,8 @@ export default function AdminPanel() {
                   <button
                     onClick={() => setSubOrdersTab('tiffins')}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1 ${subOrdersTab === 'tiffins'
-                        ? 'bg-[#B91C1C] text-white shadow-xs'
-                        : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200'
+                      ? 'bg-[#B91C1C] text-white shadow-xs'
+                      : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200'
                       }`}
                   >
                     <Truck size={12} />
@@ -12890,8 +12890,8 @@ export default function AdminPanel() {
                   <button
                     onClick={() => setSubOrdersTab('skips')}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1 ${subOrdersTab === 'skips'
-                        ? 'bg-[#B91C1C] text-white shadow-xs'
-                        : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200'
+                      ? 'bg-[#B91C1C] text-white shadow-xs'
+                      : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200'
                       }`}
                   >
                     <RotateCcw size={12} />
@@ -12904,8 +12904,8 @@ export default function AdminPanel() {
                   <button
                     onClick={() => setSubOrdersTab('subs')}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1 ${subOrdersTab === 'subs'
-                        ? 'bg-[#B91C1C] text-white shadow-xs'
-                        : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200'
+                      ? 'bg-[#B91C1C] text-white shadow-xs'
+                      : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200'
                       }`}
                   >
                     <FileText size={12} />
@@ -13123,8 +13123,8 @@ export default function AdminPanel() {
                                     #{disp.id || disp._id}
                                   </span>
                                   <span className={`text-[10px] font-black px-2 py-0.5 rounded-full uppercase ${disp.status === 'delivered'
-                                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                      : 'bg-amber-50 text-amber-700 border border-amber-200'
+                                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                    : 'bg-amber-50 text-amber-700 border border-amber-200'
                                     }`}>
                                     {disp.status}
                                   </span>
@@ -13816,8 +13816,8 @@ export default function AdminPanel() {
                     type="button"
                     onClick={() => setManualSkipForm(prev => ({ ...prev, mealType: 'lunch' }))}
                     className={`p-3 rounded-2xl border-2 text-left transition cursor-pointer ${manualSkipForm.mealType === 'lunch'
-                        ? 'border-[#B91C1C] bg-red-50/70 shadow-xs'
-                        : 'border-slate-200 hover:border-slate-300 bg-white'
+                      ? 'border-[#B91C1C] bg-red-50/70 shadow-xs'
+                      : 'border-slate-200 hover:border-slate-300 bg-white'
                       }`}
                   >
                     <div className="flex items-center gap-2 mb-1">
@@ -13831,8 +13831,8 @@ export default function AdminPanel() {
                     type="button"
                     onClick={() => setManualSkipForm(prev => ({ ...prev, mealType: 'dinner' }))}
                     className={`p-3 rounded-2xl border-2 text-left transition cursor-pointer ${manualSkipForm.mealType === 'dinner'
-                        ? 'border-[#B91C1C] bg-red-50/70 shadow-xs'
-                        : 'border-slate-200 hover:border-slate-300 bg-white'
+                      ? 'border-[#B91C1C] bg-red-50/70 shadow-xs'
+                      : 'border-slate-200 hover:border-slate-300 bg-white'
                       }`}
                   >
                     <div className="flex items-center gap-2 mb-1">
@@ -14511,10 +14511,10 @@ export default function AdminPanel() {
                       <div
                         key={box.id || idx}
                         className={`p-4 rounded-2xl border-2 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-2xs ${isDelivered
-                            ? 'bg-emerald-50/30 border-emerald-200/80'
-                            : box.status === 'dispatched' || box.status === 'on-route'
-                              ? 'bg-blue-50/30 border-blue-200/80'
-                              : 'bg-white border-slate-200/90 hover:border-red-200'
+                          ? 'bg-emerald-50/30 border-emerald-200/80'
+                          : box.status === 'dispatched' || box.status === 'on-route'
+                            ? 'bg-blue-50/30 border-blue-200/80'
+                            : 'bg-white border-slate-200/90 hover:border-red-200'
                           }`}
                       >
                         {/* Left: Stop Number & Box ID & Student Details */}
@@ -14572,12 +14572,12 @@ export default function AdminPanel() {
                             value={box.status || 'preparing'}
                             onChange={e => updateDispatchStatus(box.id, e.target.value)}
                             className={`px-3 py-1.5 rounded-xl text-xs font-black outline-none border cursor-pointer transition ${isDelivered
-                                ? 'bg-emerald-100 border-emerald-300 text-emerald-950'
-                                : box.status === 'dispatched' || box.status === 'on-route'
-                                  ? 'bg-blue-100 border-blue-300 text-blue-950'
-                                  : box.status === 'packed'
-                                    ? 'bg-purple-100 border-purple-300 text-purple-950'
-                                    : 'bg-amber-100 border-amber-300 text-amber-950'
+                              ? 'bg-emerald-100 border-emerald-300 text-emerald-950'
+                              : box.status === 'dispatched' || box.status === 'on-route'
+                                ? 'bg-blue-100 border-blue-300 text-blue-950'
+                                : box.status === 'packed'
+                                  ? 'bg-purple-100 border-purple-300 text-purple-950'
+                                  : 'bg-amber-100 border-amber-300 text-amber-950'
                               }`}
                           >
                             <option value="preparing">🍳 Preparing</option>
@@ -14630,8 +14630,8 @@ export default function AdminPanel() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fade-in">
           <div className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden">
             <div className={`p-5 text-white flex justify-between items-center transition-colors ${quickRateType === 'mess'
-                ? 'bg-gradient-to-r from-[#991B1B] via-[#B91C1C] to-red-600'
-                : 'bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900'
+              ? 'bg-gradient-to-r from-[#991B1B] via-[#B91C1C] to-red-600'
+              : 'bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900'
               }`}>
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-xs flex items-center justify-center text-xl font-black">
@@ -14669,8 +14669,8 @@ export default function AdminPanel() {
                       setQuickRateInput(deliveryRates.messPerBoxRate || 25);
                     }}
                     className={`py-2 px-3 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center gap-1.5 ${quickRateType === 'mess'
-                        ? 'bg-amber-500 text-white shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-amber-500 text-white shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
                       }`}
                   >
                     <span>🍱 Mess Tiffin (/box)</span>
@@ -14682,8 +14682,8 @@ export default function AdminPanel() {
                       setQuickRateInput(deliveryRates.instantPerOrderRate || 40);
                     }}
                     className={`py-2 px-3 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center gap-1.5 ${quickRateType === 'instant'
-                        ? 'bg-blue-600 text-white shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-blue-600 text-white shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
                       }`}
                   >
                     <Zap size={12} />
@@ -14725,8 +14725,8 @@ export default function AdminPanel() {
                       type="button"
                       onClick={() => setQuickRateInput(val)}
                       className={`px-3 py-1 rounded-xl text-xs font-black transition cursor-pointer ${quickRateInput === val
-                          ? (quickRateType === 'mess' ? 'bg-[#B91C1C] text-white shadow-xs' : 'bg-slate-900 text-white shadow-xs')
-                          : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                        ? (quickRateType === 'mess' ? 'bg-[#B91C1C] text-white shadow-xs' : 'bg-slate-900 text-white shadow-xs')
+                        : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
                         }`}
                     >
                       ₹{val} {val === (quickRateType === 'mess' ? 25 : 40) ? '(Standard)' : ''}
@@ -14779,8 +14779,8 @@ export default function AdminPanel() {
                     handleSaveDeliveryRates(updated, quickApplyToAll, quickRateType);
                   }}
                   className={`px-5 py-2 disabled:opacity-50 text-white font-black text-xs rounded-xl shadow-md shadow-red-950/20 transition flex items-center gap-1.5 cursor-pointer ${quickRateType === 'mess'
-                      ? 'bg-gradient-to-r from-[#991B1B] via-[#B91C1C] to-red-600 hover:from-red-800 hover:to-[#B91C1C]'
-                      : 'bg-gradient-to-r from-slate-900 to-slate-800 hover:bg-slate-950'
+                    ? 'bg-gradient-to-r from-[#991B1B] via-[#B91C1C] to-red-600 hover:from-red-800 hover:to-[#B91C1C]'
+                    : 'bg-gradient-to-r from-slate-900 to-slate-800 hover:bg-slate-950'
                     }`}
                 >
                   {isSavingRates ? <RefreshCw size={13} className="animate-spin" /> : <CheckCircle2 size={13} />}

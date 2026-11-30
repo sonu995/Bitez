@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  MapPin, 
-  Phone, 
-  Layers, 
-  ZoomIn, 
-  ZoomOut, 
-  Crosshair, 
-  Clock, 
-  Bike, 
+import {
+  MapPin,
+  Phone,
+  Layers,
+  ZoomIn,
+  ZoomOut,
+  Crosshair,
+  Clock,
+  Bike,
   Store,
   ChevronRight
 } from 'lucide-react';
@@ -120,13 +120,13 @@ export const LiveDeliveryMap: React.FC<LiveDeliveryMapProps> = ({
               </span>
             </div>
             <p className="text-xs text-stone-400 mt-0.5 font-medium">
-              {status === 'delivered' 
+              {status === 'delivered'
                 ? 'Package handed over at customer doorstep.'
                 : status === 'on-the-way'
-                ? `Rider is ${remainingKm} km away • Speed: ~22 km/h`
-                : status === 'preparing'
-                ? 'Central Kitchen is packing hot insulated meal box.'
-                : 'Kitchen confirmed order. Preparing dispatch.'}
+                  ? `Rider is ${remainingKm} km away • Speed: ~22 km/h`
+                  : status === 'preparing'
+                    ? 'Central Kitchen is packing hot insulated meal box.'
+                    : 'Kitchen confirmed order. Preparing dispatch.'}
             </p>
           </div>
         </div>
@@ -148,15 +148,15 @@ export const LiveDeliveryMap: React.FC<LiveDeliveryMapProps> = ({
       {/* ── INTERACTIVE VECTOR MAP CONTAINER ── */}
       <div className="relative w-full h-[360px] sm:h-[420px] bg-[#E9E5DD] overflow-hidden select-none">
         {/* Background Campus Terrain & Road Grid */}
-        <div 
+        <div
           className="absolute inset-0 transition-transform duration-300 ease-out origin-center"
           style={{ transform: `scale(${zoomLevel})` }}
         >
           {mapTheme === 'campus' ? (
             /* Styled Vector Campus Map */
-            <svg 
-              className="w-full h-full" 
-              viewBox="0 0 600 400" 
+            <svg
+              className="w-full h-full"
+              viewBox="0 0 600 400"
               preserveAspectRatio="xMidYMid slice"
               xmlns="http://www.w3.org/2000/svg"
             >
@@ -165,7 +165,7 @@ export const LiveDeliveryMap: React.FC<LiveDeliveryMapProps> = ({
                 <pattern id="campusGrid" width="40" height="40" patternUnits="userSpaceOnUse">
                   <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#E2DDD5" strokeWidth="0.8" />
                 </pattern>
-                
+
                 {/* Radial glow for rider */}
                 <radialGradient id="riderGlow" cx="50%" cy="50%" r="50%">
                   <stop offset="0%" stopColor="#B91C1C" stopOpacity="0.45" />
@@ -220,50 +220,50 @@ export const LiveDeliveryMap: React.FC<LiveDeliveryMapProps> = ({
 
               {/* ── PRIMARY DELIVERY HIGHWAY / MAIN ARTERY ── */}
               {/* Road Casing */}
-              <path 
-                d="M 70 310 Q 190 160 380 220 T 530 90" 
-                fill="none" 
-                stroke="#CBD5E1" 
-                strokeWidth="22" 
-                strokeLinecap="round" 
-                strokeLinejoin="round" 
+              <path
+                d="M 70 310 Q 190 160 380 220 T 530 90"
+                fill="none"
+                stroke="#CBD5E1"
+                strokeWidth="22"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               />
               {/* Inner Road Surface */}
-              <path 
-                d="M 70 310 Q 190 160 380 220 T 530 90" 
-                fill="none" 
-                stroke="#FFFFFF" 
-                strokeWidth="16" 
-                strokeLinecap="round" 
-                strokeLinejoin="round" 
+              <path
+                d="M 70 310 Q 190 160 380 220 T 530 90"
+                fill="none"
+                stroke="#FFFFFF"
+                strokeWidth="16"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               />
 
               {/* Active Delivery Flow Path (Animated Glowing Dashes) */}
-              <path 
-                d="M 70 310 Q 190 160 380 220 T 530 90" 
-                fill="none" 
-                stroke="url(#routeGradient)" 
-                strokeWidth="5" 
+              <path
+                d="M 70 310 Q 190 160 380 220 T 530 90"
+                fill="none"
+                stroke="url(#routeGradient)"
+                strokeWidth="5"
                 strokeLinecap="round"
                 strokeDasharray="10, 8"
                 className="animate-pulse"
               >
-                <animate 
-                  attributeName="stroke-dashoffset" 
-                  from="100" 
-                  to="0" 
-                  dur="3s" 
-                  repeatCount="indefinite" 
+                <animate
+                  attributeName="stroke-dashoffset"
+                  from="100"
+                  to="0"
+                  dur="3s"
+                  repeatCount="indefinite"
                 />
               </path>
 
               {/* Traveled portion highlight */}
-              <path 
-                d={`M 70 310 Q 190 160 ${riderX} ${riderY}`} 
-                fill="none" 
-                stroke="#10B981" 
-                strokeWidth="3.5" 
-                strokeLinecap="round" 
+              <path
+                d={`M 70 310 Q 190 160 ${riderX} ${riderY}`}
+                fill="none"
+                stroke="#10B981"
+                strokeWidth="3.5"
+                strokeLinecap="round"
                 opacity="0.8"
               />
 
@@ -272,7 +272,7 @@ export const LiveDeliveryMap: React.FC<LiveDeliveryMapProps> = ({
                 <circle r="22" fill="#FEF2F2" stroke="#FCA5A5" strokeWidth="1.5" />
                 <circle r="14" fill="#B91C1C" />
                 <text x="0" y="4" fill="#FFFFFF" fontSize="10" fontWeight="bold" textAnchor="middle">🍴</text>
-                
+
                 {/* Kitchen Label Callout */}
                 <rect x="-65" y="24" width="130" height="20" rx="10" fill="#1C1917" opacity="0.9" />
                 <text x="0" y="37" fill="#FFFFFF" fontSize="8.5" fontWeight="bold" textAnchor="middle">
@@ -300,7 +300,7 @@ export const LiveDeliveryMap: React.FC<LiveDeliveryMapProps> = ({
                 <circle r="24" fill="none" stroke="#B91C1C" strokeWidth="1.5" className="animate-ping" opacity="0.6" />
                 <circle r="18" fill="#FFFFFF" stroke="#B91C1C" strokeWidth="2.5" />
                 <circle r="13" fill="#B91C1C" />
-                
+
                 {/* Rider Bike Icon */}
                 <text x="0" y="4" fill="#FFFFFF" fontSize="9" fontWeight="black" textAnchor="middle">⚡</text>
 
@@ -316,7 +316,7 @@ export const LiveDeliveryMap: React.FC<LiveDeliveryMapProps> = ({
           ) : (
             /* Night / Dark Satellite Map Mode */
             <div className="w-full h-full bg-slate-950 flex items-center justify-center relative">
-              <div 
+              <div
                 className="absolute inset-0 opacity-20"
                 style={{
                   backgroundImage: 'radial-gradient(circle, #38bdf8 1px, transparent 1px)',
@@ -360,11 +360,10 @@ export const LiveDeliveryMap: React.FC<LiveDeliveryMapProps> = ({
           </button>
           <button
             onClick={() => setMapTheme(prev => prev === 'campus' ? 'satellite' : 'campus')}
-            className={`w-9 h-9 rounded-xl backdrop-blur-md border shadow-md flex items-center justify-center transition ${
-              mapTheme === 'satellite' 
-                ? 'bg-stone-900 text-yellow-400 border-stone-700' 
-                : 'bg-white/90 text-stone-700 border-stone-300 hover:bg-white'
-            }`}
+            className={`w-9 h-9 rounded-xl backdrop-blur-md border shadow-md flex items-center justify-center transition ${mapTheme === 'satellite'
+              ? 'bg-stone-900 text-yellow-400 border-stone-700'
+              : 'bg-white/90 text-stone-700 border-stone-300 hover:bg-white'
+              }`}
             title="Toggle Map Style"
           >
             <Layers className="w-4 h-4" />
