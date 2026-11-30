@@ -116,6 +116,7 @@ const DEFAULT_EXTRAS: ExtraItem[] = [
 
 interface Subscription {
   _id: string;
+  id?: string;
   userId?: {
     _id?: string;
     id?: string;
@@ -155,6 +156,7 @@ interface Subscription {
 
 interface Rider {
   id: string;
+  _id?: string;
   name: string;
   phone: string;
   route: string;
@@ -163,6 +165,9 @@ interface Rider {
   deliveriesToday: number;
   activeTiffins: number;
   rating: number;
+  messDeliveryRate?: number;
+  perDeliveryRate?: number;
+  instantDeliveryRate?: number;
 }
 
 interface DeliveryRoute {
@@ -182,6 +187,7 @@ export interface DeliveryZone {
   id: string;
   name: string;
   code: string;
+  zoneCode?: string;
   pincode: string;
   areas: string[];
   deliveryCharge: number;
@@ -343,7 +349,7 @@ export default function AdminPanel() {
   const [extrasActiveTab, setExtrasActiveTab] = useState<'orders' | 'catalog' | 'requests'>('requests');
   const [extraOrdersStatusFilter, setExtraOrdersStatusFilter] = useState<'all' | 'confirmed' | 'preparing' | 'delivered' | 'pack_with_meal'>('all');
   const [extraOrdersSearch, setExtraOrdersSearch] = useState<string>('');
-  const [requestFilter, setRequestFilter] = useState<'all' | 'pending' | 'lunch' | 'dinner' | 'dispatched'>('pending');
+  const [requestFilter, setRequestFilter] = useState<'all' | 'pending' | 'breakfast' | 'lunch' | 'dinner' | 'dispatched'>('pending');
   const [requestSearch, setRequestSearch] = useState<string>('');
   const [requestRiderSelection, setRequestRiderSelection] = useState<Record<string, string>>({});
   const [dispatchExtrasOnly, setDispatchExtrasOnly] = useState<boolean>(false);
@@ -846,6 +852,7 @@ export default function AdminPanel() {
   const [quickApplyToAll, setQuickApplyToAll] = useState<boolean>(true);
   const [isSavingRates, setIsSavingRates] = useState<boolean>(false);
   const [editingRiderRateId, setEditingRiderRateId] = useState<string | null>(null);
+  const [editingRiderRateValue, setEditingRiderRateValue] = useState<number>(35);
   const [editingRiderMessRate, setEditingRiderMessRate] = useState<number>(25);
   const [editingRiderInstantRate, setEditingRiderInstantRate] = useState<number>(40);
   const [rateSearchRider, setRateSearchRider] = useState<string>('');
@@ -4948,7 +4955,7 @@ export default function AdminPanel() {
     }
   ];
 
-  const NAV_TABS = NAV_GROUPS.flatMap(g => g.items);
+  const NAV_TABS: any[] = NAV_GROUPS.flatMap((g: any) => g.items);
 
   return (
     <div className="h-screen w-full overflow-hidden bg-[#F8FAFC] font-sans flex flex-col md:flex-row text-slate-900 antialiased selection:bg-[#B91C1C] selection:text-white">
@@ -5242,7 +5249,7 @@ export default function AdminPanel() {
             <div className="flex items-center gap-2 min-w-0">
               <span className="w-2.5 h-2.5 rounded-full bg-[#B91C1C] shrink-0" />
               <h1 className="text-base sm:text-lg font-black text-slate-900 truncate tracking-tight">
-                {NAV_TABS.find(t => t.key === activeTab)?.label?.replace(/^👑 |^⏰ |^👥 |^📜 |^⚡ /g, '') || 'Mess Overview'}
+                {NAV_TABS.find((t: any) => t.key === activeTab)?.label?.replace(/^👑 |^⏰ |^👥 |^📜 |^⚡ /g, '') || 'Mess Overview'}
               </h1>
             </div>
           </div>
@@ -5887,7 +5894,7 @@ export default function AdminPanel() {
                               </p>
                             </div>
                             <button
-                              onClick={() => handleTogglePause(sub._id || sub.id)}
+                              onClick={() => handleTogglePause(sub._id || sub.id || '')}
                               className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-xs shadow-2xs transition cursor-pointer shrink-0"
                             >
                               ▶️ Resume
@@ -7650,7 +7657,7 @@ export default function AdminPanel() {
                               const oAddr = (o.deliveryAddress || '').toUpperCase();
                               return oAddr.includes(zCode) || zCode.includes(oAddr);
                             });
-                            const decidedRider = zoneTiffins.find(t => t.rider && t.rider !== 'Unassigned')?.rider || zone.assignedRider || '';
+                            const decidedRider = zoneTiffins.find(t => t.rider && t.rider !== 'Unassigned')?.rider || (zone as any).assignedRider || '';
                             const selectedRider = zoneRiderSelection[zone.code] || '';
                             const selectedSlot = zoneSlotSelection[zone.code] || 'All';
                             const isAssigningThis = isAssigningZone === zone.code;

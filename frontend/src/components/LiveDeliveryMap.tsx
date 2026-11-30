@@ -298,7 +298,7 @@ export const LiveDeliveryMap: React.FC<LiveDeliveryMapProps> = ({
                 {/* Pulsing Radar Aura */}
                 <circle r="36" fill="url(#riderGlow)" />
                 <circle r="24" fill="none" stroke="#B91C1C" strokeWidth="1.5" className="animate-ping" opacity="0.6" />
-                <circle r="18" fill="#FFFFFF" stroke="#B91C1C" strokeWidth="2.5" shadow="0 4px 6px rgba(0,0,0,0.15)" />
+                <circle r="18" fill="#FFFFFF" stroke="#B91C1C" strokeWidth="2.5" />
                 <circle r="13" fill="#B91C1C" />
                 
                 {/* Rider Bike Icon */}

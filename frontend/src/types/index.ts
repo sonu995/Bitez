@@ -4,12 +4,14 @@ export type UserRole = 'customer' | 'admin' | 'delivery' | 'rider';
 
 export interface User {
   id: string;
+  _id?: string;
   name: string;
   email: string;
   phone: string;
   role: UserRole;
   walletBalance: number;
   deliveryAddress?: string;
+  deliveryNotes?: string;
   hostel?: string;
   room?: string;
   dietPreference?: string;
@@ -99,9 +101,13 @@ export interface CartItem {
   price: number;
   quantity: number;
   image: string;
-  restaurant: string;
-  isVeg: boolean;
+  restaurant?: string;
+  isVeg?: boolean;
+  category?: string;
+  mealId?: string;
+  deliverWithMeal?: boolean;
   isExtra?: boolean;
+  isExtraOrder?: boolean;
   mealSlot?: string;
 }
 
@@ -161,7 +167,10 @@ export interface DeliveryZone {
   _id?: string;
   name: string;
   code: string;
+  zoneCode?: string;
   hostels: string[];
+  areas?: string[];
+  assignedRider?: string;
   isActive: boolean;
   assignedRidersCount?: number;
 }
@@ -177,6 +186,8 @@ export interface Rider {
   status: 'available' | 'on_delivery' | 'offline';
   assignedZone?: string;
   perDeliveryRate?: number;
+  messDeliveryRate?: number;
+  instantDeliveryRate?: number;
   rating?: number;
   totalDeliveries?: number;
   walletBalance?: number;

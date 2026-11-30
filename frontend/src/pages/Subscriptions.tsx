@@ -1034,7 +1034,7 @@ const Subscriptions = () => {
                   </span>
                   {!isBreakfastCutoffPassed && !isPaused && mealsPerDay >= 3 ? (
                     <button
-                      onClick={() => setIsSkipModalOpen(true)}
+                      onClick={handleOpenSkipModal}
                       className="text-orange-600 font-bold hover:underline cursor-pointer"
                     >
                       Skip Breakfast →

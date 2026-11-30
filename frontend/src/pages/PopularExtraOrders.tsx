@@ -39,7 +39,7 @@ interface ExtraDishItem {
 
 export default function PopularExtraOrders() {
   const navigate = useNavigate();
-  const { user, isSubscriber, hasActiveSub } = useAuth();
+  const { user, hasActiveSub } = useAuth();
   const { addToCart, items: cartItems } = useCart();
 
   const [dishes, setDishes] = useState<ExtraDishItem[]>([]);

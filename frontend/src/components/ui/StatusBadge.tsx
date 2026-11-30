@@ -16,7 +16,7 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({
 }) => {
   const normalized = (status || '').toLowerCase().trim();
 
-  let config = type === 'subscription'
+  let config: { label: string; bg: string; text: string; border: string; pulse?: boolean } = type === 'subscription'
     ? SUBSCRIPTION_STATUS_MAP[normalized]
     : ORDER_STATUS_MAP[normalized];
 

@@ -544,7 +544,7 @@ const Menu: React.FC = () => {
                         }}
                       />
                       <span className="hidden text-3xl sm:text-4xl pointer-events-none">
-                        {cat.icon}
+                        {(cat as any).icon || '🍱'}
                       </span>
                     </div>
 

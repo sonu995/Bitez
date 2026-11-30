@@ -322,7 +322,7 @@ export default function RiderEarningsReport({
       `"${r.payoutStatus}"`
     ]);
 
-    const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
+    const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map((e: any) => e.join(','))].join('\n');
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
@@ -1032,7 +1032,9 @@ export default function RiderEarningsReport({
                                   {rider.name}
                                 </span>
                                 {rider.kycStatus === 'verified' && (
-                                  <ShieldCheck size={13} className="text-emerald-500" title="KYC Verified" />
+                                  <span title="KYC Verified">
+                                    <ShieldCheck size={13} className="text-emerald-500" />
+                                  </span>
                                 )}
                               </div>
                               <p className="text-[11px] text-slate-400 font-mono">

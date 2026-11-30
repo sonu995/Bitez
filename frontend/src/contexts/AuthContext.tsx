@@ -5,6 +5,7 @@ import { User } from '../types';
 interface AuthContextType {
   user: User | null;
   hasActiveSub: boolean;
+  isSubscriber?: boolean;
   userSubscription: any;
   login: (email: string, password: string) => Promise<User | null>;
   register: (userData: any) => Promise<User | null>;

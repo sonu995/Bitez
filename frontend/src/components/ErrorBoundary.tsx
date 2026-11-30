@@ -50,7 +50,7 @@ export class ErrorBoundary extends Component<Props, State> {
               We encountered an unexpected issue while rendering this screen. Your data and account are safe.
             </p>
 
-            {this.state.error && process.env.NODE_ENV !== 'production' && (
+            {this.state.error && import.meta.env.DEV && (
               <div className="mb-6 p-3 bg-stone-100 rounded-xl text-left text-xs font-mono text-stone-700 overflow-x-auto max-h-32">
                 {this.state.error.message}
               </div>

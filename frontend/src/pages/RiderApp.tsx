@@ -60,7 +60,6 @@ import {
   QrCode,
   LogOut,
   UserPlus,
-  IdCard,
   User,
   Lock,
   EyeOff

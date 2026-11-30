@@ -231,7 +231,7 @@ export const subscriptionsAPI = {
   getCutoffStatus: () =>
     fetch(`${BASE_URL}/subscriptions/cutoff-status`, { headers: headers() }).then(handleResponse),
 
-  skipMeal: (id: string, data?: { mealType?: 'lunch' | 'dinner'; date?: string; reason?: string }) =>
+  skipMeal: (id: string, data?: { mealType?: 'lunch' | 'dinner' | 'breakfast' | string; date?: string; reason?: string }) =>
     fetch(`${BASE_URL}/subscriptions/${id}/skip-meal`, {
       method: 'PUT',
       headers: headers(),
@@ -270,7 +270,20 @@ export const ordersAPI = {
   getById: (id: string) =>
     fetch(`${BASE_URL}/orders/${id}`, { headers: headers() }).then(handleResponse),
 
-  create: (data: { items: any[]; totalAmount: number; deliveryAddress: string; paymentMethod?: string }) =>
+  create: (data: {
+    items: any[];
+    totalAmount: number;
+    deliveryAddress: string;
+    customerName?: string;
+    customerPhone?: string;
+    paymentMethod?: string;
+    isExtraOrder?: boolean;
+    deliverWithMeal?: boolean;
+    attachedMealSlot?: string;
+    attachedMealDate?: string;
+    orderType?: string;
+    notes?: string;
+  }) =>
     fetch(`${BASE_URL}/orders`, {
       method: 'POST',
       headers: headers(),
