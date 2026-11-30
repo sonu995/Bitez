@@ -45,6 +45,8 @@ import { ordersAPI, subscriptionsAPI, menuAPI, extrasAPI } from '../services/api
 import SkipMealModal from '../components/SkipMealModal';
 import OrderExtraModal from '../components/OrderExtraModal';
 import MealLoadingScreen from '../components/MealLoadingScreen';
+import { formatCurrency, formatDate } from '../utils';
+import { StatusBadge } from '../components/ui';
 
 const DEFAULT_DASHBOARD_EXTRAS = [
   { _id: 'extra-1', id: 'extra-1', name: 'Extra Butter Roti (2 pcs)', price: 15, category: 'Roti', image: 'https://images.pexels.com/photos/10860591/pexels-photo-10860591.jpeg?auto=compress&cs=tinysrgb&w=200' },
@@ -533,24 +535,6 @@ export default function Dashboard() {
       alert(err.message || 'Failed to save preferences');
     } finally {
       setPrefSaving(false);
-    }
-  };
-
-  // Status Badge Helper
-  const getStatusBadge = (status: string) => {
-    switch (status) {
-      case 'confirmed':
-        return 'bg-blue-50 text-blue-700 border-blue-200';
-      case 'preparing':
-        return 'bg-amber-50 text-amber-700 border-amber-200';
-      case 'on-the-way':
-        return 'bg-[#B91C1C] text-white border-[#B91C1C] animate-pulse';
-      case 'delivered':
-        return 'bg-emerald-50 text-emerald-700 border-emerald-200';
-      case 'cancelled':
-        return 'bg-rose-50 text-rose-700 border-rose-200';
-      default:
-        return 'bg-stone-100 text-stone-700 border-stone-200';
     }
   };
 
@@ -1186,16 +1170,14 @@ export default function Dashboard() {
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
                             <span className="font-semibold text-xs text-stone-900 font-mono">#{id.slice(-6).toUpperCase()}</span>
-                            <span className={`text-[10px] font-semibold px-2 py-0.5 rounded border ${getStatusBadge(o.status)}`}>
-                              {o.status.toUpperCase()}
-                            </span>
+                            <StatusBadge status={o.status} size="sm" />
                           </div>
                           <p className="text-xs text-stone-600 truncate max-w-sm mt-0.5">{itemSummary}</p>
                         </div>
                       </div>
 
                       <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
-                        <span className="font-semibold text-sm text-stone-900 tabular-nums">₹{o.totalAmount}</span>
+                        <span className="font-semibold text-sm text-stone-900 tabular-nums">{formatCurrency(o.totalAmount)}</span>
                         <Link
                           to={`/track/${id}`}
                           className="px-3 py-1 bg-white hover:bg-stone-50 text-stone-800 border border-stone-200 rounded-lg text-xs font-medium transition"
@@ -1754,11 +1736,9 @@ export default function Dashboard() {
                 <div className="min-w-0">
                   <div className="flex items-center gap-2.5 mb-1">
                     <span className="font-black text-stone-900 text-sm">#{id.slice(-6).toUpperCase()}</span>
-                    <span className={`text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border ${getStatusBadge(o.status)}`}>
-                      {o.status.toUpperCase()}
-                    </span>
+                    <StatusBadge status={o.status} size="sm" />
                     <span className="text-xs text-stone-400">
-                      {new Date(o.createdAt || Date.now()).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
+                      {formatDate(o.createdAt || Date.now(), 'short')}
                     </span>
                   </div>
                   <p className="text-xs sm:text-sm text-stone-700 font-semibold truncate max-w-md">{itemNames}</p>
@@ -1766,7 +1746,7 @@ export default function Dashboard() {
                 </div>
 
                 <div className="flex items-center justify-between md:justify-end gap-4 w-full md:w-auto shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-stone-100">
-                  <span className="text-lg font-black text-stone-900">₹{o.totalAmount}</span>
+                  <span className="text-lg font-black text-stone-900">{formatCurrency(o.totalAmount)}</span>
                   <Link
                     to={`/track/${id}`}
                     className="px-4 py-2 bg-red-50 hover:bg-[#B91C1C] text-[#B91C1C] hover:text-white border border-red-200 rounded-xl text-xs font-black transition"

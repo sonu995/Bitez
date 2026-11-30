@@ -4,6 +4,8 @@ import { Calendar, Package, Star, Clock, MapPin, Phone, Repeat, MessageCircle, R
 import { useAuth } from '../contexts/AuthContext';
 import FeedbackModal from '../components/FeedbackModal';
 import { ordersAPI } from '../services/api';
+import { formatCurrency, formatDate, formatTime } from '../utils';
+import { StatusBadge, EmptyState } from '../components/ui';
 
 const Orders: React.FC = () => {
   const { user } = useAuth();
@@ -23,8 +25,8 @@ const Orders: React.FC = () => {
           const itemNames = Array.isArray(o.items)
             ? o.items.map((i: any) => typeof i === 'string' ? i : `${i.name || 'Item'} x${i.quantity || 1}`)
             : ['Special Meal'];
-          const orderDate = o.createdAt ? new Date(o.createdAt).toLocaleDateString('en-IN') : 'Recent';
-          const orderTime = o.createdAt ? new Date(o.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '12:30 PM';
+          const orderDate = o.createdAt ? formatDate(o.createdAt, 'short') : 'Recent';
+          const orderTime = o.createdAt ? formatTime(o.createdAt) : '12:30 PM';
 
           return {
             id: o.orderId || o._id || o.id,
@@ -58,28 +60,6 @@ const Orders: React.FC = () => {
   useEffect(() => {
     fetchUserOrders();
   }, [user]);
-
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case 'confirmed': return 'bg-blue-50 text-blue-700 border border-blue-200';
-      case 'preparing': return 'bg-amber-50 text-amber-700 border border-amber-200';
-      case 'on-the-way': return 'bg-[#B91C1C] text-white shadow-xs';
-      case 'delivered': return 'bg-emerald-50 text-emerald-700 border border-emerald-200';
-      case 'cancelled': return 'bg-rose-50 text-rose-700 border border-rose-200 line-through';
-      default: return 'bg-slate-100 text-slate-700 border border-slate-200';
-    }
-  };
-
-  const getStatusText = (status: string) => {
-    switch (status) {
-      case 'confirmed': return 'Order Confirmed';
-      case 'preparing': return 'Being Prepared';
-      case 'on-the-way': return 'Out for Delivery';
-      case 'delivered': return 'Delivered';
-      case 'cancelled': return 'Cancelled';
-      default: return status;
-    }
-  };
 
   const filteredOrders = orders.filter(order => {
     if (activeTab === 'all') return true;
@@ -147,17 +127,13 @@ const Orders: React.FC = () => {
         {/* Orders List */}
         <div className="space-y-6">
           {filteredOrders.length === 0 ? (
-            <div className="text-center py-12">
-              <Package className="w-16 h-16 text-stone-400 mx-auto mb-4" />
-              <h3 className="text-lg font-semibold text-stone-900 mb-2">No orders found</h3>
-              <p className="text-stone-600 mb-6">Explore our fresh menu and place your first instant order</p>
-              <Link 
-                to="/menu" 
-                className="bg-[#B91C1C] text-white px-6 py-3 rounded-xl font-bold shadow-md hover:bg-[#991B1B] transition-all inline-block"
-              >
-                Explore Instant Order Menu
-              </Link>
-            </div>
+            <EmptyState
+              icon={Package}
+              title="No orders found"
+              description="Explore our fresh menu and place your first instant order"
+              actionLabel="Explore Instant Order Menu"
+              actionTo="/menu"
+            />
           ) : (
             filteredOrders.map((order) => (
               <div key={order.id} className="bg-white rounded-xl shadow-sm p-6">
@@ -184,11 +160,9 @@ const Orders: React.FC = () => {
                         <p className="text-sm text-stone-600">{order.items.join(', ')}</p>
                       </div>
                       <div className="text-right">
-                        <p className="text-lg font-bold text-stone-900">₹{order.amount}</p>
+                        <p className="text-lg font-bold text-stone-900">{formatCurrency(order.amount)}</p>
                         <div className="flex flex-col items-end gap-1 mt-1">
-                          <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusColor(order.status)}`}>
-                            {getStatusText(order.status)}
-                          </span>
+                          <StatusBadge status={order.status} />
                           {order.paymentMethod === 'Cash on Delivery' ? (
                             order.paymentStatus === 'paid' ? (
                               <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
@@ -196,7 +170,7 @@ const Orders: React.FC = () => {
                               </span>
                             ) : (
                               <span className="text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">
-                                💵 Pay ₹{order.amount} on Arrival
+                                💵 Pay {formatCurrency(order.amount)} on Arrival
                               </span>
                             )
                           ) : order.paymentMethod?.includes('Wallet') ? (

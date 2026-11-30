@@ -20,6 +20,7 @@ export { default as TodaysMessMenu } from './TodaysMessMenu';
 export { default as VideoFeedbackSection } from './VideoFeedbackSection';
 
 // Common UI Components
+export * from './ui';
 export { default as MealLoadingScreen } from './MealLoadingScreen';
 export { default as NotificationSystem } from './NotificationSystem';
 export { default as LiveDeliveryMap } from './LiveDeliveryMap';
