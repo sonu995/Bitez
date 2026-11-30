@@ -25,6 +25,10 @@ const UserSchema = new mongoose.Schema({
   walletTransactions: { type: Array, default: [] }
 }, { timestamps: true });
 
+// Performance indexes for user search and role-based auth
+UserSchema.index({ role: 1 });
+UserSchema.index({ phone: 1 });
+
 // Hash password before saving
 UserSchema.pre('save', async function (next) {
   if (!this.isModified('password')) return next();

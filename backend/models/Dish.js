@@ -21,6 +21,10 @@ const DishSchema = new mongoose.Schema({
   isAvailable: { type: Boolean, default: true }
 }, { timestamps: true });
 
+// Performance indexes for menu and dish queries
+DishSchema.index({ category: 1, isAvailable: 1 });
+DishSchema.index({ isVeg: 1 });
+
 const MongooseDish = mongoose.models.Dish || mongoose.model('Dish', DishSchema);
 
 module.exports = getModel('dishes', MongooseDish);

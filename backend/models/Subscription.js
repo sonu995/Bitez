@@ -52,6 +52,10 @@ const SubscriptionSchema = new mongoose.Schema({
   resumedAt: { type: String, default: null }
 }, { timestamps: true, strict: false });
 
+// Performance indexes for subscription queries
+SubscriptionSchema.index({ userId: 1, status: 1 });
+SubscriptionSchema.index({ status: 1, endDate: -1 });
+
 const MongooseSubscription = mongoose.models.Subscription || mongoose.model('Subscription', SubscriptionSchema);
 
 module.exports = getModel('subscriptions', MongooseSubscription);

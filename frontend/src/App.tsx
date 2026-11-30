@@ -10,9 +10,9 @@ import MobileBottomNav from './components/MobileBottomNav';
 
 // Core critical pages
 import Home from './pages/Home';
-import Menu from './pages/Menu';
 
 // Code-split pages for high performance & ultra-fast initial load
+const Menu = lazy(() => import('./pages/Menu'));
 const Cart = lazy(() => import('./pages/Cart'));
 const Dashboard = lazy(() => import('./pages/Dashboard'));
 const Login = lazy(() => import('./pages/Login'));

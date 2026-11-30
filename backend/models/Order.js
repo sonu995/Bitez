@@ -56,6 +56,11 @@ const OrderSchema = new mongoose.Schema({
   deliveredAt: { type: String, default: null }
 }, { timestamps: true });
 
+// Performance indexes for faster querying
+OrderSchema.index({ userId: 1, createdAt: -1 });
+OrderSchema.index({ status: 1, createdAt: -1 });
+OrderSchema.index({ orderId: 1 });
+
 const MongooseOrder = mongoose.models.Order || mongoose.model('Order', OrderSchema);
 
 module.exports = getModel('orders', MongooseOrder);

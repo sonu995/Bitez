@@ -288,8 +288,8 @@ export default function Dashboard() {
   const currentSlotTarget = currentShift.name.includes('Dinner')
     ? 'Dinner'
     : currentShift.name.includes('Breakfast')
-    ? 'Breakfast'
-    : 'Lunch';
+      ? 'Breakfast'
+      : 'Lunch';
 
   // Current meal extras: ONLY orders bundled with current/today's meal
   const currentMealExtras = useMemo(() => {
@@ -302,7 +302,7 @@ export default function Dashboard() {
 
     // Filter to valid pack-with-meal orders only (ignore instant standalone orders)
     // ONLY show ACTIVE, IN-PROGRESS orders. Once delivered, cancelled, or refunded, remove immediately!
-    const validOrders = attachedMealExtras.filter(o => 
+    const validOrders = attachedMealExtras.filter(o =>
       o.deliverWithMeal === true &&
       o.status !== 'delivered' &&
       o.deliveryStatus !== 'Delivered' &&
@@ -334,7 +334,7 @@ export default function Dashboard() {
     if (todayActiveOrders.length > 0) return todayActiveOrders;
 
     // 3. Most recent active / in-progress unfulfilled order for current/upcoming delivery
-    const pendingOrders = validOrders.filter(o => 
+    const pendingOrders = validOrders.filter(o =>
       o.status === 'confirmed' || o.status === 'preparing' || o.status === 'packed' || o.status === 'on-the-way' || o.status === 'dispatched'
     );
 
@@ -346,7 +346,7 @@ export default function Dashboard() {
       // Do NOT show stale active orders from past dates
       if (targetDate && targetDate < todayStr) return [];
 
-      return pendingOrders.filter(o => 
+      return pendingOrders.filter(o =>
         (o.attachedMealDate || (o.createdAt ? o.createdAt.split('T')[0] : '')) === targetDate &&
         (o.attachedMealSlot || o.mealSlot) === targetSlot
       );
@@ -385,8 +385,8 @@ export default function Dashboard() {
   const currentSlotKey = currentSlotTarget.toLowerCase();
   const currentSlotMeal = mealDeliveryStatus?.[currentSlotKey] || (
     mealDeliveryStatus?.breakfast?.canAddExtra ? mealDeliveryStatus?.breakfast :
-    mealDeliveryStatus?.lunch?.canAddExtra ? mealDeliveryStatus?.lunch :
-    mealDeliveryStatus?.dinner
+      mealDeliveryStatus?.lunch?.canAddExtra ? mealDeliveryStatus?.lunch :
+        mealDeliveryStatus?.dinner
   );
   const isMealDelivered = Boolean(currentSlotMeal?.isDelivered);
   const isMealOutForDelivery = Boolean(currentSlotMeal?.isOutForDelivery);
@@ -398,11 +398,11 @@ export default function Dashboard() {
       return;
     }
     if (!canPackAnyMeal) {
-      alert(isMealDelivered 
+      alert(isMealDelivered
         ? 'This meal has already been delivered. Extra food cannot be added. Please wait for your next eligible meal.'
-        : isMealOutForDelivery 
-        ? 'This meal is out for delivery. Extra food cannot be added once dispatched.'
-        : 'Extra food can only be ordered together with an active mess meal. No eligible meal is available right now.');
+        : isMealOutForDelivery
+          ? 'This meal is out for delivery. Extra food cannot be added once dispatched.'
+          : 'Extra food can only be ordered together with an active mess meal. No eligible meal is available right now.');
       return;
     }
     addToCart({
@@ -582,7 +582,7 @@ export default function Dashboard() {
 
       {/* ── 1. UNIFIED STAT CARDS ROW (2x2 on Mobile, 4-col on Desktop) ── */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
-        
+
         {/* Card 1: Active Meal Balance with Progress Bar */}
         <div className="bg-white border border-stone-200 rounded-xl p-4 sm:p-5 shadow-2xs hover:border-stone-300 transition-colors flex flex-col justify-between">
           <div>
@@ -752,13 +752,12 @@ export default function Dashboard() {
                     return (
                       <div key={s.step} className="flex flex-col items-center">
                         <div
-                          className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold transition-colors shadow-xs ${
-                            isCurrent
+                          className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold transition-colors shadow-xs ${isCurrent
                               ? 'bg-[#B91C1C] text-white ring-2 ring-red-200'
                               : isDone
-                              ? 'bg-emerald-600 text-white'
-                              : 'bg-white border border-stone-200 text-stone-400'
-                          }`}
+                                ? 'bg-emerald-600 text-white'
+                                : 'bg-white border border-stone-200 text-stone-400'
+                            }`}
                         >
                           <StepIcon className="w-4 h-4" />
                         </div>
@@ -1025,9 +1024,8 @@ export default function Dashboard() {
               </div>
 
               <div className="flex items-center gap-2">
-                <span className={`text-[11px] font-medium px-2.5 py-0.5 rounded border ${
-                  isSubscriber ? 'text-[#B91C1C] bg-red-50 border-red-200' : 'text-amber-800 bg-amber-50 border-amber-200'
-                }`}>
+                <span className={`text-[11px] font-medium px-2.5 py-0.5 rounded border ${isSubscriber ? 'text-[#B91C1C] bg-red-50 border-red-200' : 'text-amber-800 bg-amber-50 border-amber-200'
+                  }`}>
                   {isSubscriber ? 'Packed together' : 'Subscribers only'}
                 </span>
 
@@ -1069,11 +1067,10 @@ export default function Dashboard() {
                     <button
                       disabled={!canPackAnyMeal && isSubscriber}
                       onClick={() => handleAddExtra(item)}
-                      className={`flex-1 text-[11px] font-medium py-1 rounded-md transition ${
-                        !canPackAnyMeal && isSubscriber
+                      className={`flex-1 text-[11px] font-medium py-1 rounded-md transition ${!canPackAnyMeal && isSubscriber
                           ? 'bg-stone-100 text-stone-400 cursor-not-allowed opacity-50'
                           : 'bg-stone-100 hover:bg-stone-200 text-stone-700 cursor-pointer'
-                      }`}
+                        }`}
                       title={!canPackAnyMeal ? (isMealDelivered ? "Meal Delivered" : isMealOutForDelivery ? "Meal Out for Delivery" : "Unavailable") : isSubscriber ? "Add to cart" : "Subscribers only"}
                     >
                       {!canPackAnyMeal && isSubscriber ? (isMealDelivered ? 'Delivered' : 'Dispatched') : isSubscriber ? '+ Cart' : 'Locked'}
@@ -1222,11 +1219,10 @@ export default function Dashboard() {
                       className="p-1 hover:scale-125 transition-transform cursor-pointer"
                     >
                       <Star
-                        className={`w-7 h-7 ${
-                          star <= mealRating
+                        className={`w-7 h-7 ${star <= mealRating
                             ? 'text-amber-400 fill-amber-400'
                             : 'text-slate-200 hover:text-amber-300'
-                        }`}
+                          }`}
                       />
                     </button>
                   ))}
@@ -1244,11 +1240,10 @@ export default function Dashboard() {
                             isSelected ? prev.filter((t) => t !== tag) : [...prev, tag]
                           );
                         }}
-                        className={`text-[11px] font-bold px-3 py-1 rounded-xl transition cursor-pointer border ${
-                          isSelected
+                        className={`text-[11px] font-bold px-3 py-1 rounded-xl transition cursor-pointer border ${isSelected
                             ? 'bg-[#B91C1C] text-white border-[#B91C1C] shadow-2xs'
                             : 'bg-[#FAF7F2] text-stone-600 border-stone-200 hover:bg-stone-100'
-                        }`}
+                          }`}
                       >
                         {isSelected ? '✓ ' : '+ '}{tag}
                       </button>
@@ -1511,19 +1506,18 @@ export default function Dashboard() {
   // ══════════════════════════════════════════════════════════════
   const renderSubscriptionTab = () => (
     <div className="space-y-6">
-      
+
       {/* Plan Header Card */}
       <div className="bg-white border border-stone-200/90 rounded-3xl p-6 sm:p-8 shadow-sm">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-6 border-b border-stone-100">
           <div>
             <div className="flex items-center gap-2 mb-1.5">
-              <span className={`text-[10px] font-black uppercase tracking-widest px-3 py-0.5 rounded-full border ${
-                subscription?.status === 'active'
+              <span className={`text-[10px] font-black uppercase tracking-widest px-3 py-0.5 rounded-full border ${subscription?.status === 'active'
                   ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
                   : subscription?.status === 'paused'
-                  ? 'bg-amber-50 text-amber-800 border-amber-200'
-                  : 'bg-rose-50 text-rose-800 border-rose-200'
-              }`}>
+                    ? 'bg-amber-50 text-amber-800 border-amber-200'
+                    : 'bg-rose-50 text-rose-800 border-rose-200'
+                }`}>
                 {subscription?.status === 'active' ? '● Active Meal Pass' : subscription?.status === 'paused' ? '⏸️ Paused' : 'Expired'}
               </span>
               <span className="text-xs text-stone-400 font-mono">ID: #{String(subscription?._id || 'PASS').slice(-6).toUpperCase()}</span>
@@ -1796,11 +1790,10 @@ export default function Dashboard() {
               key={amt}
               type="button"
               onClick={() => setTopupAmount(amt)}
-              className={`py-3 rounded-2xl font-black text-sm border transition-all cursor-pointer ${
-                topupAmount === amt
+              className={`py-3 rounded-2xl font-black text-sm border transition-all cursor-pointer ${topupAmount === amt
                   ? 'border-[#B91C1C] bg-red-50 text-[#B91C1C] shadow-2xs'
                   : 'border-stone-200 hover:border-slate-300 text-stone-700 bg-white'
-              }`}
+                }`}
             >
               ₹{amt}
             </button>
@@ -1980,11 +1973,10 @@ export default function Dashboard() {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as any)}
-                className={`snap-start flex-1 min-w-[95px] sm:min-w-0 py-2 px-3 rounded-lg font-medium text-xs sm:text-sm transition text-center cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap select-none ${
-                  isActive
+                className={`snap-start flex-1 min-w-[95px] sm:min-w-0 py-2 px-3 rounded-lg font-medium text-xs sm:text-sm transition text-center cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap select-none ${isActive
                     ? 'bg-[#B91C1C] text-white font-semibold shadow-xs'
                     : 'text-stone-600 hover:text-stone-900 hover:bg-stone-50'
-                }`}
+                  }`}
               >
                 <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-white' : 'text-stone-500'}`} />
                 <span>{tab.label}</span>
@@ -2362,11 +2354,10 @@ export default function Dashboard() {
                     <button
                       key={cat.key}
                       onClick={() => setExtrasCategoryFilter(cat.key as any)}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-black transition cursor-pointer shrink-0 flex items-center gap-1 ${
-                        extrasCategoryFilter === cat.key
+                      className={`px-3 py-1.5 rounded-xl text-xs font-black transition cursor-pointer shrink-0 flex items-center gap-1 ${extrasCategoryFilter === cat.key
                           ? 'bg-[#B91C1C] text-white shadow-xs'
                           : 'bg-white hover:bg-slate-200/70 text-stone-700 border border-stone-200'
-                      }`}
+                        }`}
                     >
                       <span>{cat.icon}</span>
                       <span>{cat.label}</span>
@@ -2431,11 +2422,10 @@ export default function Dashboard() {
                         <button
                           disabled={!canPackAnyMeal && isSubscriber}
                           onClick={() => handleAddExtra(item)}
-                          className={`flex-1 text-[10px] font-black py-2 rounded-xl transition-colors ${
-                            !canPackAnyMeal && isSubscriber
+                          className={`flex-1 text-[10px] font-black py-2 rounded-xl transition-colors ${!canPackAnyMeal && isSubscriber
                               ? 'bg-stone-100 text-stone-400 cursor-not-allowed opacity-50'
                               : 'bg-stone-100 hover:bg-red-50 text-stone-700 hover:text-[#B91C1C] cursor-pointer'
-                          }`}
+                            }`}
                           title={!canPackAnyMeal ? (isMealDelivered ? "Meal Delivered" : isMealOutForDelivery ? "Meal Out for Delivery" : "Unavailable") : isSubscriber ? "Add to cart" : "Subscribers only"}
                         >
                           {!canPackAnyMeal && isSubscriber ? (isMealDelivered ? '🔒 Delivered' : '🚫 Out') : isSubscriber ? '+ Cart' : '🔒 Locked'}
@@ -2447,13 +2437,12 @@ export default function Dashboard() {
                             setAllExtrasModalOpen(false);
                             handleOpenExtraModal(item);
                           }}
-                          className={`flex-1 text-[10px] font-black py-2 rounded-xl transition-all flex items-center justify-center gap-1 ${
-                            !canPackAnyMeal
+                          className={`flex-1 text-[10px] font-black py-2 rounded-xl transition-all flex items-center justify-center gap-1 ${!canPackAnyMeal
                               ? 'bg-slate-200 text-stone-400 border border-slate-300 cursor-not-allowed opacity-60 hover:scale-100 active:scale-100'
                               : isSubscriber
-                              ? 'bg-gradient-to-r from-[#B91C1C] to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white cursor-pointer shadow-2xs hover:scale-[1.02] active:scale-95'
-                              : 'bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 cursor-pointer shadow-2xs hover:scale-[1.02] active:scale-95'
-                          }`}
+                                ? 'bg-gradient-to-r from-[#B91C1C] to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white cursor-pointer shadow-2xs hover:scale-[1.02] active:scale-95'
+                                : 'bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 cursor-pointer shadow-2xs hover:scale-[1.02] active:scale-95'
+                            }`}
                           title={!canPackAnyMeal ? (isMealDelivered ? "Meal Delivered" : isMealOutForDelivery ? "Meal Out for Delivery" : "Unavailable") : isSubscriber ? "Order to deliver inside your scheduled meal" : "Exclusive to active subscribers"}
                         >
                           {!canPackAnyMeal ? (

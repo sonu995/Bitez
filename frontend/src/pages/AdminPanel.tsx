@@ -65,10 +65,12 @@ import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { plansAPI, menuAPI, extrasAPI, subscriptionsAPI, adminAPI, dishesAPI } from '../services/api';
 import TiffinMateLogo from '../components/TiffinMateLogo';
-import DeliveryRidersSuite from '../components/admin/DeliveryRidersSuite';
-import RiderEarningsReport from '../components/admin/RiderEarningsReport';
-import CustomerManagementSuite from '../components/admin/CustomerManagementSuite';
-import SubscriptionManagementSuite from '../components/admin/SubscriptionManagementSuite';
+
+// Code-split heavy admin sub-suites to optimize initial bundle size
+const DeliveryRidersSuite = React.lazy(() => import('../components/admin/DeliveryRidersSuite'));
+const RiderEarningsReport = React.lazy(() => import('../components/admin/RiderEarningsReport'));
+const CustomerManagementSuite = React.lazy(() => import('../components/admin/CustomerManagementSuite'));
+const SubscriptionManagementSuite = React.lazy(() => import('../components/admin/SubscriptionManagementSuite'));
 
 // ─── TYPES ────────────────────────────────────────────────────────
 interface Plan {
@@ -6126,28 +6128,32 @@ export default function AdminPanel() {
               3. TAB: DELIVERY & RIDERS MANAGEMENT (EXTENSIVE)
           ══════════════════════════════════════════════════════════ */}
           {activeTab === 'delivery' && (
-            <DeliveryRidersSuite
-              riders={riders}
-              setRiders={setRiders}
-              dispatchRoster={dispatchRoster}
-              setDispatchRoster={setDispatchRoster}
-              orders={liveOrders}
-              setOrders={setLiveOrders}
-              deliveryZones={deliveryZones}
-              subscribers={subscribers}
-              complaints={complaints}
-              onNotify={(msg, type) => setToast({ msg, type })}
-              initialSubTab={searchParams.get('sub') || 'overview'}
-            />
+            <React.Suspense fallback={<div className="p-12 text-center text-sm font-bold text-slate-400">Loading Delivery Suite...</div>}>
+              <DeliveryRidersSuite
+                riders={riders}
+                setRiders={setRiders}
+                dispatchRoster={dispatchRoster}
+                setDispatchRoster={setDispatchRoster}
+                orders={liveOrders}
+                setOrders={setLiveOrders}
+                deliveryZones={deliveryZones}
+                subscribers={subscribers}
+                complaints={complaints}
+                onNotify={(msg, type) => setToast({ msg, type })}
+                initialSubTab={searchParams.get('sub') || 'overview'}
+              />
+            </React.Suspense>
           )}
 
           {/* ══════════════════════════════════════════════════════════
               TAB: RIDER EARNINGS REPORT (DAILY, MONTHLY, PER RIDER)
           ══════════════════════════════════════════════════════════ */}
           {activeTab === 'rider-earnings' && (
-            <RiderEarningsReport
-              onNotify={(msg, type) => setToast({ msg, type })}
-            />
+            <React.Suspense fallback={<div className="p-12 text-center text-sm font-bold text-slate-400">Loading Earnings Report...</div>}>
+              <RiderEarningsReport
+                onNotify={(msg, type) => setToast({ msg, type })}
+              />
+            </React.Suspense>
           )}
 
           {/* ══════════════════════════════════════════════════════════
@@ -9935,7 +9941,9 @@ export default function AdminPanel() {
               7. TAB: STUDENT SUBSCRIPTIONS & COMPLETE MANAGEMENT SUITE
           ══════════════════════════════════════════════════════════ */}
           {activeTab === 'subscribers' && (
-            <SubscriptionManagementSuite />
+            <React.Suspense fallback={<div className="p-12 text-center text-sm font-bold text-slate-400">Loading Subscriptions Suite...</div>}>
+              <SubscriptionManagementSuite />
+            </React.Suspense>
           )}
 
           {/* ══════════════════════════════════════════════════════════
@@ -11404,7 +11412,9 @@ export default function AdminPanel() {
               TAB: CUSTOMER MANAGEMENT & CRM (COMPLETE BITEZ SUITE)
           ══════════════════════════════════════════════════════════ */}
           {(activeTab === 'users' || activeTab === 'customers' || activeTab === 'customer') && (
-            <CustomerManagementSuite />
+            <React.Suspense fallback={<div className="p-12 text-center text-sm font-bold text-slate-400">Loading Customer Suite...</div>}>
+              <CustomerManagementSuite />
+            </React.Suspense>
           )}
 
           {/* ══════════════════════════════════════════════════════════
