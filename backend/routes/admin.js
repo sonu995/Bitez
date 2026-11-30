@@ -3279,25 +3279,6 @@ router.delete('/users/:id', protect, adminOnly, async (req, res) => {
   }
 });
 
-// ── COMPATIBILITY ALIASES ─────────────────────────────────────
-router.use('/dispatch-roster', (req, res, next) => {
-  const orig = req.url;
-  req.url = '/dispatch' + (orig === '/' ? '' : orig);
-  router.handle(req, res, next);
-});
-
-router.use('/skip-requests', (req, res, next) => {
-  const orig = req.url;
-  req.url = '/skips' + (orig === '/' ? '' : orig);
-  router.handle(req, res, next);
-});
-
-router.use('/delivery-routes', (req, res, next) => {
-  const orig = req.url;
-  req.url = '/routes' + (orig === '/' ? '' : orig);
-  router.handle(req, res, next);
-});
-
 // ── WIPE / CLEAR ALL BACKEND DATA ──────────────────────────────
 // @route   POST /api/admin/clear-all-data
 // @desc    Clear all operational and transactional data (orders, dispatches, subscriptions, complaints, payouts)

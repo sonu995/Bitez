@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Send, AlertCircle } from 'lucide-react';
+import { X } from 'lucide-react';
 import { complaintsAPI } from '../services/api';
 
 interface ComplaintFormProps {

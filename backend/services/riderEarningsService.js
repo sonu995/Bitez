@@ -5,44 +5,12 @@ const Order = getModel('orders');
 const DispatchRoster = getModel('dispatchRoster');
 const RiderPayout = getModel('riderPayouts');
 
-// Robust seeded random generator for stable mock data
-function seededRandom(seed) {
-  const str = String(seed || 'fleet');
-  let hash = 0;
-  for (let i = 0; i < str.length; i++) {
-    hash = (hash << 5) - hash + str.charCodeAt(i);
-    hash |= 0;
-  }
-  const x = Math.sin(Math.abs(hash) + 1) * 10000;
-  return x - Math.floor(x);
-}
-
 // Helper to get formatted date string YYYY-MM-DD
 function formatDate(d) {
   const year = d.getFullYear();
   const month = String(d.getMonth() + 1).padStart(2, '0');
   const day = String(d.getDate()).padStart(2, '0');
   return `${year}-${month}-${day}`;
-}
-
-// Fallback fleet riders if database table is cleared
-const FALLBACK_FLEET_RIDERS = [];
-
-// Student customers & hostels for generating realistic run details
-const SAMPLE_STUDENTS = [
-  { name: 'Rahul Sharma', hostel: 'Tagore Hostel', room: '204', phone: '+91 98101 12345' },
-  { name: 'Priya Patel', hostel: 'Sarojini Hall', room: '112', phone: '+91 98202 23456' },
-  { name: 'Rohit Verma', hostel: 'Bose Hostel', room: '108', phone: '+91 98303 34567' },
-  { name: 'Sneha Rao', hostel: 'Kasturba Hostel', room: '302', phone: '+91 98404 45678' },
-  { name: 'Vikram Aditya', hostel: 'Shastri Hostel', room: '405', phone: '+91 98505 56789' },
-  { name: 'Ankit Gupta', hostel: 'Tagore Hostel', room: '102', phone: '+91 98606 67890' },
-  { name: 'Deepika Iyer', hostel: 'Sarojini Hall', room: '219', phone: '+91 98707 78901' },
-  { name: 'Karan Mehra', hostel: 'Patel Hall', room: '315', phone: '+91 98808 89012' }
-];
-
-// Generate deterministic runs for a rider on a given date if live database is empty
-function generateDeterministicRuns(rider, dateStr) {
-  return [];
 }
 
 // Get real delivery runs for a rider on a given date from live orders and dispatch items

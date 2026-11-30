@@ -12,15 +12,12 @@ import {
   CreditCard,
   Banknote,
   Clock,
-  ShieldCheck,
   Utensils,
   MapPin,
   Lock,
   ArrowRight,
   ShoppingCart,
-  Check,
-  Info,
-  ChevronRight
+  Check
 } from 'lucide-react';
 import { ordersAPI } from '../services/api';
 import { useAuth } from '../contexts/AuthContext';

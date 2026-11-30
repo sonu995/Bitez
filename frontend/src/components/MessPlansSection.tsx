@@ -44,8 +44,7 @@ const MessPlansSection: React.FC<MessPlansSectionProps> = ({
   className = '',
   plans: propPlans,
   loading: propLoading,
-  onSelectPlan,
-  userRole
+  onSelectPlan
 }) => {
   const navigate = useNavigate();
   const [internalPlans, setInternalPlans] = useState<MessPlanItem[]>([]);

@@ -10,9 +10,7 @@ import {
   Truck,
   Clock,
   CheckCircle2,
-  AlertCircle,
   Calendar,
-  CreditCard,
   User,
   ShoppingBag,
   ArrowRight,
@@ -23,17 +21,12 @@ import {
   QrCode,
   ShieldCheck,
   Shield,
-  ChevronRight,
-  RefreshCw,
   X,
   Check,
   Flame,
   HelpCircle,
-  Phone,
   LayoutDashboard,
   CalendarDays,
-  PauseCircle,
-  PlayCircle,
   RotateCcw,
   Star,
   FileText,
@@ -44,8 +37,7 @@ import {
   SkipForward,
   Pause,
   Zap,
-  Play,
-  ArrowUpRight
+  Play
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useCart } from '../contexts/CartContext';
@@ -64,36 +56,6 @@ const DEFAULT_DASHBOARD_EXTRAS = [
   { _id: 'extra-7', id: 'extra-7', name: 'Mango / Banana Shake', price: 50, category: 'Beverage', image: 'https://images.pexels.com/photos/3625372/pexels-photo-3625372.jpeg?auto=compress&cs=tinysrgb&w=200' },
   { _id: 'extra-8', id: 'extra-8', name: 'Steamed Jeera Rice Bowl', price: 40, category: 'Side', image: 'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=200' }
 ];
-
-// Fallback demo subscription for Admin preview or testing
-const DEMO_ADMIN_SUBSCRIPTION = {
-  _id: 'sub_admin_preview',
-  status: 'active',
-  planId: {
-    _id: 'plan_deluxe',
-    name: 'Standard Executive Veg Thali',
-    price: 3200,
-    mealsPerDay: 2,
-    description: 'Fresh lunch & dinner with rotis, sabzi, dal, rice & sweet'
-  },
-  billingCycle: 'monthly',
-  remainingMeals: 48,
-  totalMeals: 60,
-  startDate: new Date().toISOString(),
-  endDate: new Date(Date.now() + 24 * 24 * 60 * 60 * 1000).toISOString(),
-  hostelAddress: 'Tagore Hostel, Room 204',
-  room: '204',
-  zoneCode: 'Z-1',
-  dietPreference: 'Homestyle North Indian Veg',
-  skipHistory: [
-    {
-      date: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
-      mealType: 'Dinner',
-      reason: 'Exam night preparation',
-      walletRefund: 50
-    }
-  ]
-};
 
 export default function Dashboard() {
   const navigate = useNavigate();
@@ -233,17 +195,10 @@ export default function Dashboard() {
         setEditRoom(subRes.value.subscription.room || user?.room || '204');
         setEditDiet(subRes.value.subscription.dietPreference || user?.dietPreference || 'Homestyle North Indian Veg');
       } else {
-        if (user?.role === 'admin') {
-          setSubscription(DEMO_ADMIN_SUBSCRIPTION);
-          setEditHostel(user?.hostel || 'Tagore Hostel');
-          setEditRoom(user?.room || '204');
-          setEditDiet(user?.dietPreference || 'Homestyle North Indian Veg');
-        } else {
-          setSubscription(null);
-          setEditHostel(user?.hostel || 'Tagore Hostel');
-          setEditRoom(user?.room || '204');
-          setEditDiet(user?.dietPreference || 'Homestyle North Indian Veg');
-        }
+        setSubscription(null);
+        setEditHostel(user?.hostel || 'Tagore Hostel');
+        setEditRoom(user?.room || '204');
+        setEditDiet(user?.dietPreference || 'Homestyle North Indian Veg');
       }
 
       if (menuRes.status === 'fulfilled') {
@@ -609,8 +564,8 @@ export default function Dashboard() {
     );
   }
 
-  // Effective active subscription: real subscription or admin preview mode
-  const effectiveSubscription = subscription || (user?.role === 'admin' ? DEMO_ADMIN_SUBSCRIPTION : null);
+  // Effective active subscription
+  const effectiveSubscription = subscription;
 
   // If user is not logged in, redirect to login
   if (!user && !authLoading) {
@@ -622,8 +577,7 @@ export default function Dashboard() {
     return <Navigate to="/mess" replace />;
   }
 
-  // Active subscription reference (ensures safe non-null for admin preview)
-  const activeSubscription = effectiveSubscription || subscription;
+  const activeSubscription = subscription;
 
   // Subscription calculation
   const remainingMeals = activeSubscription?.remainingMeals ?? 30;

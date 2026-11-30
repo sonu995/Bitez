@@ -1,6 +1,35 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Star, Plus, Minus, ChevronDown, ChevronUp, CheckCircle2, Clock, ArrowRight, ArrowLeft, ShieldCheck, Utensils, Leaf, MapPin, Zap, HelpCircle, MessageCircle, Search, SlidersHorizontal, ChevronLeft, ChevronRight, UtensilsCrossed, CalendarDays, Wallet, Sunrise, Sun, Moon, RotateCcw, Sparkles, Play, X, Gift, ShoppingCart, ShoppingBag, Crosshair, ChefHat, Users, TrendingUp, Award, ArrowUp, Flame } from 'lucide-react';
+import {
+  Star,
+  Plus,
+  Minus,
+  ChevronDown,
+  CheckCircle2,
+  Clock,
+  ArrowRight,
+  ArrowLeft,
+  ShieldCheck,
+  MapPin,
+  Zap,
+  HelpCircle,
+  MessageCircle,
+  Search,
+  UtensilsCrossed,
+  CalendarDays,
+  Wallet,
+  Sparkles,
+  Play,
+  X,
+  Gift,
+  ShoppingBag,
+  Crosshair,
+  ChefHat,
+  Users,
+  TrendingUp,
+  ArrowUp,
+  Flame
+} from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useCart } from '../contexts/CartContext';
 import { useAuth } from '../contexts/AuthContext';

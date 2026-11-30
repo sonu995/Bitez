@@ -10,7 +10,6 @@ import {
   Edit,
   Trash2,
   CheckCircle,
-  XCircle,
   AlertCircle,
   AlertTriangle,
   Sun,
@@ -21,7 +20,6 @@ import {
   Settings,
   Search,
   Eye,
-  Play,
   Pause,
   ChefHat,
   ChevronRight,
@@ -32,7 +30,6 @@ import {
   Zap,
   Phone,
   Bike,
-  Compass,
   CheckCircle2,
   Menu as MenuIcon,
   X,
@@ -42,17 +39,14 @@ import {
   Mail,
   Copy,
   Wallet,
-  CreditCard,
   Check,
   ShoppingBag,
   Filter,
-  Receipt,
   History,
   CalendarDays,
   ExternalLink,
   FileText,
   Tag,
-  UtensilsCrossed,
   Leaf,
   LayoutDashboard,
   ArrowRight,
@@ -116,66 +110,6 @@ const DEFAULT_EXTRAS: ExtraItem[] = [
   { _id: 'extra-8', name: 'Steamed Jeera Rice Bowl', price: 40, imageUrl: 'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=200', category: 'Side', isActive: true },
   { _id: 'extra-9', name: 'Crispy Roasted Papad (2)', price: 10, imageUrl: 'https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?auto=compress&cs=tinysrgb&w=200', category: 'Side', isActive: true },
   { _id: 'extra-10', name: 'Desi Achar & Green Chutney', price: 10, imageUrl: 'https://images.pexels.com/photos/1435904/pexels-photo-1435904.jpeg?auto=compress&cs=tinysrgb&w=200', category: 'Side', isActive: true }
-];
-
-const DEFAULT_EXTRA_ORDERS = [
-  {
-    _id: 'ord-extra-1',
-    orderId: 'EXT-9421',
-    customerName: 'Aarav Patel',
-    customerPhone: '+91 98765 43210',
-    deliveryAddress: 'Tagore Hostel, Room 204 (NC-01)',
-    mealSlot: 'Lunch Tiffin',
-    items: [
-      { name: 'Extra Butter Roti (2 pcs)', price: 15, quantity: 2, image: 'https://images.pexels.com/photos/10860591/pexels-photo-10860591.jpeg?auto=compress&cs=tinysrgb&w=200' },
-      { name: 'Hot Gulab Jamun (2 pcs)', price: 30, quantity: 1, image: 'https://images.pexels.com/photos/13435133/pexels-photo-13435133.jpeg?auto=compress&cs=tinysrgb&w=200' }
-    ],
-    totalAmount: 60,
-    paymentMethod: 'Bitez Campus Wallet',
-    status: 'preparing',
-    isExtraOrder: true,
-    orderType: 'extra_addon',
-    deliverWithMeal: true,
-    createdAt: new Date().toISOString()
-  },
-  {
-    _id: 'ord-extra-2',
-    orderId: 'EXT-9422',
-    customerName: 'Sneha Sharma',
-    customerPhone: '+91 98123 45678',
-    deliveryAddress: 'Sarojini Hostel, Room 112 (SC-02)',
-    mealSlot: 'Dinner Tiffin',
-    items: [
-      { name: 'Fresh Paneer Bhurji', price: 45, quantity: 1, image: 'https://images.pexels.com/photos/9738981/pexels-photo-9738981.jpeg?auto=compress&cs=tinysrgb&w=200' },
-      { name: 'Chilled Sweet Lassi', price: 35, quantity: 1, image: 'https://images.pexels.com/photos/10153303/pexels-photo-10153303.jpeg?auto=compress&cs=tinysrgb&w=200' }
-    ],
-    totalAmount: 80,
-    paymentMethod: 'Bitez Campus Wallet',
-    status: 'confirmed',
-    isExtraOrder: true,
-    orderType: 'extra_addon',
-    deliverWithMeal: true,
-    createdAt: new Date(Date.now() - 15 * 60000).toISOString()
-  },
-  {
-    _id: 'ord-extra-3',
-    orderId: 'EXT-9423',
-    customerName: 'Rohan Mehra',
-    customerPhone: '+91 98456 12345',
-    deliveryAddress: 'Ramanujan Hostel, Room 305 (NC-02)',
-    mealSlot: 'Lunch Tiffin',
-    items: [
-      { name: 'Fresh Curd / Boondi Raita', price: 20, quantity: 1, image: 'https://images.pexels.com/photos/4113888/pexels-photo-4113888.jpeg?auto=compress&cs=tinysrgb&w=200' },
-      { name: 'Extra Butter Roti (2 pcs)', price: 15, quantity: 1, image: 'https://images.pexels.com/photos/10860591/pexels-photo-10860591.jpeg?auto=compress&cs=tinysrgb&w=200' }
-    ],
-    totalAmount: 35,
-    paymentMethod: 'Bitez Campus Wallet',
-    status: 'delivered',
-    isExtraOrder: true,
-    orderType: 'extra_addon',
-    deliverWithMeal: true,
-    createdAt: new Date(Date.now() - 90 * 60000).toISOString()
-  }
 ];
 
 interface Subscription {

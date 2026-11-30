@@ -12,7 +12,6 @@ import {
   ShieldCheck,
   Clock,
   Sparkles,
-  Heart,
   ArrowUp,
   CheckCircle2,
   ChevronRight,

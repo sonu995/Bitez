@@ -9,7 +9,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Plus,
-  Tag,
   Sparkles,
   HelpCircle,
   MessageCircle,
@@ -20,31 +19,14 @@ import {
   MapPin,
   Clock,
   CalendarDays,
-  ChefHat,
-  RotateCcw,
-  HeartHandshake,
-  Percent,
   Award,
-  ThumbsUp,
-  Quote,
   Flame,
   X,
-  Check,
   Wallet,
-  CreditCard,
   AlertCircle,
   Calendar,
   Users,
   User,
-  Edit,
-  Sun,
-  Moon,
-  Coffee,
-  Crown,
-  TrendingUp,
-  RefreshCw,
-  Sliders,
-  Shield,
   Volume2,
   VolumeX,
   Play,
@@ -60,7 +42,7 @@ import {
   SkipForward,
   Bell
 } from 'lucide-react';
-import { useNavigate, useLocation, Navigate, Link } from 'react-router-dom';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { useAuth } from '../contexts/AuthContext';
 import { useLocationContext, POPULAR_LOCATIONS } from '../contexts/LocationContext';

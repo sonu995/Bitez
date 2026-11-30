@@ -63,12 +63,6 @@
     100% { transform: translateX(0%); }
   }
 
-  /* Marquee alias for college trust strip */
-  @keyframes marquee {
-    0% { transform: translateX(0%); }
-    100% { transform: translateX(-50%); }
-  }
-
   .animate-marquee {
     display: flex;
     width: max-content;

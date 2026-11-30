@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import {
-  Calendar,
   Clock,
   Sparkles,
   ArrowRight,
@@ -10,16 +9,10 @@ import {
   UtensilsCrossed,
   Sun,
   Moon,
-  Coffee,
-  CheckCircle2,
   Printer,
-  ChevronRight,
-  Flame,
-  Award,
-  RefreshCw,
-  Heart
+  ChevronRight
 } from 'lucide-react';
-import { menuAPI, plansAPI } from '../services/api';
+import { menuAPI } from '../services/api';
 import { useAuth } from '../contexts/AuthContext';
 import MealLoadingScreen from '../components/MealLoadingScreen';
 

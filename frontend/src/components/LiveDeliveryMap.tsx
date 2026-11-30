@@ -1,19 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { 
-  Navigation, 
   MapPin, 
   Phone, 
-  Compass, 
   Layers, 
   ZoomIn, 
   ZoomOut, 
   Crosshair, 
-  ShieldCheck, 
   Clock, 
   Bike, 
   Store,
-  ChevronRight,
-  Sparkles
+  ChevronRight
 } from 'lucide-react';
 
 interface LiveDeliveryMapProps {

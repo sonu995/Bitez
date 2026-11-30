@@ -7,7 +7,6 @@ import {
   Check,
   Building2,
   GraduationCap,
-  Sparkles,
   Clock,
   ChevronRight,
   ShieldCheck,
