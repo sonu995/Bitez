@@ -241,16 +241,23 @@ export default function InstantAdminPanel() {
     }
   };
 
+  // Strictly Instant Food Orders only (Extra Add-on orders belong exclusively in Extra Orders)
+  const instantOnlyOrders = useMemo(() => {
+    return orders.filter(
+      o => !o.isExtraOrder && o.orderType !== 'extra_addon' && !o.deliverWithMeal && o.deliveryMode !== 'with_tiffin'
+    );
+  }, [orders]);
+
   // Metrics computation
-  const incomingCount = orders.filter(o => o.status === 'confirmed').length;
-  const preparingCount = orders.filter(o => o.status === 'preparing').length;
-  const onTheWayCount = orders.filter(o => o.status === 'on-the-way').length;
-  const deliveredCount = orders.filter(o => o.status === 'delivered').length;
-  const totalRevenue = orders.reduce((sum, o) => sum + (Number(o.totalAmount) || 0), 0);
+  const incomingCount = instantOnlyOrders.filter(o => o.status === 'confirmed').length;
+  const preparingCount = instantOnlyOrders.filter(o => o.status === 'preparing').length;
+  const onTheWayCount = instantOnlyOrders.filter(o => o.status === 'on-the-way').length;
+  const deliveredCount = instantOnlyOrders.filter(o => o.status === 'delivered').length;
+  const totalRevenue = instantOnlyOrders.reduce((sum, o) => sum + (Number(o.totalAmount) || 0), 0);
 
   // Filtered orders list
   const filteredOrders = useMemo(() => {
-    return orders
+    return instantOnlyOrders
       .filter(o => {
         if (orderStatusFilter !== 'all' && o.status !== orderStatusFilter) return false;
         if (!search) return true;
@@ -262,7 +269,7 @@ export default function InstantAdminPanel() {
         return id.includes(q) || name.includes(q) || phone.includes(q) || address.includes(q);
       })
       .sort((a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime());
-  }, [orders, orderStatusFilter, search]);
+  }, [instantOnlyOrders, orderStatusFilter, search]);
 
   // Categories list from dishes
   const categories = useMemo(() => {
@@ -655,7 +662,7 @@ export default function InstantAdminPanel() {
                   {/* Status Pills */}
                   <div className="flex overflow-x-auto scrollbar-hide bg-slate-50 p-1 rounded-xl border border-slate-200/80 gap-1">
                     {[
-                      { id: 'all', label: 'All Orders', count: orders.length },
+                      { id: 'all', label: 'All Orders', count: instantOnlyOrders.length },
                       { id: 'confirmed', label: 'Incoming', count: incomingCount },
                       { id: 'preparing', label: 'Cooking', count: preparingCount },
                       { id: 'on-the-way', label: 'Dispatched', count: onTheWayCount },
@@ -718,11 +725,6 @@ export default function InstantAdminPanel() {
                               <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${getStatusBadge(order.status)}`}>
                                 {order.status.toUpperCase()}
                               </span>
-                              {order.isExtraOrder && (
-                                <span className="text-[10px] font-semibold bg-red-50 text-[#B91C1C] border border-red-200 px-2 py-0.5 rounded-md">
-                                  Tiffin Add-on
-                                </span>
-                              )}
                             </div>
 
                             <div className="flex items-center gap-2 text-xs text-slate-400">
@@ -1144,7 +1146,7 @@ export default function InstantAdminPanel() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
                 {riders.length > 0 ? (
                   riders.map((r: any) => {
-                    const assignedInstantOrders = orders.filter(
+                    const assignedInstantOrders = instantOnlyOrders.filter(
                       (o: any) =>
                         o.status !== 'delivered' &&
                         o.status !== 'cancelled' &&

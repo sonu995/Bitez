@@ -23,14 +23,13 @@ interface SavedAddress {
   fullAddress: string;
 }
 
-const EXTRA_KEYWORDS = ['extra', 'add-on', 'addon', 'roti', 'gulab jamun', 'curd', 'raita', 'papad'];
-
 export const isExtraItem = (item: any): boolean => {
   if (!item) return false;
-  if (item.isExtra) return true;
+  if (item.isExtra === true) return true;
   if (item.category === 'extras') return true;
+  if (String(item.id || '').startsWith('extra-')) return true;
   const n = (item.name || '').toLowerCase();
-  return EXTRA_KEYWORDS.some(kw => n.includes(kw));
+  return n.startsWith('extra ') || n.includes('(extra add-on)') || n.includes('(extra side)') || n.includes('add-on');
 };
 
 const PRESET_ADDRESSES = [

@@ -422,14 +422,19 @@ router.post('/', protect, async (req, res) => {
     }
     const extraItemNames = new Set((allExtraCatalog || []).map(e => (e.name || '').toLowerCase().trim()));
     const extraItemIds = new Set((allExtraCatalog || []).map(e => String(e._id || e.id)));
+    const dishIds = new Set((allDishes || []).map(d => String(d._id || d.id)));
 
     const hasExtraItems = Array.isArray(items) && items.some(it => {
       if (it.isExtra === true || it.category === 'extras') return true;
-      const itId = String(it.id || it._id || '').replace(/^extra-/, '');
+      const rawId = String(it.id || it._id || '');
+      if (rawId.startsWith('extra-')) return true;
+      const itId = rawId.replace(/^extra-/, '');
       if (extraItemIds.has(itId)) return true;
+      // If explicitly matched to an Instant Food Dish by ID, do NOT misclassify as Extra Add-on
+      if (dishIds.has(rawId)) return false;
       const itName = (it.name || '').toLowerCase().replace(/ \(extra side\)$/i, '').trim();
       if (extraItemNames.has(itName)) return true;
-      return itName.startsWith('extra ') || itName.includes('extra-') || itName.includes('add-on');
+      return itName.startsWith('extra ') || itName.includes('extra-') || itName.includes('(extra') || itName.includes('add-on');
     });
 
     const isExtraFoodOrder = Boolean(

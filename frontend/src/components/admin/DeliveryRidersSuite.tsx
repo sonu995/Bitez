@@ -239,9 +239,15 @@ export default function DeliveryRidersSuite({
   const availableRidersCount = riders.filter(r => r.status === 'available').length;
   const busyRidersCount = riders.filter(r => r.status === 'on-route' || r.status === 'busy').length;
 
+  // Strictly Instant Food orders only (Extra Add-on orders belong exclusively in Extra Orders / Mess Tiffins)
+  const instantFoodOrders = useMemo(
+    () => orders.filter(o => !o.isExtraOrder && o.orderType !== 'extra_addon' && !o.deliverWithMeal && o.deliveryMode !== 'with_tiffin'),
+    [orders]
+  );
+
   // Deliveries Counts
   const activeMessDeliveries = dispatchRoster.filter(d => (d.status || '').toLowerCase() !== 'delivered');
-  const activeInstantOrders = orders.filter(o => o.status !== 'delivered' && o.status !== 'cancelled');
+  const activeInstantOrders = instantFoodOrders.filter(o => o.status !== 'delivered' && o.status !== 'cancelled');
   const totalActiveDeliveries = activeMessDeliveries.length + activeInstantOrders.length;
 
   // Today's Mess Deliveries
@@ -250,12 +256,12 @@ export default function DeliveryRidersSuite({
   const pendingMessCount = dispatchRoster.filter(d => (d.status || '').toLowerCase() === 'pending').length;
 
   // Today's Instant Orders
-  const todayInstantOrdersCount = orders.length;
-  const newInstantCount = orders.filter(o => (o.deliveryStatus || '').toLowerCase().includes('new') || o.status === 'confirmed').length;
-  const preparingInstantCount = orders.filter(o => (o.deliveryStatus || '').toLowerCase().includes('prep') || o.status === 'preparing').length;
-  const readyInstantCount = orders.filter(o => (o.deliveryStatus || '').toLowerCase().includes('ready')).length;
-  const outInstantCount = orders.filter(o => (o.deliveryStatus || '').toLowerCase().includes('out') || o.status === 'on-the-way').length;
-  const deliveredInstantCount = orders.filter(o => o.status === 'delivered').length;
+  const todayInstantOrdersCount = instantFoodOrders.length;
+  const newInstantCount = instantFoodOrders.filter(o => (o.deliveryStatus || '').toLowerCase().includes('new') || o.status === 'confirmed').length;
+  const preparingInstantCount = instantFoodOrders.filter(o => (o.deliveryStatus || '').toLowerCase().includes('prep') || o.status === 'preparing').length;
+  const readyInstantCount = instantFoodOrders.filter(o => (o.deliveryStatus || '').toLowerCase().includes('ready')).length;
+  const outInstantCount = instantFoodOrders.filter(o => (o.deliveryStatus || '').toLowerCase().includes('out') || o.status === 'on-the-way').length;
+  const deliveredInstantCount = instantFoodOrders.filter(o => o.status === 'delivered').length;
 
   // Delayed / Failed
   const delayedDeliveriesCount = 0;
@@ -291,7 +297,7 @@ export default function DeliveryRidersSuite({
     });
 
     // Instant Orders
-    orders.forEach(order => {
+    instantFoodOrders.forEach(order => {
       const itemsText = (order.items || []).map((i: any) => `${i.quantity}x ${i.name}`).join(', ') || '1x Instant Meal Dish';
       list.push({
         id: order.orderId || `F-${Math.floor(Math.random() * 900) + 200}`,
@@ -316,7 +322,7 @@ export default function DeliveryRidersSuite({
     });
 
     return list;
-  }, [dispatchRoster, orders]);
+  }, [dispatchRoster, instantFoodOrders]);
 
   // ── AADHAAR KYC HELPERS ──
   const formatAadhaarInput = (val: string) => {
@@ -2384,7 +2390,7 @@ export default function DeliveryRidersSuite({
 
           {/* Instant Food Order Cards (Exact Match to Prompt F-201, F-202, F-203, F-204) */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4">
-            {orders
+            {instantFoodOrders
               .filter(o => {
                 if (instantStatusFilter !== 'all') {
                   if (instantStatusFilter === 'new') {

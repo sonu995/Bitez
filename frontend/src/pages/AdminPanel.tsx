@@ -343,7 +343,7 @@ export default function AdminPanel() {
   const [subOrdersStatusFilter, setSubOrdersStatusFilter] = useState<string>('all');
   const [subOrdersSearch, setSubOrdersSearch] = useState<string>('');
   const [subscriberDetailActiveTab, setSubscriberDetailActiveTab] = useState<'overview' | 'orders'>('overview');
-  const [orderCustomerTypeFilter, setOrderCustomerTypeFilter] = useState<'all' | 'subscribers' | 'guests' | 'extras'>('all');
+  const [orderCustomerTypeFilter, setOrderCustomerTypeFilter] = useState<'all' | 'subscribers' | 'guests'>('all');
 
   // ── EXTRA ORDERS & ADD-ONS MANAGEMENT STATE ──
   const [extrasActiveTab, setExtrasActiveTab] = useState<'orders' | 'catalog' | 'requests'>('requests');
@@ -10643,15 +10643,17 @@ export default function AdminPanel() {
               11. TAB: LIVE INSTANT ORDERS MANAGEMENT
           ══════════════════════════════════════════════════════════ */}
           {activeTab === 'orders' && (() => {
-            const subscriberOrdersCount = liveOrders.filter(o => isOrderFromSubscriber(o)).length;
-            const extraOrdersCount = liveOrders.filter(o => o.isExtraOrder || o.orderType === 'extra_addon').length;
-            const guestOrdersCount = liveOrders.length - subscriberOrdersCount;
+            // Strictly Instant Food Orders only — Extra Add-ons belong exclusively in Extra Orders tab
+            const instantOnlyOrders = liveOrders.filter(
+              o => !o.isExtraOrder && o.orderType !== 'extra_addon' && !o.deliverWithMeal && o.deliveryMode !== 'with_tiffin'
+            );
+            const subscriberOrdersCount = instantOnlyOrders.filter(o => isOrderFromSubscriber(o)).length;
+            const guestOrdersCount = instantOnlyOrders.length - subscriberOrdersCount;
 
-            const filteredOrders = liveOrders
+            const filteredOrders = instantOnlyOrders
               .filter(o => {
                 if (orderCustomerTypeFilter === 'subscribers') return isOrderFromSubscriber(o);
                 if (orderCustomerTypeFilter === 'guests') return !isOrderFromSubscriber(o);
-                if (orderCustomerTypeFilter === 'extras') return Boolean(o.isExtraOrder || o.orderType === 'extra_addon');
                 return true;
               })
               .filter(o =>
@@ -10675,7 +10677,7 @@ export default function AdminPanel() {
                       </span>
                     </div>
                     <p className="text-xs text-slate-500 mt-1">
-                      Real-time orders placed by students with extra sides, rotis &amp; meals. Auto-updates every 6 seconds.
+                      Real-time instant food orders placed by students. (Extra add-ons appear separately in the Extra Orders tab.)
                     </p>
                   </div>
 
@@ -10690,20 +10692,7 @@ export default function AdminPanel() {
                     >
                       <span>All Orders</span>
                       <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${orderCustomerTypeFilter === 'all' ? 'bg-white/20' : 'bg-slate-200 text-slate-700'}`}>
-                        {liveOrders.length}
-                      </span>
-                    </button>
-
-                    <button
-                      onClick={() => setOrderCustomerTypeFilter('extras')}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${orderCustomerTypeFilter === 'extras'
-                        ? 'bg-gradient-to-r from-[#991B1B] to-red-600 text-white shadow-xs'
-                        : 'bg-amber-50 text-amber-900 hover:bg-amber-100 border border-amber-200'
-                        }`}
-                    >
-                      <span>🥟 Extra Add-ons</span>
-                      <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${orderCustomerTypeFilter === 'extras' ? 'bg-white/20' : 'bg-amber-200 text-amber-950 font-black'}`}>
-                        {extraOrdersCount}
+                        {instantOnlyOrders.length}
                       </span>
                     </button>
 
@@ -10759,13 +10748,11 @@ export default function AdminPanel() {
                 {filteredOrders.length === 0 ? (
                   <div className="py-16 text-center text-slate-500">
                     <Package size={40} className="text-slate-300 mx-auto mb-2" />
-                    <p className="font-bold text-slate-700">No orders found</p>
+                    <p className="font-bold text-slate-700">No instant food orders found</p>
                     <p className="text-xs text-slate-400">
-                      {orderCustomerTypeFilter === 'extras'
-                        ? 'No extra add-on orders found matching current filter.'
-                        : orderCustomerTypeFilter === 'subscribers'
-                          ? 'No orders from monthly subscribers matching current search.'
-                          : 'New student orders will show up here live with instant status updates.'}
+                      {orderCustomerTypeFilter === 'subscribers'
+                        ? 'No instant food orders from monthly subscribers matching current search.'
+                        : 'New student instant food orders will show up here live with instant status updates.'}
                     </p>
                   </div>
                 ) : (
@@ -10794,18 +10781,12 @@ export default function AdminPanel() {
                           };
 
                           const matchedSub = getSubscriberForOrder(order);
-                          const isExtra = Boolean(order.isExtraOrder || order.orderType === 'extra_addon');
 
                           return (
-                            <tr key={order._id || order.orderId} className={`hover:bg-slate-50/60 transition ${isExtra ? 'bg-amber-50/20' : ''}`}>
+                            <tr key={order._id || order.orderId} className="hover:bg-slate-50/60 transition">
                               <td className="py-3.5 px-4 font-mono font-black text-[#B91C1C]">
                                 <div className="flex items-center gap-1.5 flex-wrap">
                                   <span>#{order.orderId || (order._id ? order._id.slice(-6).toUpperCase() : 'ORD')}</span>
-                                  {isExtra && (
-                                    <span className="text-[9px] font-black px-1.5 py-0.2 rounded-md bg-amber-100 text-amber-900 border border-amber-300">
-                                      🥟 Extra Add-on
-                                    </span>
-                                  )}
                                 </div>
                                 <div className="text-[10px] text-slate-400 font-sans font-normal mt-0.5">
                                   {order.createdAt ? new Date(order.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Live'}
@@ -10834,23 +10815,12 @@ export default function AdminPanel() {
                               </td>
                               <td className="py-3.5 px-4 max-w-xs">
                                 <div className="space-y-1">
-                                  {order.items?.map((it: any, idx: number) => {
-                                    const isExtraItem = Boolean(
-                                      order.isExtraOrder ||
-                                      (it.name || '').toLowerCase().match(/extra|roti|paneer|jamun|curd|lassi|egg|shake|papad|pickle|sweet|salad|achar|naan|rice/)
-                                    );
-                                    return (
-                                      <div key={idx} className="text-[11px] text-slate-700 flex items-center gap-1.5 flex-wrap">
-                                        <span className="font-bold text-slate-900">{it.quantity || 1}x</span>
-                                        <span className={isExtraItem ? 'font-bold text-amber-900' : ''}>{it.name}</span>
-                                        {isExtraItem && (
-                                          <span className="text-[9px] bg-amber-100 text-amber-800 font-extrabold px-1.5 py-0.2 rounded border border-amber-300">
-                                            Extra Add-on
-                                          </span>
-                                        )}
-                                      </div>
-                                    );
-                                  })}
+                                  {order.items?.map((it: any, idx: number) => (
+                                    <div key={idx} className="text-[11px] text-slate-700 flex items-center gap-1.5 flex-wrap">
+                                      <span className="font-bold text-slate-900">{it.quantity || 1}x</span>
+                                      <span>{it.name}</span>
+                                    </div>
+                                  ))}
                                 </div>
                               </td>
                               <td className="py-3.5 px-4 text-slate-600 max-w-xs truncate">
