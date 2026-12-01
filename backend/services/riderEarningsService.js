@@ -332,8 +332,9 @@ async function getRiderEarningsReport({
       continue;
     }
 
-    const upiId = `${rider.name.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 8)}@okhdfcbank`;
-    const bankAccount = `AC-9102${String(Math.abs(seededRandom(rId) * 100000)).slice(0, 4)}XXXX`;
+    const upiId = rider.upiId || rider.bankDetails?.upiId || `${(rider.name || 'rider').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 8)}@okhdfcbank`;
+    const idHash = String(rId).split('').reduce((acc, ch) => (acc * 31 + ch.charCodeAt(0)) % 10000, 1000);
+    const bankAccount = rider.bankDetails?.accountNumberMasked || rider.bankAccount || `AC-9102${String(idHash).padStart(4, '0')}XXXX`;
 
     riderReports.push({
       riderId: rId,
