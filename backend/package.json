@@ -5,7 +5,8 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "build": "npm install",
+    "build": "npm install && node -e \"const fs=require('fs'),cp=require('child_process'),p=require('path');if(fs.existsSync('../frontend/package.json')&&!fs.existsSync('../frontend/dist/index.html')){cp.execSync('npm install --include=dev && npm run build',{cwd:p.resolve('..','frontend'),stdio:'inherit'})}\"",
+    "postinstall": "node -e \"const fs=require('fs'),cp=require('child_process'),p=require('path');if(process.env.RENDER==='true'&&fs.existsSync('../frontend/package.json')&&!fs.existsSync('../frontend/dist/index.html')){cp.execSync('npm install --include=dev && npm run build',{cwd:p.resolve('..','frontend'),stdio:'inherit'})}\"",
     "dev": "nodemon server.js",
     "seed": "node seed.js"
   },

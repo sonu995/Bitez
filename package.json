@@ -5,6 +5,7 @@
   "description": "BITEZ Mess & Tiffin Services - Fullstack Monorepo",
   "scripts": {
     "start": "node backend/server.js",
+    "postinstall": "node -e \"const fs=require('fs'),cp=require('child_process'),p=require('path');if(process.env.RENDER==='true'){if(!fs.existsSync('frontend/dist/index.html')){cp.execSync('npm install --include=dev && npm run build',{cwd:p.resolve('frontend'),stdio:'inherit'})}if(!fs.existsSync('backend/node_modules/express')){cp.execSync('npm install',{cwd:p.resolve('backend'),stdio:'inherit'})}}\"",
     "build": "npm --prefix frontend install --include=dev && npm --prefix frontend run build && npm --prefix backend install",
     "build:backend": "npm --prefix backend install",
     "build:frontend": "npm --prefix frontend install && npm --prefix frontend run build",
