@@ -1450,7 +1450,7 @@ export default function Dashboard() {
               </div>
               <button
                 onClick={() => {
-                  navigator.clipboard.writeText(`Hey! Use my Bitez Mess invite code BITEZ-${user?.name?.slice(0, 3)?.toUpperCase() || 'STU'}150 for ₹150 off on fresh daily homestyle tiffins: http://localhost:5173/mess`);
+                  navigator.clipboard.writeText(`Hey! Use my Bitez Mess invite code BITEZ-${user?.name?.slice(0, 3)?.toUpperCase() || 'STU'}150 for ₹150 off on fresh daily homestyle tiffins: ${window.location.origin}/mess`);
                   setReferralCopied(true);
                   setTimeout(() => setReferralCopied(false), 3000);
                 }}

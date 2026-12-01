@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { BASE_URL } from '../../services/api';
 import {
   Users,
   Calendar,
@@ -198,21 +199,21 @@ export const SubscriptionManagementSuite: React.FC = () => {
       if (token) headers['Authorization'] = `Bearer ${token}`;
 
       // Fetch subscriptions
-      const subRes = await fetch('http://localhost:5000/api/subscriptions', { headers });
+      const subRes = await fetch(`${BASE_URL}/subscriptions`, { headers });
       const subData = await subRes.json();
       if (subData.success) {
         setSubscribers(subData.subscriptions || []);
       }
 
       // Fetch plans
-      const planRes = await fetch('http://localhost:5000/api/plans/all', { headers });
+      const planRes = await fetch(`${BASE_URL}/plans/all`, { headers });
       const planData = await planRes.json();
       if (planData.success) {
         setPlans(planData.plans || []);
       }
 
       // Fetch analytics
-      const analyticsRes = await fetch('http://localhost:5000/api/subscriptions/analytics/dashboard', { headers });
+      const analyticsRes = await fetch(`${BASE_URL}/subscriptions/analytics/dashboard`, { headers });
       const analyticsData = await analyticsRes.json();
       if (analyticsData.success) {
         setAnalytics(analyticsData.stats || null);
@@ -220,7 +221,7 @@ export const SubscriptionManagementSuite: React.FC = () => {
       }
 
       // Fetch customer requests
-      const reqRes = await fetch('http://localhost:5000/api/subscriptions/requests/all', { headers });
+      const reqRes = await fetch(`${BASE_URL}/subscriptions/requests/all`, { headers });
       const reqData = await reqRes.json();
       if (reqData.success) {
         setRequests(reqData.requests || []);
@@ -244,7 +245,7 @@ export const SubscriptionManagementSuite: React.FC = () => {
     setActionLoading(true);
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch(`http://localhost:5000/api/subscriptions/${subId}/extend`, {
+      const res = await fetch(`${BASE_URL}/subscriptions/${subId}/extend`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -282,7 +283,7 @@ export const SubscriptionManagementSuite: React.FC = () => {
     setActionLoading(true);
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch(`http://localhost:5000/api/subscriptions/${subId}/renew`, {
+      const res = await fetch(`${BASE_URL}/subscriptions/${subId}/renew`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -315,7 +316,7 @@ export const SubscriptionManagementSuite: React.FC = () => {
     setActionLoading(true);
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch(`http://localhost:5000/api/subscriptions/${subId}/pause`, {
+      const res = await fetch(`${BASE_URL}/subscriptions/${subId}/pause`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -343,8 +344,8 @@ export const SubscriptionManagementSuite: React.FC = () => {
     try {
       const token = localStorage.getItem('token');
       const url = isEditingPlan
-        ? `http://localhost:5000/api/plans/${isEditingPlan._id || isEditingPlan.id}`
-        : 'http://localhost:5000/api/plans';
+        ? `${BASE_URL}/plans/${isEditingPlan._id || isEditingPlan.id}`
+        : `${BASE_URL}/plans`;
       const method = isEditingPlan ? 'PUT' : 'POST';
 
       const res = await fetch(url, {
@@ -376,7 +377,7 @@ export const SubscriptionManagementSuite: React.FC = () => {
     setActionLoading(true);
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch('http://localhost:5000/api/subscriptions/manual', {
+      const res = await fetch(`${BASE_URL}/subscriptions/manual`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

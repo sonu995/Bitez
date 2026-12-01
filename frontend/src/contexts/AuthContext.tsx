@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { authAPI, walletAPI, subscriptionsAPI } from '../services/api';
+import { authAPI, walletAPI, subscriptionsAPI, BASE_URL } from '../services/api';
 import { User } from '../types';
 
 interface AuthContextType {
@@ -126,7 +126,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       return data.user as User;
     } catch {
       // Fallback to quickLogin endpoint
-      const data = await (authAPI as any).quickLogin?.() || await fetch('http://localhost:5000/api/admin/quick-login', { method: 'POST' }).then(r => r.json());
+      const data = await (authAPI as any).quickLogin?.() || await fetch(`${BASE_URL}/admin/quick-login`, { method: 'POST' }).then(r => r.json());
       if (data?.token) {
         localStorage.setItem('token', data.token);
         localStorage.setItem('user', JSON.stringify(data.user));
