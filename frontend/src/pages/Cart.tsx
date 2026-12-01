@@ -499,7 +499,7 @@ const Cart: React.FC = () => {
                     <span className="text-sm sm:text-base font-extrabold text-stone-900">₹{dish.price}</span>
                     <button
                       onClick={() => addToCart({
-                        id: dish.id,
+                        id: String(dish.id || dish._id),
                         name: dish.name,
                         price: dish.price,
                         image: dish.image,

@@ -551,7 +551,7 @@ const Home: React.FC = () => {
     // 3. Fetch live dishes
     dishesAPI.getAll().then((data: any) => {
       if (data?.dishes && data.dishes.length > 0) {
-        setFoodItems(data.dishes);
+        setFoodItems(data.dishes.map((d: any) => ({ ...d, id: d.id || d._id })));
       }
     }).catch((e: any) => console.error('Error fetching food items:', e))
       .finally(() => setLoadingDishes(false));
@@ -765,8 +765,8 @@ const Home: React.FC = () => {
       if (foodSort === 'price_high') return b.price - a.price;
       return 0; // default 'popular' preserves curated list order
     });
-  const getCartQuantity = (itemId: string) => { const cartItem = cartItems.find(item => item.id === itemId); return cartItem ? cartItem.quantity : 0; };
-  const handleAddToCart = (item: any) => addToCart({ id: item.id, name: item.name, price: item.price, image: item.image, restaurant: item.restaurant, isVeg: item.isVeg });
+  const getCartQuantity = (itemId: string) => { const cartItem = cartItems.find(item => item.id === String(itemId)); return cartItem ? cartItem.quantity : 0; };
+  const handleAddToCart = (item: any) => addToCart({ id: String(item.id || item._id), name: item.name, price: item.price, image: item.image, restaurant: item.restaurant, isVeg: item.isVeg });
 
   return (
     <div className="min-h-screen">
@@ -1509,10 +1509,11 @@ const Home: React.FC = () => {
           ) : (
             <div className="grid grid-cols-1 min-[440px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6 mb-12">
               {(selectedCategory ? filteredFoodItems : filteredFoodItems.slice(0, 8)).map(item => {
-                const qty = getCartQuantity(item.id);
+                const itemId = String(item.id || item._id);
+                const qty = getCartQuantity(itemId);
                 return (
                   <motion.div
-                    key={item.id}
+                    key={itemId}
                     whileHover={{ y: -6, boxShadow: "0 20px 35px -10px rgba(0, 0, 0, 0.08)" }}
                     transition={{ type: "spring", stiffness: 350, damping: 25 }}
                     className="bg-white rounded-3xl p-3.5 sm:p-4 border border-stone-200/80 hover:border-red-200 shadow-[0_4px_20px_rgba(0,0,0,0.03)] flex flex-col justify-between group"
@@ -1606,14 +1607,14 @@ const Home: React.FC = () => {
                       ) : (
                         <div className="flex items-center bg-[#B91C1C] text-white rounded-full px-2 py-1 gap-1.5 shadow-sm">
                           <button
-                            onClick={() => updateQuantity(item.id, qty - 1)}
+                            onClick={() => updateQuantity(itemId, qty - 1)}
                             className="w-5 h-5 rounded-full hover:bg-white/20 flex items-center justify-center font-bold text-xs transition-colors cursor-pointer"
                           >
                             <Minus className="w-3 h-3" />
                           </button>
                           <span className="font-bold text-xs w-4 text-center tabular-nums">{qty}</span>
                           <button
-                            onClick={() => updateQuantity(item.id, qty + 1)}
+                            onClick={() => updateQuantity(itemId, qty + 1)}
                             className="w-5 h-5 rounded-full hover:bg-white/20 flex items-center justify-center font-bold text-xs transition-colors cursor-pointer"
                           >
                             <Plus className="w-3 h-3" />
