@@ -5,7 +5,7 @@
   "description": "BITEZ Mess & Tiffin Services - Fullstack Monorepo",
   "scripts": {
     "start": "node backend/server.js",
-    "build": "npm --prefix frontend install && npm --prefix frontend run build && npm --prefix backend install",
+    "build": "npm --prefix frontend install --include=dev && npm --prefix frontend run build && npm --prefix backend install",
     "build:backend": "npm --prefix backend install",
     "build:frontend": "npm --prefix frontend install && npm --prefix frontend run build",
     "start:backend": "node backend/server.js",
