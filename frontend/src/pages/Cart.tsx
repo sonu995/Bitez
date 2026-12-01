@@ -3,11 +3,25 @@ import { Link, useNavigate } from 'react-router-dom';
 import { 
   Minus, Plus, Trash2, ShoppingCart, MapPin, Clock, 
   ArrowRight, ShieldCheck, Wallet, CreditCard, 
-  Banknote, Sparkles, AlertCircle, CheckCircle2, Zap
+  Banknote, Sparkles, AlertCircle, CheckCircle2, BookmarkCheck, X
 } from 'lucide-react';
 import { useCart } from '../contexts/CartContext';
 import { useAuth } from '../contexts/AuthContext';
+import { useLocationContext } from '../contexts/LocationContext';
 import { ordersAPI, adminAPI, dishesAPI } from '../services/api';
+
+const SAVED_ADDRESSES_KEY = 'bitez_saved_addresses';
+const ACTIVE_ADDRESS_KEY = 'bitez_active_address';
+
+interface SavedAddress {
+  id: string;
+  label: string;
+  building: string;
+  room: string;
+  landmark: string;
+  phone: string;
+  fullAddress: string;
+}
 
 const EXTRA_KEYWORDS = ['extra', 'add-on', 'addon', 'roti', 'gulab jamun', 'curd', 'raita', 'papad'];
 
@@ -28,7 +42,8 @@ const PRESET_ADDRESSES = [
 
 const Cart: React.FC = () => {
   const { items, updateQuantity, removeFromCart, clearCart, totalAmount, addToCart } = useCart();
-  const { user, updateWallet, hasActiveSub } = useAuth();
+  const { user, updateWallet, hasActiveSub, updateProfile } = useAuth();
+  const { selectedLocation } = useLocationContext();
   const navigate = useNavigate();
 
   const [mealSlot, setMealSlot] = useState<'Direct' | 'Breakfast' | 'Lunch' | 'Dinner'>('Direct');
@@ -64,12 +79,86 @@ const Cart: React.FC = () => {
     }).catch(() => {});
   }, []);
 
-  // Address editing
+  // Address management with saved full addresses & profile persistence
+  const [savedAddresses, setSavedAddresses] = useState<SavedAddress[]>(() => {
+    try {
+      const raw = localStorage.getItem(SAVED_ADDRESSES_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const getInitialAddress = () => {
+    try {
+      const storedActive = localStorage.getItem(ACTIVE_ADDRESS_KEY);
+      if (storedActive && storedActive.trim()) return storedActive;
+    } catch {}
+    if (user?.deliveryAddress) return user.deliveryAddress;
+    if (user?.hostel) return `${user.hostel}${user.room ? `, Room ${user.room}` : ''}`;
+    if (selectedLocation?.name) return `${selectedLocation.name}${selectedLocation.area ? ` (${selectedLocation.area})` : ''}`;
+    return PRESET_ADDRESSES[0];
+  };
+
   const [isEditingAddress, setIsEditingAddress] = useState(false);
-  const [deliveryAddress, setDeliveryAddress] = useState<string>(
-    user?.deliveryAddress || 'Tagore Hostel, Room 204 (North Campus, NC-01)'
-  );
-  const [tempAddress, setTempAddress] = useState(deliveryAddress);
+  const [deliveryAddress, setDeliveryAddress] = useState<string>(getInitialAddress);
+  const [addressLabel, setAddressLabel] = useState<'Hostel' | 'PG / Room' | 'Home' | 'Campus'>('Hostel');
+  const [addressBuilding, setAddressBuilding] = useState<string>(user?.hostel || '');
+  const [addressRoom, setAddressRoom] = useState<string>(user?.room || '');
+  const [addressLandmark, setAddressLandmark] = useState<string>('');
+  const [addressPhone, setAddressPhone] = useState<string>(user?.phone || '');
+  const [saveAddressForFuture, setSaveAddressForFuture] = useState<boolean>(true);
+  const [addressStatusMsg, setAddressStatusMsg] = useState<string>('');
+  const [savingAddress, setSavingAddress] = useState<boolean>(false);
+
+  // Sync user's saved delivery address when profile loads
+  useEffect(() => {
+    const storedActive = localStorage.getItem(ACTIVE_ADDRESS_KEY);
+    if (!storedActive && user?.deliveryAddress) {
+      setDeliveryAddress(user.deliveryAddress);
+    }
+    if (user?.phone && !addressPhone) {
+      setAddressPhone(user.phone);
+    }
+  }, [user?.deliveryAddress, user?.phone]);
+
+  const composeFullAddress = () => {
+    const parts = [
+      addressBuilding.trim(),
+      addressRoom.trim() ? `Room/Flat: ${addressRoom.trim()}` : '',
+      addressLandmark.trim()
+    ].filter(Boolean);
+    return parts.join(', ');
+  };
+
+  const openAddressEditor = () => {
+    if (!addressBuilding && deliveryAddress) {
+      setAddressBuilding(deliveryAddress);
+    }
+    if (!addressPhone && user?.phone) {
+      setAddressPhone(user.phone);
+    }
+    setAddressStatusMsg('');
+    setIsEditingAddress(true);
+  };
+
+  const selectAddress = (addr: string) => {
+    setDeliveryAddress(addr);
+    try {
+      localStorage.setItem(ACTIVE_ADDRESS_KEY, addr);
+    } catch {}
+    setAddressStatusMsg('Delivery address selected');
+    setTimeout(() => setAddressStatusMsg(''), 2500);
+  };
+
+  const deleteSavedAddress = (id: string) => {
+    const updated = savedAddresses.filter(a => a.id !== id);
+    setSavedAddresses(updated);
+    try {
+      localStorage.setItem(SAVED_ADDRESSES_KEY, JSON.stringify(updated));
+    } catch {}
+  };
 
   const safeItems = Array.isArray(items) ? items : [];
   const safeTotal = Number(totalAmount) || 0;
@@ -159,16 +248,74 @@ const Cart: React.FC = () => {
     }
   };
 
-  const handleSaveAddress = () => {
-    if (tempAddress.trim()) {
-      setDeliveryAddress(tempAddress.trim());
+  const handleSaveAddress = async () => {
+    const full = composeFullAddress();
+    if (!full) {
+      setAddressStatusMsg('Please enter hostel/building or full delivery address.');
+      return;
     }
+
+    setSavingAddress(true);
+    setDeliveryAddress(full);
+    try {
+      localStorage.setItem(ACTIVE_ADDRESS_KEY, full);
+    } catch {}
+
+    if (saveAddressForFuture) {
+      const newEntry: SavedAddress = {
+        id: `addr_${Date.now()}`,
+        label: addressLabel,
+        building: addressBuilding.trim(),
+        room: addressRoom.trim(),
+        landmark: addressLandmark.trim(),
+        phone: addressPhone.trim(),
+        fullAddress: full
+      };
+      const filtered = savedAddresses.filter(a => a.fullAddress.toLowerCase() !== full.toLowerCase());
+      const nextSaved = [newEntry, ...filtered].slice(0, 6);
+      setSavedAddresses(nextSaved);
+      try {
+        localStorage.setItem(SAVED_ADDRESSES_KEY, JSON.stringify(nextSaved));
+      } catch {}
+
+      if (user) {
+        try {
+          await updateProfile({
+            deliveryAddress: full,
+            hostel: addressBuilding.trim() || user.hostel,
+            room: addressRoom.trim() || user.room,
+            ...(addressPhone.trim() ? { phone: addressPhone.trim() } : {})
+          });
+        } catch {
+          // Local save already succeeded
+        }
+      }
+    }
+
+    setSavingAddress(false);
     setIsEditingAddress(false);
+    setAddressStatusMsg(saveAddressForFuture ? '✓ Full address saved for future orders!' : '✓ Address updated for this order');
+    setTimeout(() => setAddressStatusMsg(''), 3500);
   };
 
   const handleCheckout = async () => {
     if (!user) {
       navigate('/login');
+      return;
+    }
+
+    // If user typed a full address in the editor without clicking Save first, apply & save it automatically
+    let activeOrderAddress = deliveryAddress;
+    if (isEditingAddress) {
+      const composed = composeFullAddress();
+      if (composed) {
+        activeOrderAddress = composed;
+        await handleSaveAddress();
+      }
+    }
+    if (!activeOrderAddress || activeOrderAddress.trim().length < 4) {
+      setIsEditingAddress(true);
+      setAddressStatusMsg('Please enter your complete delivery address before placing order.');
       return;
     }
 
@@ -228,9 +375,9 @@ const Cart: React.FC = () => {
           image: item.image || ''
         })),
         totalAmount: Math.round(finalAmount),
-        deliveryAddress,
+        deliveryAddress: activeOrderAddress,
         customerName: user?.name,
-        customerPhone: user?.phone,
+        customerPhone: addressPhone.trim() || user?.phone,
         isExtraOrder: Boolean(hasExtra || isPackedWithMeal),
         orderType: (hasExtra || isPackedWithMeal) ? 'extra_addon' : 'instant',
         deliverWithMeal: Boolean((isPackedWithMeal || hasExtra) && user),
@@ -480,59 +627,215 @@ const Cart: React.FC = () => {
               </div>
             </div>
 
-            {/* Delivery Address Box */}
+            {/* Delivery Address Box (Full / Total Address Editor & Permanent Save) */}
             <div className="bg-white rounded-2xl sm:rounded-3xl shadow-xs border border-stone-200 p-3.5 sm:p-6">
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-2">
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <div className="flex items-center gap-2 min-w-0">
                   <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-red-100 text-[#B91C1C] flex items-center justify-center shrink-0">
                     <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </div>
-                  <div>
-                    <h3 className="font-bold text-stone-900 text-xs sm:text-base">Hostel Delivery Location</h3>
-                    <p className="text-[10px] sm:text-xs text-stone-500">Delivered directly to room door or hostel reception</p>
+                  <div className="min-w-0">
+                    <h3 className="font-bold text-stone-900 text-xs sm:text-base">Delivery Address</h3>
+                    <p className="text-[10px] sm:text-xs text-stone-500 truncate">Save your full hostel, room, or street address for fast orders</p>
                   </div>
                 </div>
                 {!isEditingAddress ? (
-                  <button 
-                    onClick={() => { setIsEditingAddress(true); setTempAddress(deliveryAddress); }}
-                    className="text-xs sm:text-sm text-[#B91C1C] font-bold hover:underline cursor-pointer"
+                  <button
+                    type="button"
+                    onClick={openAddressEditor}
+                    className="text-xs sm:text-sm text-[#B91C1C] font-bold hover:underline cursor-pointer shrink-0 px-2.5 py-1 bg-red-50 rounded-lg border border-red-100"
                   >
-                    Change
+                    + Edit / Add
                   </button>
                 ) : (
-                  <button 
-                    onClick={handleSaveAddress}
-                    className="text-xs sm:text-sm bg-[#B91C1C] text-white font-bold px-3 py-1 rounded-lg hover:bg-[#991B1B] cursor-pointer"
-                  >
-                    Save
-                  </button>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setIsEditingAddress(false)}
+                      className="text-xs text-stone-500 hover:text-stone-800 font-semibold px-2 py-1 cursor-pointer"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleSaveAddress}
+                      disabled={savingAddress}
+                      className="text-xs sm:text-sm bg-[#B91C1C] text-white font-bold px-3 py-1.5 rounded-lg hover:bg-[#991B1B] cursor-pointer disabled:opacity-50 flex items-center gap-1"
+                    >
+                      <BookmarkCheck className="w-3.5 h-3.5" />
+                      <span>{savingAddress ? 'Saving...' : 'Save Address'}</span>
+                    </button>
+                  </div>
                 )}
               </div>
 
+              {addressStatusMsg && (
+                <div className="mb-3 px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                  <span>{addressStatusMsg}</span>
+                </div>
+              )}
+
               {!isEditingAddress ? (
-                <div className="bg-[#FAF7F2] border border-stone-200 rounded-xl sm:rounded-2xl p-2.5 sm:p-3.5 flex items-center justify-between gap-2">
-                  <p className="text-xs sm:text-sm font-semibold text-stone-800 truncate">{deliveryAddress}</p>
-                  <span className="bg-emerald-100 text-emerald-800 text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0">
-                    Verified Zone
-                  </span>
+                <div className="space-y-3">
+                  <div className="bg-[#FAF7F2] border border-stone-200 rounded-xl sm:rounded-2xl p-3 sm:p-3.5 flex items-start sm:items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="text-xs sm:text-sm font-semibold text-stone-800 break-words">{deliveryAddress}</p>
+                      {(addressPhone || user?.phone) && (
+                        <p className="text-[11px] text-stone-500 mt-0.5">Contact: {addressPhone || user?.phone}</p>
+                      )}
+                    </div>
+                    <span className="bg-emerald-100 text-emerald-800 text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0">
+                      Active
+                    </span>
+                  </div>
+
+                  {/* Saved Addresses Quick Switcher */}
+                  {savedAddresses.length > 0 && (
+                    <div className="space-y-1.5">
+                      <p className="text-[11px] font-bold text-stone-500 uppercase tracking-wider">Saved Addresses</p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {savedAddresses.map((addr) => {
+                          const isSelected = deliveryAddress === addr.fullAddress;
+                          return (
+                            <div
+                              key={addr.id}
+                              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs transition-all max-w-full ${
+                                isSelected
+                                  ? 'bg-red-50 border-[#B91C1C] text-[#B91C1C] font-bold'
+                                  : 'bg-stone-50 border-stone-200 text-stone-700 hover:bg-stone-100'
+                              }`}
+                            >
+                              <button
+                                type="button"
+                                onClick={() => selectAddress(addr.fullAddress)}
+                                className="text-left truncate max-w-[210px] sm:max-w-[280px] cursor-pointer"
+                                title={addr.fullAddress}
+                              >
+                                <span className="font-bold mr-1">[{addr.label}]</span>
+                                {addr.fullAddress}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => deleteSavedAddress(addr.id)}
+                                className="p-0.5 text-stone-400 hover:text-rose-600 rounded cursor-pointer shrink-0"
+                                title="Remove saved address"
+                              >
+                                <X className="w-3 h-3" />
+                              </button>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
                 </div>
               ) : (
-                <div className="space-y-3">
-                  <input
-                    type="text"
-                    value={tempAddress}
-                    onChange={(e) => setTempAddress(e.target.value)}
-                    placeholder="Enter hostel, room number and zone..."
-                    className="w-full px-3.5 py-2.5 border border-stone-300 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-red-500/20 focus:border-[#B91C1C]"
-                  />
-                  <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                    <span className="text-[11px] sm:text-xs text-stone-500 font-medium py-1">Quick Select:</span>
+                <div className="space-y-3 bg-[#FAF7F2] p-3 sm:p-4 rounded-2xl border border-stone-200">
+                  {/* Label Selector */}
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-[11px] font-bold text-stone-600 mr-1">Save as:</span>
+                    {(['Hostel', 'PG / Room', 'Home', 'Campus'] as const).map((lbl) => (
+                      <button
+                        key={lbl}
+                        type="button"
+                        onClick={() => setAddressLabel(lbl)}
+                        className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
+                          addressLabel === lbl
+                            ? 'bg-[#B91C1C] text-white border-[#B91C1C]'
+                            : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-100'
+                        }`}
+                      >
+                        {lbl}
+                      </button>
+                    ))}
+                  </div>
+
+                  {/* Full Address Fields */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div className="sm:col-span-2">
+                      <label className="block text-[11px] font-bold text-stone-700 mb-1">
+                        Hostel / Building / Full Street Address *
+                      </label>
+                      <input
+                        type="text"
+                        value={addressBuilding}
+                        onChange={(e) => setAddressBuilding(e.target.value)}
+                        placeholder="e.g. Tagore Hostel Block B, North Campus"
+                        className="w-full px-3 py-2 bg-white border border-stone-300 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-red-500/20 focus:border-[#B91C1C]"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-bold text-stone-700 mb-1">
+                        Room / Flat / Floor No.
+                      </label>
+                      <input
+                        type="text"
+                        value={addressRoom}
+                        onChange={(e) => setAddressRoom(e.target.value)}
+                        placeholder="e.g. Room 204, 2nd Floor"
+                        className="w-full px-3 py-2 bg-white border border-stone-300 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-red-500/20 focus:border-[#B91C1C]"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-bold text-stone-700 mb-1">
+                        Contact Phone Number
+                      </label>
+                      <input
+                        type="tel"
+                        value={addressPhone}
+                        onChange={(e) => setAddressPhone(e.target.value)}
+                        placeholder="e.g. 9876543210"
+                        className="w-full px-3 py-2 bg-white border border-stone-300 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-red-500/20 focus:border-[#B91C1C]"
+                      />
+                    </div>
+                    <div className="sm:col-span-2">
+                      <label className="block text-[11px] font-bold text-stone-700 mb-1">
+                        Landmark / Zone / City / Extra Directions
+                      </label>
+                      <input
+                        type="text"
+                        value={addressLandmark}
+                        onChange={(e) => setAddressLandmark(e.target.value)}
+                        placeholder="e.g. Near Main Gate, Dhanbad - Call on arrival"
+                        className="w-full px-3 py-2 bg-white border border-stone-300 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-red-500/20 focus:border-[#B91C1C]"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Total Address Preview */}
+                  {composeFullAddress() && (
+                    <div className="bg-white border border-stone-200 rounded-xl p-2.5 text-[11px] text-stone-700">
+                      <span className="font-bold text-stone-500 uppercase text-[10px] block mb-0.5">Total Full Address Preview:</span>
+                      <span className="font-semibold text-stone-900">{composeFullAddress()}</span>
+                    </div>
+                  )}
+
+                  {/* Save for Future Orders Checkbox */}
+                  <label className="flex items-center gap-2 text-xs font-semibold text-stone-700 cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      checked={saveAddressForFuture}
+                      onChange={(e) => setSaveAddressForFuture(e.target.checked)}
+                      className="w-4 h-4 accent-[#B91C1C] rounded cursor-pointer"
+                    />
+                    <span>Save this full address to my account for future orders</span>
+                  </label>
+
+                  {/* Quick Campus Presets */}
+                  <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-1">
+                    <span className="text-[11px] sm:text-xs text-stone-500 font-medium py-1">Quick Fill:</span>
                     {PRESET_ADDRESSES.map((preset) => (
                       <button
                         key={preset}
                         type="button"
-                        onClick={() => setTempAddress(preset)}
-                        className="text-[11px] sm:text-xs bg-stone-100 hover:bg-red-50 hover:text-[#B91C1C] text-stone-700 px-2 sm:px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
+                        onClick={() => {
+                          const [bldgPart, roomAndArea] = preset.split(',');
+                          setAddressBuilding(bldgPart?.trim() || preset);
+                          setAddressRoom(roomAndArea?.split('(')[0]?.replace(/Room/i, '')?.trim() || '');
+                          setAddressLandmark(preset.match(/\((.*?)\)/)?.[1] || '');
+                        }}
+                        className="text-[11px] sm:text-xs bg-white border border-stone-200 hover:bg-red-50 hover:text-[#B91C1C] text-stone-700 px-2 sm:px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
                       >
                         {preset.split('(')[0].trim()}
                       </button>

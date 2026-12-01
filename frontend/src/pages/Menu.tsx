@@ -1235,7 +1235,7 @@ const Menu: React.FC = () => {
 
       {/* Floating Bottom Quick Cart Bar (Lifted to bottom-20 on mobile so it stays above MobileBottomNav) */}
       {totalItems > 0 && (
-        <div className="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-xl animate-slide-up">
+        <div className="fixed bottom-20 sm:bottom-6 inset-x-0 mx-auto z-[60] w-[95%] max-w-xl animate-slide-up">
           <div className="bg-[#B91C1C] backdrop-blur-xl border border-red-800 text-white rounded-2xl p-3 sm:p-4 shadow-2xl shadow-red-950/40 flex items-center justify-between gap-2 sm:gap-4">
             
             {/* Left cart stats */}

@@ -396,10 +396,12 @@ export default function PopularExtraOrders() {
 
       {/* ── TOAST ALERT ── */}
       {successToast && (
-        <div className="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-800 flex items-center gap-3 animate-fade-in text-xs font-bold">
-          <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
-          <span>{successToast}</span>
-          <Link to="/cart" className="text-amber-300 hover:underline ml-2">
+        <div className="fixed bottom-20 sm:bottom-6 left-3 right-3 sm:left-auto sm:right-6 z-[60] bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-800 flex items-center justify-between sm:justify-start gap-3 animate-fade-in text-xs font-bold">
+          <div className="flex items-center gap-2 min-w-0">
+            <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
+            <span className="truncate">{successToast}</span>
+          </div>
+          <Link to="/cart" className="text-amber-300 hover:underline ml-2 shrink-0">
             View Cart →
           </Link>
         </div>
