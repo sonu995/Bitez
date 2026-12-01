@@ -843,6 +843,9 @@ router.put('/:id/status', protect, adminOnly, async (req, res) => {
     }
 
     if (status) order.status = status;
+    if (status === 'on-the-way' && order.deliverWithMeal) {
+      order.packingStatus = 'packed_in_tiffin';
+    }
     if (paymentStatus) order.paymentStatus = paymentStatus;
     // Auto-mark cash collected when COD order is marked as delivered
     if (status === 'delivered' && order.paymentMethod === 'Cash on Delivery') {
@@ -960,6 +963,9 @@ router.put('/:id/rider', protect, adminOnly, async (req, res) => {
 
     if (dispatchNow && finalName !== 'Unassigned' && (order.status === 'confirmed' || order.status === 'preparing')) {
       order.status = 'on-the-way';
+      if (order.deliverWithMeal) {
+        order.packingStatus = 'packed_in_tiffin';
+      }
     }
 
     await order.save();
