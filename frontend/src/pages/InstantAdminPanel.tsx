@@ -144,6 +144,48 @@ export default function InstantAdminPanel() {
     }
   };
 
+  // Assign Rider to Instant Food Order
+  const handleAssignOrderRider = async (orderId: string, riderIdentifier: string, dispatchNow = false) => {
+    if (!riderIdentifier) return;
+    const riderObj = riders.find(
+      (r: any) => String(r.id || r._id) === String(riderIdentifier) || r.name === riderIdentifier
+    );
+    try {
+      const res = await ordersAPI.assignRider(orderId, {
+        riderId: riderObj ? String(riderObj.id || riderObj._id) : undefined,
+        riderName: riderObj ? riderObj.name : riderIdentifier,
+        riderPhone: riderObj?.phone || '',
+        riderVehicle: riderObj?.vehicle || riderObj?.vehicleType || 'Electric Scooter',
+        dispatchNow
+      });
+      const updatedOrder = res?.order;
+      setOrders(prev =>
+        prev.map(o =>
+          (o.orderId === orderId || o._id === orderId || o.id === orderId)
+            ? {
+                ...o,
+                ...(updatedOrder || {}),
+                riderId: riderObj ? String(riderObj.id || riderObj._id) : '',
+                deliveryPartner: updatedOrder?.deliveryPartner || {
+                  name: riderObj ? riderObj.name : riderIdentifier,
+                  phone: riderObj?.phone || '',
+                  vehicle: riderObj?.vehicle || riderObj?.vehicleType || 'Electric Scooter'
+                },
+                status: updatedOrder?.status || (dispatchNow && (o.status === 'confirmed' || o.status === 'preparing') ? 'on-the-way' : o.status)
+              }
+            : o
+        )
+      );
+      showToast(
+        riderIdentifier === 'Unassigned'
+          ? `Order #${orderId.slice(-6).toUpperCase()} unassigned`
+          : `🚴 Rider "${riderObj ? riderObj.name : riderIdentifier}" assigned to #${orderId.slice(-6).toUpperCase()}${dispatchNow ? ' & Dispatched!' : '!'}`
+      );
+    } catch (err: any) {
+      showToast(err.message || 'Failed to assign rider', 'error');
+    }
+  };
+
   // Toggle Dish Availability handler
   const handleToggleDishStock = async (dishId: string) => {
     try {
@@ -732,11 +774,51 @@ export default function InstantAdminPanel() {
                             </div>
                           </div>
 
-                          {/* Bottom Row: Amount & Action Buttons */}
-                          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-3 border-t border-slate-100">
-                            <div>
-                              <span className="text-[10px] uppercase font-bold text-slate-400 block">Total Amount</span>
-                              <span className="text-lg font-bold text-slate-900 tabular-nums">₹{order.totalAmount}</span>
+                          {/* Bottom Row: Amount, Rider Assignment & Action Buttons */}
+                          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 pt-3 border-t border-slate-100">
+                            <div className="flex flex-wrap items-center gap-4">
+                              <div>
+                                <span className="text-[10px] uppercase font-bold text-slate-400 block">Total Amount</span>
+                                <span className="text-lg font-bold text-slate-900 tabular-nums">₹{order.totalAmount}</span>
+                              </div>
+
+                              {/* Assign Rider Control for Instant Delivery */}
+                              {order.status !== 'cancelled' && (
+                                <div className="flex flex-wrap items-center gap-2 bg-slate-50 border border-slate-200/80 rounded-xl px-2.5 py-1.5">
+                                  <Bike size={14} className={order.deliveryPartner?.name && !order.deliveryPartner.name.includes('Unassigned') ? 'text-emerald-600 shrink-0' : 'text-amber-600 shrink-0'} />
+                                  <div className="text-[11px]">
+                                    <span className="text-slate-400 font-semibold block leading-none mb-0.5">Instant Delivery Rider</span>
+                                    <select
+                                      value={order.deliveryPartner?.name && !order.deliveryPartner.name.includes('Unassigned') ? order.deliveryPartner.name : ''}
+                                      onChange={(e) => {
+                                        if (e.target.value) {
+                                          handleAssignOrderRider(id, e.target.value, false);
+                                        }
+                                      }}
+                                      disabled={order.status === 'delivered'}
+                                      className="bg-transparent font-bold text-slate-800 focus:outline-none cursor-pointer pr-1 text-xs disabled:opacity-60"
+                                      aria-label="Assign Rider"
+                                    >
+                                      <option value="">-- Assign Rider --</option>
+                                      {riders.map((r: any) => (
+                                        <option key={r.id || r._id} value={r.name}>
+                                          {r.name} ({r.status || 'available'}) • {r.vehicle || 'EV'}
+                                        </option>
+                                      ))}
+                                    </select>
+                                  </div>
+                                  {order.status !== 'delivered' && order.status !== 'on-the-way' && riders.length > 0 && (!order.deliveryPartner?.name || order.deliveryPartner.name.includes('Unassigned')) && (
+                                    <button
+                                      type="button"
+                                      onClick={() => handleAssignOrderRider(id, riders[0].id || riders[0]._id || riders[0].name, true)}
+                                      className="px-2 py-1 bg-[#B91C1C] hover:bg-[#991B1B] text-white rounded-lg text-[10px] font-bold transition cursor-pointer whitespace-nowrap"
+                                      title={`Auto-assign ${riders[0].name} and dispatch`}
+                                    >
+                                      Quick Dispatch
+                                    </button>
+                                  )}
+                                </div>
+                              )}
                             </div>
 
                             <div className="flex flex-wrap items-center gap-2">
@@ -1061,7 +1143,14 @@ export default function InstantAdminPanel() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
                 {riders.length > 0 ? (
-                  riders.map((r: any) => (
+                  riders.map((r: any) => {
+                    const assignedInstantOrders = orders.filter(
+                      (o: any) =>
+                        o.status !== 'delivered' &&
+                        o.status !== 'cancelled' &&
+                        (o.deliveryPartner?.name === r.name || String(o.riderId || '') === String(r.id || r._id))
+                    );
+                    return (
                     <div key={r.id || r._id} className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
                       <div className="flex items-center justify-between">
                         <span className="font-bold text-slate-900 text-sm">{r.name}</span>
@@ -1075,11 +1164,14 @@ export default function InstantAdminPanel() {
                           <Phone size={12} /> {r.phone}
                         </p>
                       )}
-                      <p className="text-[11px] font-medium text-slate-700 pt-1 border-t border-slate-200/60">
-                        {r.route || 'Campus Fleet'}
-                      </p>
+                      <div className="flex items-center justify-between pt-1 border-t border-slate-200/60">
+                        <span className="text-[11px] font-medium text-slate-700 truncate">{r.route || 'Campus Fleet'}</span>
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-red-50 text-[#B91C1C] border border-red-200 shrink-0">
+                          {assignedInstantOrders.length} Active
+                        </span>
+                      </div>
                     </div>
-                  ))
+                  )})
                 ) : (
                   <div className="col-span-full py-8 text-center text-slate-400 text-xs">
                     No delivery riders found.

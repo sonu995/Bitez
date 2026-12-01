@@ -47,10 +47,13 @@ const OrderSchema = new mongoose.Schema({
   attachedMealSlot: { type: String, default: '' },
   attachedMealDate: { type: String, default: '' },
   packingStatus: { type: String, default: 'unpacked' },
+  deliveryFee: { type: Number, default: 0 },
+  deliveryMode: { type: String, default: 'direct_runner' },
+  riderId: { type: String, default: '' },
   deliveryPartner: {
-    name: { type: String, default: 'Rahul Kumar' },
-    phone: { type: String, default: '+91 87654 32109' },
-    vehicle: { type: String, default: 'Motorcycle - DL 12 AB 3456' }
+    name: { type: String, default: 'Unassigned' },
+    phone: { type: String, default: '' },
+    vehicle: { type: String, default: '' }
   },
   otp: { type: String, default: '4821' },
   deliveredAt: { type: String, default: null }

@@ -293,8 +293,18 @@ export const ordersAPI = {
   updateStatus: (id: string, status: string) =>
     fetch(`${BASE_URL}/orders/${id}/status`, {
       method: 'PUT',
-      headers: headers(),
+      headers: adminHeaders(),
       body: JSON.stringify({ status })
+    }).then(handleResponse),
+
+  assignRider: (
+    id: string,
+    payload: { riderId?: string; riderName?: string; riderPhone?: string; riderVehicle?: string; dispatchNow?: boolean }
+  ) =>
+    fetch(`${BASE_URL}/orders/${id}/rider`, {
+      method: 'PUT',
+      headers: adminHeaders(),
+      body: JSON.stringify(payload)
     }).then(handleResponse),
 
   cancel: (id: string) =>
@@ -793,12 +803,19 @@ export const adminAPI = {
       body: JSON.stringify({ status, paymentStatus })
     }).then(handleResponse),
 
-  // Assign Rider to an Extra/Subscriber Order (Admin-only, deliver with meal)
-  assignOrderRider: (id: string, riderName: string, riderPhone: string, riderVehicle: string) =>
+  // Assign Rider to an Instant or Extra/Subscriber Order
+  assignOrderRider: (
+    id: string,
+    riderName: string,
+    riderPhone: string,
+    riderVehicle: string,
+    riderId?: string,
+    dispatchNow?: boolean
+  ) =>
     fetch(`${BASE_URL}/orders/${id}/rider`, {
       method: 'PUT',
       headers: adminHeaders(),
-      body: JSON.stringify({ riderName, riderPhone, riderVehicle })
+      body: JSON.stringify({ riderName, riderPhone, riderVehicle, riderId, dispatchNow })
     }).then(handleResponse),
 
   // Complaints

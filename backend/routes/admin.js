@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const jwt = require('jsonwebtoken');
+const mongoose = require('mongoose');
 const User = require('../models/User');
 const { JWT_SECRET, JWT_EXPIRE } = require('../config/env');
 const Order = require('../models/Order');
@@ -410,55 +411,82 @@ router.put('/riders/:id/status', protect, adminOnly, async (req, res) => {
 // @access  Admin
 router.post('/riders/:id/assign', protect, adminOnly, async (req, res) => {
   try {
-    let rider = await Rider.findById(req.params.id);
-    if (!rider) rider = await Rider.findOne({ id: req.params.id });
+    const rawRiderId = req.params.id;
+    let rider = mongoose.isValidObjectId(rawRiderId) ? await Rider.findById(rawRiderId) : null;
+    if (!rider) rider = await Rider.findOne({ id: rawRiderId });
+    if (!rider) {
+      const allRiders = await Rider.find();
+      rider = allRiders.find(r =>
+        String(r.id || '') === String(rawRiderId) ||
+        String(r._id || '') === String(rawRiderId) ||
+        (r.name && r.name.toLowerCase().trim() === String(rawRiderId).toLowerCase().trim())
+      );
+    }
     if (!rider) return res.status(404).json({ success: false, message: 'Rider not found' });
 
-    const { type, deliveryId } = req.body; // type: 'mess' or 'instant'
+    const { type, deliveryId, keepStatus } = req.body; // type: 'mess' or 'instant'
+    const riderIdentifier = String(rider.id || rider._id);
+    let updatedOrder = null;
 
     if (type === 'instant') {
-      let order = await Order.findById(deliveryId);
-      if (!order) order = await Order.findOne({ orderId: deliveryId });
-      if (!order) order = await Order.findOne({ id: deliveryId });
-      if (order) {
-        order.deliveryPartner = {
-          name: rider.name,
-          phone: rider.phone,
-          vehicle: rider.vehicle
-        };
-        if (order.status === 'confirmed' || order.status === 'preparing') {
-          order.status = 'on-the-way';
-        }
-        await order.save();
+      let order = await Order.findOne({ orderId: deliveryId });
+      if (!order && mongoose.isValidObjectId(deliveryId)) {
+        order = await Order.findById(deliveryId);
       }
+      if (!order) order = await Order.findOne({ id: deliveryId });
+      if (!order) {
+        return res.status(404).json({ success: false, message: 'Instant order not found' });
+      }
+
+      order.riderId = riderIdentifier;
+      order.deliveryPartner = {
+        name: rider.name,
+        phone: rider.phone || '',
+        vehicle: rider.vehicle || rider.vehicleType || 'Electric Scooter'
+      };
+      if (!keepStatus && (order.status === 'confirmed' || order.status === 'preparing')) {
+        order.status = 'on-the-way';
+      }
+      await order.save();
+      updatedOrder = order;
+      rider.activeDeliveriesCount = (rider.activeDeliveriesCount || 0) + 1;
     } else {
-      let dispatch = await DispatchRoster.findById(deliveryId);
+      let dispatch = mongoose.isValidObjectId(deliveryId) ? await DispatchRoster.findById(deliveryId) : null;
       if (!dispatch) dispatch = await DispatchRoster.findOne({ id: deliveryId });
       if (!dispatch) dispatch = await DispatchRoster.findOne({ orderId: deliveryId });
-      if (dispatch) {
-        dispatch.assignedRider = rider.name;
-        dispatch.rider = rider.name;
-        dispatch.riderPhone = rider.phone;
-        dispatch.riderVehicle = rider.vehicle;
-        dispatch.riderId = rider.id || rider._id;
-        if (dispatch.status === 'preparing' || dispatch.status === 'pending' || !dispatch.status) {
-          dispatch.status = 'dispatched';
-          dispatch.deliveryStatus = 'Out for delivery';
-          dispatch.statusStep = 'on-route';
-        }
-        if (typeof dispatch.save === 'function') {
-          await dispatch.save();
-        } else {
-          await DispatchRoster.findByIdAndUpdate(dispatch._id || dispatch.id, dispatch);
-        }
+      if (!dispatch) {
+        return res.status(404).json({ success: false, message: 'Dispatch box not found' });
       }
+
+      dispatch.assignedRider = rider.name;
+      dispatch.rider = rider.name;
+      dispatch.riderPhone = rider.phone;
+      dispatch.riderVehicle = rider.vehicle;
+      dispatch.riderId = riderIdentifier;
+      if (dispatch.status === 'preparing' || dispatch.status === 'pending' || !dispatch.status) {
+        dispatch.status = 'dispatched';
+        dispatch.deliveryStatus = 'Out for delivery';
+        dispatch.statusStep = 'on-route';
+      }
+      if (typeof dispatch.save === 'function') {
+        await dispatch.save();
+      } else {
+        await DispatchRoster.findByIdAndUpdate(dispatch._id || dispatch.id, dispatch);
+      }
+      rider.activeTiffins = (rider.activeTiffins || 0) + 1;
     }
 
-    rider.activeTiffins = (rider.activeTiffins || 0) + 1;
     rider.status = 'busy';
     await rider.save();
 
-    res.json({ success: true, message: `Mess delivery assigned to ${rider.name} by Admin`, rider });
+    res.json({
+      success: true,
+      message: type === 'instant'
+        ? `Instant delivery assigned to ${rider.name} by Admin`
+        : `Mess delivery assigned to ${rider.name} by Admin`,
+      rider,
+      order: updatedOrder
+    });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }

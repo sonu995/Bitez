@@ -2313,6 +2313,41 @@ export default function AdminPanel() {
     }
   };
 
+  // ── ASSIGN RIDER TO INSTANT FOOD ORDER ──
+  const handleAssignInstantOrderRider = async (orderId: string, riderName: string, dispatchNow = false) => {
+    if (!riderName) return;
+    try {
+      const riderObj = riders.find(r => r.name === riderName || String(r.id || r._id) === String(riderName));
+      const finalName = riderObj ? riderObj.name : riderName;
+      const riderPhone = riderObj?.phone || '';
+      const riderVehicle = riderObj?.vehicle || 'Electric Scooter';
+      const riderId = riderObj ? String(riderObj.id || riderObj._id) : '';
+      const res = await (adminAPI as any).assignOrderRider(orderId, finalName, riderPhone, riderVehicle, riderId, dispatchNow);
+      const updatedOrder = res?.order;
+      setLiveOrders(prev =>
+        prev.map(o =>
+          (o.orderId === orderId || o._id === orderId || o.id === orderId)
+            ? {
+                ...o,
+                ...(updatedOrder || {}),
+                riderId,
+                status: updatedOrder?.status || (dispatchNow && (o.status === 'confirmed' || o.status === 'preparing') ? 'on-the-way' : o.status),
+                deliveryPartner: updatedOrder?.deliveryPartner || { name: finalName, phone: riderPhone, vehicle: riderVehicle }
+              }
+            : o
+        )
+      );
+      showToast(
+        finalName === 'Unassigned'
+          ? `Order #${orderId.slice(-6).toUpperCase()} marked Unassigned`
+          : `🚴 Rider "${finalName}" assigned to Instant Order #${orderId.slice(-6).toUpperCase()}${dispatchNow ? ' & Dispatched!' : '!'}`,
+        'success'
+      );
+    } catch (err: any) {
+      showToast(err.message || 'Failed to assign instant delivery rider', 'error');
+    }
+  };
+
   // ── ADMIN SENDS EXTRA ORDER WITH MEAL (Lunch / Dinner) ──
   const handleSendExtraWithMeal = async (order: any, targetRider?: string) => {
     try {
@@ -10743,6 +10778,7 @@ export default function AdminPanel() {
                           <th className="py-3 px-4">Items Ordered</th>
                           <th className="py-3 px-4">Delivery Address</th>
                           <th className="py-3 px-4">Amount &amp; Payment</th>
+                          <th className="py-3 px-4">Instant Delivery (Assign Rider)</th>
                           <th className="py-3 px-4">Status</th>
                           <th className="py-3 px-4 text-right">Update Status</th>
                         </tr>
@@ -10854,6 +10890,50 @@ export default function AdminPanel() {
                                       ✓ Online UPI (Paid)
                                     </span>
                                   )}
+                                </div>
+                              </td>
+                              <td className="py-3.5 px-4">
+                                <div className="flex flex-col gap-1.5 min-w-[170px]">
+                                  {order.deliveryPartner?.name && !order.deliveryPartner.name.includes('Unassigned') && !order.deliveryPartner.name.includes('Pending') ? (
+                                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full w-fit">
+                                      <Bike size={11} />
+                                      <span>{order.deliveryPartner.name}</span>
+                                    </span>
+                                  ) : (
+                                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full w-fit">
+                                      ⚠️ Unassigned
+                                    </span>
+                                  )}
+                                  <div className="flex items-center gap-1.5">
+                                    <select
+                                      value={order.deliveryPartner?.name && !order.deliveryPartner.name.includes('Unassigned') ? order.deliveryPartner.name : ''}
+                                      onChange={(e) => {
+                                        if (e.target.value) {
+                                          handleAssignInstantOrderRider(order.orderId || order._id, e.target.value, false);
+                                        }
+                                      }}
+                                      disabled={order.status === 'delivered' || order.status === 'cancelled'}
+                                      className="text-[11px] font-bold border border-slate-200 rounded-lg px-2 py-1 bg-white text-slate-800 focus:outline-none focus:border-[#B91C1C] cursor-pointer disabled:opacity-50 flex-1"
+                                      aria-label="Assign Instant Delivery Rider"
+                                    >
+                                      <option value="">-- Select Rider --</option>
+                                      {riders.map((r: any) => (
+                                        <option key={r.id || r._id} value={r.name}>
+                                          {r.name} ({r.status || 'available'})
+                                        </option>
+                                      ))}
+                                    </select>
+                                    {order.status !== 'delivered' && order.status !== 'cancelled' && order.status !== 'on-the-way' && riders.length > 0 && (!order.deliveryPartner?.name || order.deliveryPartner.name.includes('Unassigned')) && (
+                                      <button
+                                        type="button"
+                                        onClick={() => handleAssignInstantOrderRider(order.orderId || order._id, riders[0].name, true)}
+                                        className="px-2 py-1 bg-[#B91C1C] hover:bg-[#991B1B] text-white text-[10px] font-bold rounded-lg transition cursor-pointer whitespace-nowrap"
+                                        title={`Quick assign ${riders[0].name} & dispatch`}
+                                      >
+                                        Dispatch
+                                      </button>
+                                    )}
+                                  </div>
                                 </div>
                               </td>
                               <td className="py-3.5 px-4">

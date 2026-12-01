@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const mongoose = require('mongoose');
 const Order = require('../models/Order');
 const User = require('../models/User');
 const Subscription = require('../models/Subscription');
@@ -8,6 +9,7 @@ const Dish = require('../models/Dish');
 const { getModel } = require('../config/adapter');
 const DispatchRoster = getModel('dispatchRoster');
 const DeliveryRateSetting = getModel('deliveryRateSettings');
+const Rider = getModel('riders');
 const { protect, adminOnly } = require('../middleware/auth');
 const { getOrCreateMealTimings } = require('./mealTimingsHelper');
 
@@ -827,7 +829,9 @@ router.put('/:id/status', protect, adminOnly, async (req, res) => {
     }
 
     let order = await Order.findOne({ orderId: req.params.id });
-    if (!order) order = await Order.findById(req.params.id);
+    if (!order && mongoose.isValidObjectId(req.params.id)) {
+      order = await Order.findById(req.params.id);
+    }
 
     if (!order) {
       return res.status(404).json({ success: false, message: 'Order not found' });
@@ -853,7 +857,9 @@ router.put('/:id/status', protect, adminOnly, async (req, res) => {
 router.post('/:id/cancel', protect, async (req, res) => {
   try {
     let order = await Order.findOne({ orderId: req.params.id });
-    if (!order) order = await Order.findById(req.params.id);
+    if (!order && mongoose.isValidObjectId(req.params.id)) {
+      order = await Order.findById(req.params.id);
+    }
 
     if (!order) {
       return res.status(404).json({ success: false, message: 'Order not found' });
@@ -907,27 +913,61 @@ router.post('/:id/cancel', protect, async (req, res) => {
 });
 
 // @route   PUT /api/orders/:id/rider
-// @desc    Assign or change delivery partner for order
+// @desc    Assign or change delivery partner for instant or extra order
 // @access  Admin
 router.put('/:id/rider', protect, adminOnly, async (req, res) => {
   try {
-    const { riderName, riderPhone, riderVehicle, riderId } = req.body;
+    const { riderName, riderPhone, riderVehicle, riderId, dispatchNow } = req.body;
     let order = await Order.findOne({ orderId: req.params.id });
-    if (!order) order = await Order.findById(req.params.id);
+    if (!order && mongoose.isValidObjectId(req.params.id)) {
+      order = await Order.findById(req.params.id);
+    }
 
     if (!order) {
       return res.status(404).json({ success: false, message: 'Order not found' });
     }
 
+    // Resolve full rider details from fleet if riderId or riderName provided
+    let resolvedRider = null;
+    if (riderId || (riderName && riderName !== 'Unassigned')) {
+      const allRiders = await Rider.find();
+      resolvedRider = allRiders.find(r =>
+        (riderId && (String(r.id || '') === String(riderId) || String(r._id || '') === String(riderId))) ||
+        (riderName && r.name && r.name.toLowerCase().trim() === String(riderName).toLowerCase().trim())
+      ) || null;
+    }
+
+    const finalName = resolvedRider ? resolvedRider.name : (riderName || 'Unassigned');
+    const finalPhone = resolvedRider ? (resolvedRider.phone || '') : (riderPhone || '');
+    const finalVehicle = resolvedRider
+      ? (resolvedRider.vehicle || resolvedRider.vehicleType || 'Electric Scooter')
+      : (finalName === 'Unassigned' ? '' : (riderVehicle || 'Electric Scooter'));
+    const finalRiderId = resolvedRider
+      ? String(resolvedRider.id || resolvedRider._id)
+      : (finalName === 'Unassigned' ? '' : (riderId || ''));
+
+    order.riderId = finalRiderId;
     order.deliveryPartner = {
-      name: riderName || 'Unassigned',
-      phone: riderPhone || '',
-      vehicle: riderVehicle || 'Electric Scooter'
+      name: finalName,
+      phone: finalPhone,
+      vehicle: finalVehicle
     };
-    if (riderId) order.riderId = riderId;
+
+    if (dispatchNow && finalName !== 'Unassigned' && (order.status === 'confirmed' || order.status === 'preparing')) {
+      order.status = 'on-the-way';
+    }
 
     await order.save();
-    res.json({ success: true, message: `Rider ${riderName} assigned to order`, order });
+
+    if (resolvedRider) {
+      try {
+        resolvedRider.status = 'busy';
+        resolvedRider.activeDeliveriesCount = (resolvedRider.activeDeliveriesCount || 0) + 1;
+        await resolvedRider.save();
+      } catch {}
+    }
+
+    res.json({ success: true, message: `Rider ${finalName} assigned to order`, order });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }

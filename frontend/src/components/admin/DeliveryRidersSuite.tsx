@@ -517,7 +517,7 @@ export default function DeliveryRidersSuite({
       if (assignItem.type === 'mess') {
         setDispatchRoster(prev =>
           prev.map(d =>
-            (d.orderId === assignItem.id || d.id === assignItem.id)
+            (d.orderId === assignItem.id || d.id === assignItem.id || d._id === assignItem.id)
               ? {
                   ...d,
                   assignedRider: selectedRiderObj.name,
@@ -532,9 +532,10 @@ export default function DeliveryRidersSuite({
       } else {
         setOrders(prev =>
           prev.map(o =>
-            (o.orderId === assignItem.id || o.id === assignItem.id)
+            (o.orderId === assignItem.id || o.id === assignItem.id || o._id === assignItem.id)
               ? {
                   ...o,
+                  riderId: selectedRiderObj.id || selectedRiderObj._id,
                   deliveryPartner: {
                     name: selectedRiderObj.name,
                     phone: selectedRiderObj.phone,
@@ -553,7 +554,12 @@ export default function DeliveryRidersSuite({
       setRiders(prev =>
         prev.map(r =>
           ((r._id || r.id) === selectedRiderForAssign)
-            ? { ...r, activeTiffins: (r.activeTiffins || 0) + 1, status: 'busy' }
+            ? {
+                ...r,
+                activeTiffins: assignItem.type === 'mess' ? (r.activeTiffins || 0) + 1 : (r.activeTiffins || 0),
+                activeDeliveriesCount: assignItem.type === 'instant' ? (r.activeDeliveriesCount || 0) + 1 : (r.activeDeliveriesCount || 0),
+                status: 'busy'
+              }
             : r
         )
       );
@@ -561,8 +567,7 @@ export default function DeliveryRidersSuite({
       onNotify(`Order ${assignItem.id} assigned to ${selectedRiderObj.name}`, 'success');
       setAssignModalOpen(false);
     } catch (err: any) {
-      onNotify('Assignment completed in local state', 'success');
-      setAssignModalOpen(false);
+      onNotify(err?.message || 'Failed to assign rider', 'error');
     }
   };
 
